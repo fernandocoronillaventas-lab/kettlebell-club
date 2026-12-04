@@ -26,7 +26,8 @@ async function run(){
  const camera=new THREE.OrthographicCamera(-1,1,1,-1,.01,20);
  scene.add(new THREE.HemisphereLight(0xffffff,0x84988e,2.0));const key=new THREE.DirectionalLight(0xfff7ee,3.0);key.position.set(3,5,4);scene.add(key);const rim=new THREE.DirectionalLight(0xcce0ff,1.4);rim.position.set(-3,2,-4);scene.add(rim);
  const ground=new THREE.Mesh(new THREE.CircleGeometry(kind==='push'?1.18:.72,64),new THREE.MeshBasicMaterial({color:0xc6d4cf}));ground.rotation.x=-Math.PI/2;ground.position.y=.001;scene.add(ground);
- const [buffer,dict]=await Promise.all([fetch(source+'model/body_superficial.app5m.glb').then(r=>{if(!r.ok)throw Error('No se pudo descargar la malla');return r.arrayBuffer()}),fetch(source+'data/muscles.json').then(r=>{if(!r.ok)throw Error('No se pudo descargar el diccionario muscular');return r.json()})]);
+ async function loadAsset(url){if(parent!==window&&typeof parent.kbLoadAsset==='function')return parent.kbLoadAsset(url);let cache;try{cache=await caches.open('kb-anatomy-assets-v1');const hit=await cache.match(url);if(hit)return await hit.arrayBuffer()}catch{}const r=await fetch(url);if(!r.ok)throw Error('No se pudo cargar el recurso anatómico');if(cache)try{await cache.put(url,r.clone())}catch{}return r.arrayBuffer()}
+ const [buffer,dict]=await Promise.all([loadAsset(source+'model/body_superficial.app5m.glb'),loadAsset(source+'data/muscles.json').then(b=>JSON.parse(new TextDecoder().decode(b)))]);
  const raw=new DataView(buffer),jsonLen=raw.getUint32(12,true),meta=JSON.parse(new TextDecoder().decode(new Uint8Array(buffer,20,jsonLen))),binaryStart=20+jsonLen+8;
  const gltf=await new GLTFLoader().parseAsync(buffer,source+'model/');
 
@@ -126,8 +127,9 @@ async function run(){
  }
  function resize(){const w=stage.clientWidth,h=stage.clientHeight;renderer.setSize(w,h,false);const aspect=w/h,half=kind==='push'?Math.max(.78,1.24/Math.max(aspect,.1)):1.04;camera.left=-half*aspect;camera.right=half*aspect;camera.top=half;camera.bottom=-half;camera.updateProjectionMatrix()}
  function render(){const a=(kind==='push'?angle+45:angle)*Math.PI/180;const floorView=['bridge','floor','push'].includes(kind);camera.position.set(3.5*Math.sin(a),floorView?1.8:1.0,3.5*Math.cos(a));camera.lookAt(0,kind==='push'?.26:floorView?.30:.85,kind==='push'?-.08:0);renderer.render(scene,camera)}
- function frame(now){const dt=Math.min(.05,(now-last)/1000);last=now;if(playing){phase=(phase+dt*Number($('speed').value)/(kind==='press'?5.4:kind==='clean'?4.2:kind==='gorilla'?4.4:3.6))%1;$('phase').value=Math.round(phase*1000);pose(phase)}render();requestAnimationFrame(frame)}
- resize();new ResizeObserver(resize).observe(stage);pose(0);render();
+ let lastSnapshot=-Infinity;function snapshot(now){if(embed!=='preview'||parent===window||now-lastSnapshot<1800)return;lastSnapshot=now;try{const c=document.createElement('canvas');c.width=240;c.height=Math.max(1,Math.round(240*renderer.domElement.height/renderer.domElement.width));c.getContext('2d').drawImage(renderer.domElement,0,0,c.width,c.height);parent.postMessage({type:'kb-preview',image:c.toDataURL('image/webp',.78)},location.origin)}catch{}}
+ function frame(now){const dt=Math.min(.05,(now-last)/1000);last=now;if(playing){phase=(phase+dt*Number($('speed').value)/(kind==='press'?5.4:kind==='clean'?4.2:kind==='gorilla'?4.4:3.6))%1;$('phase').value=Math.round(phase*1000);pose(phase)}render();snapshot(now);requestAnimationFrame(frame)}
+ resize();new ResizeObserver(resize).observe(stage);pose(0);render();snapshot(performance.now());
  document.querySelectorAll('button,select,input').forEach(e=>e.disabled=false);
  $('play').textContent=playing?'Pausar':'Reproducir';$('play').onclick=()=>{playing=!playing;$('play').textContent=playing?'Pausar':'Reproducir'};$('reset').onclick=()=>{phase=0;pose(0);$('phase').value=0};$('mode').onchange=paintColors;
  $('phase').oninput=()=>{playing=false;$('play').textContent='Reproducir';phase=Number($('phase').value)/1000;pose(phase)};
