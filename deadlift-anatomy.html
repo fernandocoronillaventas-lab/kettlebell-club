@@ -55,7 +55,7 @@ async function run(){
  const bells={L:kettlebell(),R:kettlebell()};let phase=0,playing=!matchMedia('(prefers-reduced-motion: reduce)').matches,angle=38,last=performance.now();
  const smooth=x=>{x=Math.max(0,Math.min(1,x));return x*x*(3-2*x)};
  const mix=(a,b,t)=>a+(b-a)*t;
- function key(t,frames){for(let i=1;i<frames.length;i++)if(t<=frames[i][0])return mix(frames[i-1][1],frames[i][1],smooth((t-frames[i-1][0])/(frames[i][0]-frames[i-1][0])));return frames.at(-1)[1]}
+ function sampleCurve(t,frames){for(let i=1;i<frames.length;i++)if(t<=frames[i][0])return mix(frames[i-1][1],frames[i][1],smooth((t-frames[i-1][0])/(frames[i][0]-frames[i-1][0])));return frames.at(-1)[1]}
  function grip(side){const hand=get('hand.'+side),mid=bones.get('middle_01.'+side)||bones.get('middle_01'+side);return mid?world(hand).lerp(world(mid),.75):world(hand).add(v(0,-.035,0))}
  function armIK(side,target,pole){const upper=get('upperarm.'+side),fore=get('forearm.'+side),twist=get('forearm_twist.'+side),hand=get('hand.'+side);const shoulder=world(upper),l1=shoulder.distanceTo(world(fore)),l2=world(fore).distanceTo(world(hand));const delta=target.clone().sub(shoulder),axis=delta.clone().normalize(),len=Math.max(Math.abs(l1-l2)+.002,Math.min(delta.length(),l1+l2-.002));const end=shoulder.clone().addScaledVector(axis,len),along=(l1*l1-l2*l2+len*len)/(2*len),height=Math.sqrt(Math.max(0,l1*l1-along*along));const bendDir=pole.clone().addScaledVector(axis,-pole.dot(axis)).normalize();const elbow=shoulder.clone().addScaledVector(axis,along).addScaledVector(bendDir,height);aim(upper,fore,elbow.clone().sub(shoulder));const dir=end.clone().sub(world(fore));aim(fore,twist,dir);aim(twist,hand,dir);return dir.normalize()}
  function orientBell(bell,pos,axis,tilt=0){bell.position.copy(pos);bell.quaternion.setFromUnitVectors(v(1,0,0),axis.clone().normalize());if(tilt)bell.rotateX(tilt)}
@@ -63,9 +63,9 @@ async function run(){
  rest.forEach(({b,p,q})=>{b.position.copy(p);b.quaternion.copy(q)});gltf.scene.updateMatrixWorld(true);
  const bend=(1-Math.cos(2*Math.PI*t))/2,rad=Math.PI/180;
  const squat=kind==='goblet'||kind==='rackSquat',isRow=kind==='row'||kind==='gorilla',isSwing=kind==='swing'||kind==='singleSwing',fixed=kind==='hold'||kind==='rack',isClean=kind==='clean'||kind==='press';
- const rack=isClean?key(t,[[0,0],[.18,0],[.40,1],[kind==='press'?.72:.65,1],[.94,0],[1,0]]):0;
- const overhead=kind==='press'?key(t,[[0,0],[.43,0],[.60,1],[.70,1],[.82,0],[1,0]]):0;
- const h=fixed?0:isRow?.72:isSwing?1-bend:isClean?key(t,[[0,.85],[.16,1],[.38,0],[.78,0],[1,.85]]):bend;
+ const rack=isClean?sampleCurve(t,[[0,0],[.18,0],[.40,1],[kind==='press'?.72:.65,1],[.94,0],[1,0]]):0;
+ const overhead=kind==='press'?sampleCurve(t,[[0,0],[.43,0],[.60,1],[.70,1],[.82,0],[1,0]]):0;
+ const h=fixed?0:isRow?.72:isSwing?1-bend:isClean?sampleCurve(t,[[0,.85],[.16,1],[.38,0],[.78,0],[1,.85]]):bend;
  const thighAng=(4+(squat?72:kind==='rdl'?30:48)*h)*rad,shinAng=(2+(squat?32:kind==='rdl'?5:20)*h)*rad;
  let desiredHip=new THREE.Vector3();for(const side of ['L','R']){const f=feet[side];const sh=v(0,-Math.cos(shinAng),-Math.sin(shinAng)),th=v(0,-Math.cos(thighAng),Math.sin(thighAng));const target=f.pos.clone().addScaledVector(sh,-f.l2).addScaledVector(th,-f.l1);desiredHip.add(target.sub(f.thigh).multiplyScalar(.5))}
  pelvis.position.copy(p0).add(desiredHip);gltf.scene.updateMatrixWorld(true);
