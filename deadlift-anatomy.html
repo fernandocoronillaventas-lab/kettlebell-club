@@ -42,13 +42,14 @@ async function run(){
  if(!pid)throw Error('No se encontró el atributo anatómico');
  const groupBy=new Map(dict.muscles.map(m=>[m.id,m.group]));let primary=new Set(mainGroups.split(' '));let secondary=new Set(assistGroups.split(' '));const colors=new Float32Array(geo.getAttribute('position').count*3);
  const neutral=new THREE.Color(0xaeb8ba),red=new THREE.Color(0xd83c38),orange=new THREE.Color(0xe88a32);
- function paintColors(){for(let i=0;i<pid.count;i++){const id=pid.getX(i);const p=id?dict.parts[Math.floor((id-1)/2)]:null;const group=p&&groupBy.get(p.muscle);const c=$('mode').value==='gray'?neutral:primary.has(group)?red:secondary.has(group)||(assistGroups.includes('upper_back')&&p?.muscle==='trapezius')||(kind==='hinge'&&p?.muscle==='trapezius')?orange:neutral;colors[i*3]=c.r;colors[i*3+1]=c.g;colors[i*3+2]=c.b;}geo.setAttribute('color',new THREE.BufferAttribute(colors,3))}
+ const colorCache=new Map();
+ function paintColors(){const cacheKey=kind+'|'+mainGroups+'|'+assistGroups+'|'+$('mode').value;if(colorCache.has(cacheKey)){const attr=colorCache.get(cacheKey);colorCache.delete(cacheKey);colorCache.set(cacheKey,attr);geo.setAttribute('color',attr);return}const data=new Float32Array(colors.length);const palette=dict.parts.map(p=>{const group=groupBy.get(p.muscle);return $('mode').value==='gray'?neutral:primary.has(group)?red:secondary.has(group)||(assistGroups.includes('upper_back')&&p.muscle==='trapezius')||(kind==='hinge'&&p.muscle==='trapezius')?orange:neutral});for(let i=0;i<pid.count;i++){const id=pid.getX(i),c=id?palette[Math.floor((id-1)/2)]||neutral:neutral;data[i*3]=c.r;data[i*3+1]=c.g;data[i*3+2]=c.b}const attr=new THREE.BufferAttribute(data,3);colorCache.set(cacheKey,attr);if(colorCache.size>6)colorCache.delete(colorCache.keys().next().value);geo.setAttribute('color',attr)}
  paintColors();skin.material=new THREE.MeshStandardMaterial({vertexColors:true,roughness:.68,metalness:0,side:THREE.DoubleSide});
  const bones=new Map(skin.skeleton.bones.map(b=>[b.name.replace(/_/g,'_'),b]));function get(name){const b=bones.get(name)||bones.get(name.replace('.',''));if(!b)throw Error('Hueso ausente: '+name);return b}
  const rest=skin.skeleton.bones.map(b=>({b,p:b.position.clone(),q:b.quaternion.clone()}));gltf.scene.updateMatrixWorld(true);
  const v=(x,y,z)=>new THREE.Vector3(x,y,z),world=b=>b.getWorldPosition(new THREE.Vector3()),wq=b=>b.getWorldQuaternion(new THREE.Quaternion()),pelvis=get('pelvis'),p0=pelvis.position.clone(),pWorld=world(pelvis),feet={};
  for(const side of ['L','R']){const f=get('foot.'+side),t=get('thigh.'+side),k=get('shin.'+side);feet[side]={pos:world(f),q:wq(f),thigh:world(t),l1:world(t).distanceTo(world(k)),l2:world(k).distanceTo(world(f))}}
- function setWorldQ(b,q){const parent=b.parent.getWorldQuaternion(new THREE.Quaternion());b.quaternion.copy(parent.invert().multiply(q));gltf.scene.updateMatrixWorld(true)}
+ function setWorldQ(b,q){const parent=b.parent.getWorldQuaternion(new THREE.Quaternion());b.quaternion.copy(parent.invert().multiply(q));b.updateWorldMatrix(true,false)}
  function aim(b,child,direction){const now=world(child).sub(world(b)).normalize(),d=direction.clone().normalize();const delta=new THREE.Quaternion().setFromUnitVectors(now,d);setWorldQ(b,delta.multiply(wq(b)))}
  function kettlebell(){const g=new THREE.Group(),m=new THREE.MeshStandardMaterial({color:0x263e42,roughness:.47,metalness:.22});const ball=new THREE.Mesh(new THREE.SphereGeometry(.080,32,20),m);ball.scale.set(1,.89,1);ball.position.y=-.125;g.add(ball);
  const curve=new THREE.CatmullRomCurve3([v(-.067,-.080,0),v(-.072,-.032,0),v(-.052,0,0),v(0,0,0),v(.052,0,0),v(.072,-.032,0),v(.067,-.080,0)]);g.add(new THREE.Mesh(new THREE.TubeGeometry(curve,32,.009,12,false),m));scene.add(g);return g}
@@ -120,7 +121,7 @@ async function run(){
  const tilt=isClean?(-rack*1.85+overhead*.35):isSwing?-bend*.95:(kind==='rack'||kind==='rackSquat')?-1.85:0;orientBell(bells[side],grip(side),handFrame(side).across,tilt);bells[side].visible=count===2||side==='R';
  }
  if(['goblet','swing','reverse','lateral','sumo','bridge'].includes(kind)){const l=grip('L'),r=grip('R');orientBell(bells.R,l.clone().add(r).multiplyScalar(.5),l.clone().sub(r),kind==='swing'?-bend*.95:kind==='bridge'?Math.PI/2:0)}
- ground.visible=kind!=='push';skin.skeleton.update();
+ ground.visible=kind!=='push';gltf.scene.updateMatrixWorld(true);skin.skeleton.update();
  ground.visible=kind!=='push';
 
  }
@@ -129,13 +130,11 @@ async function run(){
  let lastSnapshot=-Infinity;function snapshot(now){if(embed!=='preview'||parent===window||now-lastSnapshot<1800)return;lastSnapshot=now;try{const c=document.createElement('canvas');c.width=240;c.height=Math.max(1,Math.round(240*renderer.domElement.height/renderer.domElement.width));c.getContext('2d').drawImage(renderer.domElement,0,0,c.width,c.height);parent.postMessage({type:'kb-preview',image:c.toDataURL('image/webp',.78)},location.origin)}catch{}}
  function frame(now){const dt=Math.min(.05,(now-last)/1000);last=now;if(playing){phase=(phase+dt*Number($('speed').value)/(kind==='press'?5.4:kind==='clean'?4.2:kind==='gorilla'?4.4:3.6))%1;$('phase').value=Math.round(phase*1000);pose(phase)}render();snapshot(now);requestAnimationFrame(frame)}
  if(embed==='engine'){
-  stage.style.cssText='width:220px;height:260px;max-height:none;aspect-ratio:auto';renderer.setSize(220,260,false);renderer.setPixelRatio(1);
-  let batch=[],cursor=0,loadedKind='',busy=false;const frames=new Map();
-  window.addEventListener('message',e=>{if(e.origin!==location.origin||e.source!==parent||e.data?.type!=='kb-engine-batch'||!Array.isArray(e.data.names))return;batch=[...new Set(e.data.names.filter(n=>Object.hasOwn(catalog,n)))];cursor=0});
+  stage.style.cssText='width:220px;height:260px;max-height:none;aspect-ratio:auto';renderer.setPixelRatio(1);renderer.setSize(220,260,false);
+  let loadedKind='';const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
   function selectEngine(name){if(loadedKind===name)return;loadedKind=name;[kind,count,mainGroups,assistGroups]=catalog[name].p;primary=new Set(mainGroups.split(' '));secondary=new Set(assistGroups.split(' '));paintColors();resize()}
-  const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
-  async function engineTick(){if(busy||!batch.length)return;busy=true;try{const name=batch[cursor++%batch.length];selectEngine(name);const period=kind==='press'?5400:kind==='clean'?4200:kind==='gorilla'?4400:3600;const t=reduce?0:(performance.now()%period)/period;pose(t);render();const bitmap=await createImageBitmap(renderer.domElement);parent.postMessage({type:'kb-engine-frame',name,bitmap},location.origin,[bitmap])}catch(err){console.error(err);parent.postMessage({type:'kb-engine-error',message:String(err)},location.origin)}finally{busy=false}}
-  parent.postMessage({type:'kb-engine-ready'},location.origin);setInterval(engineTick,55);return;
+  window.kbRenderPreview=function(name,now){if(!Object.hasOwn(catalog,name))return false;selectEngine(name);const period=kind==='press'?5400:kind==='clean'?4200:kind==='gorilla'?4400:3600;pose(reduce?0:(now%period)/period);render();parent.kbPaintFrame(name,renderer.domElement);return true};
+  parent.postMessage({type:'kb-engine-ready'},location.origin);return;
  }
  resize();new ResizeObserver(resize).observe(stage);pose(0);render();snapshot(performance.now());
  document.querySelectorAll('button,select,input').forEach(e=>e.disabled=false);
