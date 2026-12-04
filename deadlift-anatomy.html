@@ -23,10 +23,19 @@ async function run(){
  const camera=new THREE.OrthographicCamera(-1,1,1,-1,.01,20);
  scene.add(new THREE.HemisphereLight(0xffffff,0x84988e,2.0));const key=new THREE.DirectionalLight(0xfff7ee,3.0);key.position.set(3,5,4);scene.add(key);const rim=new THREE.DirectionalLight(0xcce0ff,1.4);rim.position.set(-3,2,-4);scene.add(rim);
  const ground=new THREE.Mesh(new THREE.CircleGeometry(.72,64),new THREE.MeshBasicMaterial({color:0xc6d4cf}));ground.rotation.x=-Math.PI/2;ground.position.y=.001;scene.add(ground);
- const [gltf,dict]=await Promise.all([new GLTFLoader().loadAsync(source+'model/body_superficial.app5m.glb'),fetch(source+'data/muscles.json').then(r=>{if(!r.ok)throw Error('No se pudo descargar el diccionario muscular');return r.json()})]);
+ const [buffer,dict]=await Promise.all([fetch(source+'model/body_superficial.app5m.glb').then(r=>{if(!r.ok)throw Error('No se pudo descargar la malla');return r.arrayBuffer()}),fetch(source+'data/muscles.json').then(r=>{if(!r.ok)throw Error('No se pudo descargar el diccionario muscular');return r.json()})]);
+ const raw=new DataView(buffer),jsonLen=raw.getUint32(12,true),meta=JSON.parse(new TextDecoder().decode(new Uint8Array(buffer,20,jsonLen))),binaryStart=20+jsonLen+8;
+ const gltf=await new GLTFLoader().parseAsync(buffer,source+'model/');
+
  scene.add(gltf.scene);let skin;gltf.scene.traverse(o=>{if(o.isSkinnedMesh)skin=o});
  if(!skin)throw Error('El modelo no contiene una malla articulada');
- skin.frustumCulled=false;const geo=skin.geometry;const pid=geo.getAttribute('_part_id')||geo.getAttribute('_PART_ID');
+ skin.frustumCulled=false;const geo=skin.geometry;
+ // The source's weights are unnormalized uint8; convert from the original
+ // interleaved GLB buffer rather than relying on loader integer normalization.
+ const wa=meta.accessors[meta.meshes[0].primitives[0].attributes.WEIGHTS_0],wv=meta.bufferViews[wa.bufferView],w=new Float32Array(wa.count*4);
+ for(let i=0;i<wa.count;i++){const offset=binaryStart+(wv.byteOffset||0)+(wa.byteOffset||0)+i*wv.byteStride;let sum=0;for(let j=0;j<4;j++)sum+=raw.getUint8(offset+j);for(let j=0;j<4;j++)w[4*i+j]=sum?raw.getUint8(offset+j)/sum:(j===0?1:0)}
+ geo.setAttribute('skinWeight',new THREE.BufferAttribute(w,4));
+ const pid=geo.getAttribute('_part_id')||geo.getAttribute('_PART_ID');
  if(!pid)throw Error('No se encontró el atributo anatómico');
  const groupBy=new Map(dict.muscles.map(m=>[m.id,m.group]));const primary=new Set(['glutes','hamstrings','quads']);const secondary=new Set(['lower_back','abs','forearms','hands']);const colors=new Float32Array(geo.getAttribute('position').count*3);
  const neutral=new THREE.Color(0xaeb8ba),red=new THREE.Color(0xd83c38),orange=new THREE.Color(0xe88a32);
