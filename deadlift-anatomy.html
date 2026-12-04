@@ -25,7 +25,7 @@ async function run(){
  renderer.setPixelRatio(Math.min(devicePixelRatio,embed==='preview'?1.25:2));renderer.setClearColor(0xe8efed,1);renderer.outputColorSpace=THREE.SRGBColorSpace;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.25;stage.prepend(renderer.domElement);
  const camera=new THREE.OrthographicCamera(-1,1,1,-1,.01,20);
  scene.add(new THREE.HemisphereLight(0xffffff,0x84988e,2.0));const key=new THREE.DirectionalLight(0xfff7ee,3.0);key.position.set(3,5,4);scene.add(key);const rim=new THREE.DirectionalLight(0xcce0ff,1.4);rim.position.set(-3,2,-4);scene.add(rim);
- const ground=new THREE.Mesh(new THREE.CircleGeometry(.72,64),new THREE.MeshBasicMaterial({color:0xc6d4cf}));ground.rotation.x=-Math.PI/2;ground.position.y=.001;scene.add(ground);
+ const ground=new THREE.Mesh(new THREE.CircleGeometry(kind==='push'?1.18:.72,64),new THREE.MeshBasicMaterial({color:0xc6d4cf}));ground.rotation.x=-Math.PI/2;ground.position.y=.001;scene.add(ground);
  const [buffer,dict]=await Promise.all([fetch(source+'model/body_superficial.app5m.glb').then(r=>{if(!r.ok)throw Error('No se pudo descargar la malla');return r.arrayBuffer()}),fetch(source+'data/muscles.json').then(r=>{if(!r.ok)throw Error('No se pudo descargar el diccionario muscular');return r.json()})]);
  const raw=new DataView(buffer),jsonLen=raw.getUint32(12,true),meta=JSON.parse(new TextDecoder().decode(new Uint8Array(buffer,20,jsonLen))),binaryStart=20+jsonLen+8;
  const gltf=await new GLTFLoader().parseAsync(buffer,source+'model/');
@@ -88,9 +88,9 @@ async function run(){
    const push=kind==='push',bridge=kind==='bridge';
    pelvis.position.copy(p0);gltf.scene.updateMatrixWorld(true);
    const floorRot=new THREE.Quaternion().setFromAxisAngle(v(1,0,0),push?Math.PI/2:-Math.PI/2);setWorldQ(pelvis,floorRot.multiply(wq(pelvis)));
-   const targetHip=v(0,push?mix(.52,.23,bend):bridge?mix(.15,.34,bend):.15,push?-.26:0);
+   const targetHip=v(0,push?mix(.40,.22,bend):bridge?mix(.15,.34,bend):.15,push?-.18:0);
    const delta=targetHip.clone().sub(world(pelvis));pelvis.position.add(delta);gltf.scene.updateMatrixWorld(true);
-   for(const side of ['L','R']){const sign=side==='L'?1:-1;const ankle=v(sign*.12,.075,push?-.95:.48);const fq=new THREE.Quaternion().setFromAxisAngle(v(1,0,0),push?Math.PI/2:0).multiply(feet[side].q);leg(side,ankle,v(sign*.08,push?-.1:1,push?1:-.15),fq)}
+   for(const side of ['L','R']){const sign=side==='L'?1:-1;const ankle=v(sign*.12,.075,push?-.91:.48);const fq=new THREE.Quaternion().setFromAxisAngle(v(1,0,0),push?Math.PI/2:0).multiply(feet[side].q);leg(side,ankle,v(sign*.08,push?-.1:1,push?1:-.15),fq)}
  }
  const shoulders={L:world(get('upperarm.L')),R:world(get('upperarm.R'))},center=shoulders.L.clone().add(shoulders.R).multiplyScalar(.5);
  for(const side of ['L','R']){const sign=side==='L'?1:-1,s=shoulders[side],active=count===2||side==='R';let target=s.clone().add(v(sign*.025,-.55,0)),pole=v(sign*.15,-.2,-1);
@@ -101,7 +101,7 @@ async function run(){
  if(kind==='sumo'){target=center.clone().add(v(sign*.035,-.54,.10));pole=v(sign*.20,0,-1)}
  if(kind==='bridge'){target=world(pelvis).add(v(sign*.075,.12,.025));pole=v(sign,0,-.25)}
  if(kind==='floor'){target=s.clone().add(v(active?sign*.055:sign*.24,active?mix(.12,.52,bend):.04,0));pole=v(sign,0,-.12)}
- if(kind==='push'){target=v(s.x,.045,s.z+.035);pole=v(sign*.6,0,-1)}
+ if(kind==='push'){target=v(sign*.22,.075,.43);pole=v(sign*.65,0,-1)}
  const dir=armIK(side,target,pole);
  const hand=get('hand.'+side);const mid=digit(side,'middle','01');if(mid){const desired=dir.clone();if(['goblet','reverse','lateral','sumo','bridge'].includes(kind))desired.set(-sign*.8,.15,.2);else if((kind==='rack'||kind==='rackSquat'||isClean)&&active)desired.set(-sign*.15,overhead>.5?1:.55,.35);aim(hand,mid,desired)}
  // Match the two palms to the same overhand grip plane; neutral grips face inward.
@@ -120,9 +120,11 @@ async function run(){
  }
  if(['goblet','swing','reverse','lateral','sumo','bridge'].includes(kind)){const l=grip('L'),r=grip('R');orientBell(bells.R,l.clone().add(r).multiplyScalar(.5),l.clone().sub(r),kind==='swing'?-bend*.95:kind==='bridge'?Math.PI/2:0)}
  skin.skeleton.update();
+ if(kind==='push'){ground.visible=false;}
+
  }
- function resize(){const w=stage.clientWidth,h=stage.clientHeight;renderer.setSize(w,h,false);const aspect=w/h,half=1.04;camera.left=-half*aspect;camera.right=half*aspect;camera.top=half;camera.bottom=-half;camera.updateProjectionMatrix()}
- function render(){const a=angle*Math.PI/180;const floorView=['bridge','floor','push'].includes(kind);camera.position.set(3.5*Math.sin(a),floorView?1.8:1.0,3.5*Math.cos(a));camera.lookAt(0,floorView?.30:.85,0);renderer.render(scene,camera)}
+ function resize(){const w=stage.clientWidth,h=stage.clientHeight;renderer.setSize(w,h,false);const aspect=w/h,half=kind==='push'?Math.max(.78,1.24/Math.max(aspect,.1)):1.04;camera.left=-half*aspect;camera.right=half*aspect;camera.top=half;camera.bottom=-half;camera.updateProjectionMatrix()}
+ function render(){const a=(kind==='push'?angle+45:angle)*Math.PI/180;const floorView=['bridge','floor','push'].includes(kind);camera.position.set(3.5*Math.sin(a),floorView?1.8:1.0,3.5*Math.cos(a));camera.lookAt(0,kind==='push'?.26:floorView?.30:.85,kind==='push'?-.08:0);renderer.render(scene,camera)}
  function frame(now){const dt=Math.min(.05,(now-last)/1000);last=now;if(playing){phase=(phase+dt*Number($('speed').value)/(kind==='press'?5.4:kind==='clean'?4.2:kind==='gorilla'?4.4:3.6))%1;$('phase').value=Math.round(phase*1000);pose(phase)}render();requestAnimationFrame(frame)}
  resize();new ResizeObserver(resize).observe(stage);pose(0);render();
  document.querySelectorAll('button,select,input').forEach(e=>e.disabled=false);
