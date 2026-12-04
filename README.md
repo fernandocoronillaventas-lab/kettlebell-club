@@ -1,1 +1,16 @@
-# kettlebell-club
+# Kettlebell Club
+
+## Arquitectura v4.8
+- `exercise-library.js`: fuente única del catálogo, compartida por las tarjetas, rutinas, temporizador y visor anatómico.
+- `deadlift-anatomy.html`: motor 3D y perfiles biomecánicos. Reutiliza el catálogo y su duración de ciclo.
+- `weeks.json`: nuevas semanas publicadas. Las rutinas y registros previos conservan sus claves.
+- `scripts/validate-library.cjs`: valida catálogo, perfiles conocidos, referencias de rutinas y sintaxis. Ejecutar con Node.js: `node scripts/validate-library.cjs`.
+
+## Incorporación de ejercicios
+1. Añadir una entrada con una clave inglesa estable, nombre español, equipamiento, indicación técnica, categoría, agarre, nivel, perfil p (tipo, número de pesas, músculos principales y secundarios), periodMs y estado draft.
+2. Para un movimiento realmente nuevo, implementar su perfil en el motor, incorporar su tipo al validador y verificar que su recorrido, agarre y apoyos sean correctos. No reutilizar un perfil solo por semejanza nominal.
+3. Revisar visualmente las fases inicial, intermedia y final, en tarjeta, detalle y móvil. La validación de código no certifica biomecánica.
+4. Cambiar estado a active tras la revisión. Añadir a weeks.json solo claves activas. Mantener claves antiguas para historial.
+5. Ejecutar el validador, actualizar las versiones de caché cuando cambien los archivos y publicar. El catálogo no impone un límite fijo de ejercicios.
+
+Las 21 animaciones migradas conservan los perfiles actuales y tienen revisión visual pendiente. La rutina semanal de ChatGPT no publica por sí sola; requiere una integración autorizada. No almacenar credenciales en este repositorio público.
