@@ -26,8 +26,7 @@ async function run(){
  const camera=new THREE.OrthographicCamera(-1,1,1,-1,.01,20);
  scene.add(new THREE.HemisphereLight(0xffffff,0x84988e,2.0));const key=new THREE.DirectionalLight(0xfff7ee,3.0);key.position.set(3,5,4);scene.add(key);const rim=new THREE.DirectionalLight(0xcce0ff,1.4);rim.position.set(-3,2,-4);scene.add(rim);
  const ground=new THREE.Mesh(new THREE.CircleGeometry(kind==='push'?1.18:.72,64),new THREE.MeshBasicMaterial({color:0xc6d4cf}));ground.rotation.x=-Math.PI/2;ground.position.y=.001;scene.add(ground);
- async function loadAsset(url){if(parent!==window&&typeof parent.kbLoadAsset==='function')return parent.kbLoadAsset(url);let cache;try{cache=await caches.open('kb-anatomy-assets-v1');const hit=await cache.match(url);if(hit)return await hit.arrayBuffer()}catch{}const r=await fetch(url);if(!r.ok)throw Error('No se pudo cargar el recurso anatómico');if(cache)try{await cache.put(url,r.clone())}catch{}return r.arrayBuffer()}
- const [buffer,dict]=await Promise.all([loadAsset(source+'model/body_superficial.app5m.glb'),loadAsset(source+'data/muscles.json').then(b=>JSON.parse(new TextDecoder().decode(b)))]);
+ const [buffer,dict]=await Promise.all([fetch(source+'model/body_superficial.app5m.glb',{cache:'force-cache'}).then(r=>{if(!r.ok)throw Error('No se pudo descargar la malla');return r.arrayBuffer()}),fetch(source+'data/muscles.json',{cache:'force-cache'}).then(r=>{if(!r.ok)throw Error('No se pudo descargar el diccionario muscular');return r.json()})]);
  const raw=new DataView(buffer),jsonLen=raw.getUint32(12,true),meta=JSON.parse(new TextDecoder().decode(new Uint8Array(buffer,20,jsonLen))),binaryStart=20+jsonLen+8;
  const gltf=await new GLTFLoader().parseAsync(buffer,source+'model/');
 
