@@ -1,0 +1,74 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#101b1b"><title>Kettlebell Club · Anatomía avanzada</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#101b1b;color:#f2f7f4;font:16px/1.5 -apple-system,BlinkMacSystemFont,Arial,sans-serif}main{max-width:720px;margin:auto;padding:22px 16px 50px}a{color:#d9f29a}header{display:flex;justify-content:space-between;align-items:center;gap:12px}small,p{color:#a9bfba}h1{font-size:36px;letter-spacing:-.05em;margin:15px 0 4px}h2{font-size:19px;margin:12px 0}section{background:#1b2a29;border:1px solid #344643;border-radius:18px;padding:13px;margin:14px 0}.stage{position:relative;overflow:hidden;background:#e8efed;border-radius:14px;aspect-ratio:4/5;max-height:560px;touch-action:none}.stage canvas{display:block;width:100%;height:100%}.stage label{position:absolute;top:12px;left:12px;color:#425651;font-size:10px;font-weight:800;letter-spacing:.08em;pointer-events:none}.status{font-size:13px}.row{display:flex;gap:8px;margin:10px 0}.row>*{flex:1;min-width:0}button,select{border:1px solid #425651;border-radius:11px;background:#142220;color:#f2f7f4;min-height:44px;padding:8px;font:inherit}button:disabled,select:disabled,input:disabled{opacity:.45}.primary{background:#d9f29a;color:#142220;font-weight:800}input[type=range]{width:100%;accent-color:#d9f29a}label{font-size:13px;color:#a9bfba;display:block}select{display:block;width:100%}.legend{display:flex;flex-wrap:wrap;gap:12px;font-size:12px;color:#a9bfba}.dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:5px}.error{color:#ffbe96}.credit{font-size:12px;color:#a9bfba}
+</style>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.169.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.169.0/examples/jsm/"}}</script></head>
+<body><main><header><strong style="font-size:12px;letter-spacing:.12em;color:#d9f29a">KETTLEBELL CLUB / LAB 3D</strong><a href="./">Volver a rutina</a></header><h1>Peso muerto</h1><p>2 pesas · prototipo con malla anatómica y esqueleto articulado</p>
+<section><div class="stage" id="stage"><label>MODELO ANATÓMICO · PROTOTIPO</label></div><p class="status" id="status" role="status">Preparando el visor 3D. La primera carga requiere conexión.</p>
+<div class="row"><button id="play" class="primary" disabled>Pausar</button><button id="reset" disabled>Reiniciar</button></div>
+<div class="row"><label>Velocidad<select id="speed" disabled><option value=".5">0.5× · lento</option><option value="1" selected>1× · normal</option><option value="1.5">1.5× · rápido</option></select></label><label>Visualización<select id="mode" disabled><option value="muscle">Músculos destacados</option><option value="gray">Anatomía neutra</option></select></label></div>
+<label>Girar modelo<input id="angle" type="range" min="-180" max="180" value="38" disabled></label><div class="row"><button data-angle="0" disabled>Frontal</button><button data-angle="90" disabled>Lateral</button><button data-angle="180" disabled>Posterior</button></div><label>Posición de la repetición<input id="phase" type="range" min="0" max="1000" value="0" disabled></label>
+<div class="legend"><span><i class="dot" style="background:#d83c38"></i>Principales</span><span><i class="dot" style="background:#e88a32"></i>Secundarios</span><span><i class="dot" style="background:#aeb8ba"></i>Otros</span></div></section>
+<section><h2>Técnica</h2><p>Desplaza la cadera hacia atrás, flexiona las rodillas según sea necesario y mantén las pesas cerca del cuerpo. Regresa a la posición erguida sin hiperextender la espalda.</p><p>Glúteos, isquiotibiales y cuádriceps: principales. Erectores espinales, abdomen, trapecios y agarre: secundarios o estabilizadores.</p><p class="credit">La animación y los colores son orientativos, no una medición de activación ni una validación biomecánica. No uses una carga que no controles.</p><a href="./deadlift-3d.html">Ver prototipo anterior (sin modelo externo)</a></section>
+<section class="credit"><h2>Créditos y licencia</h2>Modelo Heatsy Body Model, adaptación de DDDEV LTD (2026), derivado de Z-Anatomy (Gauthier Kervyn y Marcin Zielinski) y BodyParts3D, © The Database Center for Life Science. <a href="https://github.com/heatsy-app/heatsy-body-model/tree/6cf6a0ae7c63bcffca1137ddcec14a31b7254a6d">Modelo original y avisos de atribución</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>. Adaptación de visualización: colores por ejercicio y pose de peso muerto de Kettlebell Club, disponible bajo CC BY-SA 4.0. El código y la animación originales de Heatsy no se incluyen. No implica respaldo de los autores.</section></main>
+<script type="module">
+const $=id=>document.getElementById(id);
+const status=$('status');
+const source='https://cdn.jsdelivr.net/gh/heatsy-app/heatsy-body-model@6cf6a0ae7c63bcffca1137ddcec14a31b7254a6d/';
+async function run(){
+ const THREE=await import('three');
+ const {GLTFLoader}=await import('three/addons/loaders/GLTFLoader.js');
+ const stage=$('stage'), scene=new THREE.Scene(), renderer=new THREE.WebGLRenderer({antialias:true,alpha:true});
+ renderer.setPixelRatio(Math.min(devicePixelRatio,2));renderer.setClearColor(0xe8efed,1);renderer.outputColorSpace=THREE.SRGBColorSpace;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.25;stage.prepend(renderer.domElement);
+ const camera=new THREE.OrthographicCamera(-1,1,1,-1,.01,20);
+ scene.add(new THREE.HemisphereLight(0xffffff,0x84988e,2.0));const key=new THREE.DirectionalLight(0xfff7ee,3.0);key.position.set(3,5,4);scene.add(key);const rim=new THREE.DirectionalLight(0xcce0ff,1.4);rim.position.set(-3,2,-4);scene.add(rim);
+ const ground=new THREE.Mesh(new THREE.CircleGeometry(.72,64),new THREE.MeshBasicMaterial({color:0xc6d4cf}));ground.rotation.x=-Math.PI/2;ground.position.y=.001;scene.add(ground);
+ const [gltf,dict]=await Promise.all([new GLTFLoader().loadAsync(source+'model/body_superficial.app5m.glb'),fetch(source+'data/muscles.json').then(r=>{if(!r.ok)throw Error('No se pudo descargar el diccionario muscular');return r.json()})]);
+ scene.add(gltf.scene);let skin;gltf.scene.traverse(o=>{if(o.isSkinnedMesh)skin=o});
+ if(!skin)throw Error('El modelo no contiene una malla articulada');
+ skin.frustumCulled=false;const geo=skin.geometry;const pid=geo.getAttribute('_part_id')||geo.getAttribute('_PART_ID');
+ if(!pid)throw Error('No se encontró el atributo anatómico');
+ const groupBy=new Map(dict.muscles.map(m=>[m.id,m.group]));const primary=new Set(['glutes','hamstrings','quads']);const secondary=new Set(['lower_back','abs','forearms','hands']);const colors=new Float32Array(geo.getAttribute('position').count*3);
+ const neutral=new THREE.Color(0xaeb8ba),red=new THREE.Color(0xd83c38),orange=new THREE.Color(0xe88a32);
+ function paintColors(){for(let i=0;i<pid.count;i++){const id=pid.getX(i);const p=id?dict.parts[Math.floor((id-1)/2)]:null;const group=p&&groupBy.get(p.muscle);const c=$('mode').value==='gray'?neutral:primary.has(group)?red:secondary.has(group)||p?.muscle==='trapezius'?orange:neutral;colors[i*3]=c.r;colors[i*3+1]=c.g;colors[i*3+2]=c.b;}geo.setAttribute('color',new THREE.BufferAttribute(colors,3))}
+ paintColors();skin.material=new THREE.MeshStandardMaterial({vertexColors:true,roughness:.68,metalness:0,side:THREE.DoubleSide});
+ const bones=new Map(skin.skeleton.bones.map(b=>[b.name.replace(/_/g,'_'),b]));function get(name){const b=bones.get(name)||bones.get(name.replace('.',''));if(!b)throw Error('Hueso ausente: '+name);return b}
+ const rest=skin.skeleton.bones.map(b=>({b,p:b.position.clone(),q:b.quaternion.clone()}));gltf.scene.updateMatrixWorld(true);
+ const v=(x,y,z)=>new THREE.Vector3(x,y,z),world=b=>b.getWorldPosition(new THREE.Vector3()),wq=b=>b.getWorldQuaternion(new THREE.Quaternion()),pelvis=get('pelvis'),p0=pelvis.position.clone(),pWorld=world(pelvis),feet={};
+ for(const side of ['L','R']){const f=get('foot.'+side),t=get('thigh.'+side),k=get('shin.'+side);feet[side]={pos:world(f),q:wq(f),thigh:world(t),l1:world(t).distanceTo(world(k)),l2:world(k).distanceTo(world(f))}}
+ function setWorldQ(b,q){const parent=b.parent.getWorldQuaternion(new THREE.Quaternion());b.quaternion.copy(parent.invert().multiply(q));gltf.scene.updateMatrixWorld(true)}
+ function aim(b,child,direction){const now=world(child).sub(world(b)).normalize(),d=direction.clone().normalize();const delta=new THREE.Quaternion().setFromUnitVectors(now,d);setWorldQ(b,delta.multiply(wq(b)))}
+ function kettlebell(){const g=new THREE.Group(),m=new THREE.MeshStandardMaterial({color:0x263e42,roughness:.55,metalness:.15});const ball=new THREE.Mesh(new THREE.SphereGeometry(.085,24,16),m);ball.scale.set(1,.9,1);ball.position.y=-.14;g.add(ball);const tor=new THREE.Mesh(new THREE.TorusGeometry(.052,.012,10,28),m);tor.position.y=-.045;g.add(tor);scene.add(g);return g}
+ const bells={L:kettlebell(),R:kettlebell()};let phase=0,playing=!matchMedia('(prefers-reduced-motion: reduce)').matches,angle=38,last=performance.now();
+ function pose(t){
+  rest.forEach(({b,p,q})=>{b.position.copy(p);b.quaternion.copy(q)});gltf.scene.updateMatrixWorld(true);
+  const bend=(1-Math.cos(2*Math.PI*t))/2,rad=Math.PI/180;
+  const thighAng=(4+48*bend)*rad,shinAng=(2+20*bend)*rad;
+  let desiredHip=new THREE.Vector3();
+  for(const side of ['L','R']){const f=feet[side];const sh=v(0,-Math.cos(shinAng),-Math.sin(shinAng)),th=v(0,-Math.cos(thighAng),Math.sin(thighAng));const target=f.pos.clone().addScaledVector(sh,-f.l2).addScaledVector(th,-f.l1);desiredHip.add(target.sub(f.thigh).multiplyScalar(.5))}
+  pelvis.position.copy(p0).add(desiredHip);gltf.scene.updateMatrixWorld(true);
+  const rotation=new THREE.Quaternion().setFromAxisAngle(v(1,0,0),bend*48*rad);setWorldQ(pelvis,rotation.multiply(wq(pelvis)));
+  for(const side of ['L','R']){const thigh=get('thigh.'+side),shin=get('shin.'+side),foot=get('foot.'+side);
+   const ankle=feet[side].pos,hip=world(thigh),d=ankle.clone().sub(hip),len=d.length(),l1=feet[side].l1,l2=feet[side].l2,axis=d.clone().normalize();
+   const along=(l1*l1-l2*l2+len*len)/(2*Math.max(len,.001)),height=Math.sqrt(Math.max(0,l1*l1-along*along));const forward=v(0,0,1).addScaledVector(axis,-axis.z).normalize();const knee=hip.clone().addScaledVector(axis,along).addScaledVector(forward,height);
+   aim(thigh,shin,knee.clone().sub(hip));aim(shin,foot,ankle.clone().sub(world(shin)));setWorldQ(foot,feet[side].q);
+   const upper=get('upperarm.'+side),fore=get('forearm.'+side),twist=get('forearm_twist.'+side),hand=get('hand.'+side);const sideSign=side==='L'?1:-1;
+   aim(upper,fore,v(sideSign*.07,-1,bend*.035));aim(fore,twist,v(0,-1,0));aim(twist,hand,v(0,-1,0));
+   for(const finger of ['index','middle','ring','pinky'])for(const no of ['01','02','03']){const f=bones.get(finger+'_'+no+'.'+side)||bones.get(finger+'_'+no+side);if(f)f.rotateX(.30)}
+   gltf.scene.updateMatrixWorld(true);bells[side].position.copy(world(hand)).add(v(0,-.055,0));
+  }
+  skin.skeleton.update();
+ }
+ function resize(){const w=stage.clientWidth,h=stage.clientHeight;renderer.setSize(w,h,false);const aspect=w/h,half=1.04;camera.left=-half*aspect;camera.right=half*aspect;camera.top=half;camera.bottom=-half;camera.updateProjectionMatrix()}
+ function render(){const a=angle*Math.PI/180;camera.position.set(3.5*Math.sin(a),1.0,3.5*Math.cos(a));camera.lookAt(0,.85,0);renderer.render(scene,camera)}
+ function frame(now){const dt=Math.min(.05,(now-last)/1000);last=now;if(playing){phase=(phase+dt*Number($('speed').value)/3.6)%1;$('phase').value=Math.round(phase*1000);pose(phase)}render();requestAnimationFrame(frame)}
+ resize();new ResizeObserver(resize).observe(stage);pose(0);render();
+ document.querySelectorAll('button,select,input').forEach(e=>e.disabled=false);
+ $('play').textContent=playing?'Pausar':'Reproducir';$('play').onclick=()=>{playing=!playing;$('play').textContent=playing?'Pausar':'Reproducir'};$('reset').onclick=()=>{phase=0;pose(0);$('phase').value=0};$('mode').onchange=paintColors;
+ $('phase').oninput=()=>{playing=false;$('play').textContent='Reproducir';phase=Number($('phase').value)/1000;pose(phase)};
+ $('angle').oninput=()=>angle=Number($('angle').value);document.querySelectorAll('[data-angle]').forEach(b=>b.onclick=()=>{$('angle').value=b.dataset.angle;angle=Number(b.dataset.angle)});
+ let drag=null;stage.addEventListener('pointerdown',e=>{drag=e.clientX;stage.setPointerCapture(e.pointerId)});stage.addEventListener('pointermove',e=>{if(drag===null)return;angle=((angle+(e.clientX-drag)*.65+540)%360)-180;drag=e.clientX;$('angle').value=angle});stage.addEventListener('pointerup',()=>drag=null);stage.addEventListener('pointercancel',()=>drag=null);
+ status.textContent='Modelo anatómico cargado. Arrastra para girar o utiliza los controles.';requestAnimationFrame(frame)
+}
+run().catch(e=>{status.className='status error';status.textContent='No se pudo cargar el nuevo modelo: '+e.message+'. Puedes usar el prototipo anterior en el enlace de abajo.';console.error(e)});
+</script></body></html>
