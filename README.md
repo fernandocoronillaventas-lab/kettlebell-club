@@ -17,3 +17,6 @@ Las 21 animaciones migradas conservan los perfiles actuales y tienen revisión v
 
 ## Garmin FIT v5.0
 Exportación por sesión o semana ZIP. HIIT o genérico. Los bloques temporizados conservan duración; repeticiones en notas, no conteo automático. USB a GARMIN/NewFiles, compatibilidad Fénix 8 pendiente de prueba. Sin datos personales ni credenciales. Training API requiere autorización; enlace en la aplicación. Prueba: node scripts/validate-fit.cjs.
+
+## Inicio v5.1
+Portada independiente, calendario contextual (fechas exactas para FIRST e IDs ISO de lunes), acceso a sesiones y Garmin privado. Consulta automática en pantalla visible cada diez minutos tras autenticarse, sin persistir token ni métricas de recuperación. Vinculación manual confirmada de actividades HIIT/fuerza de fecha coincidente y duración mínima de diez minutos; almacena solo minutos, calorías y FC media en registros locales. Las sugerencias de recuperación son orientativas, no equivalen a Garmin Training Readiness ni modifican la rutina. FIT y Cloudflare v5 sin cambios.
