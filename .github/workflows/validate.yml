@@ -15,3 +15,4 @@ jobs:
         with:
           node-version: '22'
       - run: node scripts/validate-library.cjs
+      - run: node scripts/validate-fit.cjs

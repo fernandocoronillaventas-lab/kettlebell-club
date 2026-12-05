@@ -14,3 +14,6 @@
 5. Ejecutar el validador, actualizar las versiones de caché cuando cambien los archivos y publicar. El catálogo no impone un límite fijo de ejercicios.
 
 Las 21 animaciones migradas conservan los perfiles actuales y tienen revisión visual pendiente. La rutina semanal de ChatGPT no publica por sí sola; requiere una integración autorizada. No almacenar credenciales en este repositorio público.
+
+## Garmin FIT v5.0
+Exportación por sesión o semana ZIP. HIIT o genérico. Los bloques temporizados conservan duración; repeticiones en notas, no conteo automático. USB a GARMIN/NewFiles, compatibilidad Fénix 8 pendiente de prueba. Sin datos personales ni credenciales. Training API requiere autorización; enlace en la aplicación. Prueba: node scripts/validate-fit.cjs.
