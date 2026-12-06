@@ -26,3 +26,6 @@ Las cinco sesiones principales y la exportación FIT conservan su esquema y cump
 
 ## Calendario v5.3
 Inicio y Rutina muestran siete días. Sábado y domingo tienen borde discontinuo y etiqueta Opc.; al pulsarlos se abre su propuesta y se desplaza a la tarjeta. Se mantiene cumplimiento /5 y la exportación FIT de lunes a viernes. Cuando hoy cae en un fin de semana publicado, el calendario de Inicio muestra esa semana, aunque la próxima sesión principal sea el lunes siguiente.
+
+## v5.4 Sesiones opcionales
+Sábado y domingo abren una vista completa con tarjetas 3D, cuatro opciones, y temporizador de circuito opcional (no afecta /5). FIT HIIT para casa, carrera temporizada (distancia orientativa), combinado en dos archivos separados. Garmin permite vincular manualmente una actividad a la fecha opcional; se guarda una actividad por día en índice 5 o 6, compatible con respaldo. Las cinco sesiones principales no cambian. Aceptación FIT de carrera pendiente de prueba física; no hay envío inalámbrico.
