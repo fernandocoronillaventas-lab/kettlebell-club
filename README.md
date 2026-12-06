@@ -29,3 +29,6 @@ Inicio y Rutina muestran siete días. Sábado y domingo tienen borde discontinuo
 
 ## v5.4 Sesiones opcionales
 Sábado y domingo abren una vista completa con tarjetas 3D, cuatro opciones, y temporizador de circuito opcional (no afecta /5). FIT HIIT para casa, carrera temporizada (distancia orientativa), combinado en dos archivos separados. Garmin permite vincular manualmente una actividad a la fecha opcional; se guarda una actividad por día en índice 5 o 6, compatible con respaldo. Las cinco sesiones principales no cambian. Aceptación FIT de carrera pendiente de prueba física; no hay envío inalámbrico.
+
+## Motion Lab piloto (separado de v5.4)
+`motion-lab.html` usa la malla anatómica existente y `motion-pilot.js` para cinco movimientos (Deadlift, Goblet squat, Russian swing, Clean, Reverse lunge). Ajustes de ritmo, flexión, rack, apoyo trasero, luces, sombras y kettlebell. Incluye selector, fase y comparación con visor estable. Curvas orientativas, sin captura de movimiento ni piel humana. No reemplaza el visor de las rutinas. Revisión visual y biomecánica pendiente. Prueba: node scripts/validate-motion.cjs.
