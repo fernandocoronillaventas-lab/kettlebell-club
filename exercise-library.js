@@ -418,7 +418,7 @@ window.KB_LIBRARY = {
       "es": "Giro de tronco de pie",
       "name": "Standing Twist",
       "eq": "1 pesa ligera",
-      "cue": "Sujeta la pesa frente al torso con ambas manos; gira con amplitud moderada, sin forzar la zona lumbar. Usa carga ligera.",
+      "cue": "Sujeta la pesa frente al torso con ambas manos; gira con amplitud moderada, sin forzar la zona lumbar. Usa carga ligera. Si solo tienes 45 lb y no controlas la carga, realiza el giro sin pesa o conserva el Front rack hold.",
       "p": [
         "twist",
         1,
@@ -429,8 +429,8 @@ window.KB_LIBRARY = {
       "grip": "cuernos · dos manos",
       "level": "intermedio",
       "periodMs": 4800,
-      "status": "draft",
-      "quality": "visual-review-pending",
+      "status": "active",
+      "quality": "user-visual-approved",
       "source": "Video de referencia aportado por Fernando: Kettlebell Gladiator Exercises; adaptación controlada"
     },
     "Kettlebell Halo": {
@@ -448,8 +448,8 @@ window.KB_LIBRARY = {
       "grip": "cuernos · dos manos",
       "level": "intermedio",
       "periodMs": 6000,
-      "status": "draft",
-      "quality": "visual-review-pending",
+      "status": "active",
+      "quality": "user-visual-approved",
       "source": "Video de referencia aportado por Fernando: Kettlebell Gladiator Exercises; adaptación controlada"
     },
     "Standing Pullover": {
@@ -467,8 +467,8 @@ window.KB_LIBRARY = {
       "grip": "cuernos · dos manos",
       "level": "intermedio",
       "periodMs": 4800,
-      "status": "draft",
-      "quality": "visual-review-pending",
+      "status": "active",
+      "quality": "user-visual-approved",
       "source": "Video de referencia aportado por Fernando: Kettlebell Gladiator Exercises; adaptación controlada"
     },
     "Overhead Triceps Extension": {
@@ -486,8 +486,8 @@ window.KB_LIBRARY = {
       "grip": "cuernos · dos manos",
       "level": "intermedio",
       "periodMs": 4800,
-      "status": "draft",
-      "quality": "visual-review-pending",
+      "status": "active",
+      "quality": "user-visual-approved",
       "source": "Video de referencia aportado por Fernando: Kettlebell Gladiator Exercises; adaptación controlada"
     }
   }
