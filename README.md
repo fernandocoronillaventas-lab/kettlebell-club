@@ -23,3 +23,6 @@ Portada independiente, calendario contextual (fechas exactas para FIRST e IDs IS
 
 ## Fin de semana opcional v5.2
 Las cinco sesiones principales y la exportación FIT conservan su esquema y cumplimiento /5. Cada semana nueva puede incluir `weekend`, arreglo de dos objetos, sábado y domingo, con estructura exacta del ejemplo `KB_WEEKEND.DEFAULT` en `weekend.js`: `day`, `run:{kmMin,kmMax,minutes,cue}`, `home:{name,rounds,work,rest,items:[[clave activa,repeticiones]]}`, `combo`, `recovery`. Cada circuito añade 3 min iniciales y 3 finales; minutos = (work+rest)*rounds*items.length/60+6. Opciones ligeras, distancias orientativas y descanso válido; no se registran como obligación ni se incluyen en FIT. Semanas previas sin weekend muestran sugerencia predeterminada; FIRST incluye esa propuesta. El validador comprueba el esquema y referencias. No modifica Garmin ni timer.
+
+## Calendario v5.3
+Inicio y Rutina muestran siete días. Sábado y domingo tienen borde discontinuo y etiqueta Opc.; al pulsarlos se abre su propuesta y se desplaza a la tarjeta. Se mantiene cumplimiento /5 y la exportación FIT de lunes a viernes. Cuando hoy cae en un fin de semana publicado, el calendario de Inicio muestra esa semana, aunque la próxima sesión principal sea el lunes siguiente.
