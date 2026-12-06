@@ -1,0 +1,879 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="theme-color" content="#101b1b"><title>Kettlebell Club</title><link rel="manifest" href="./manifest.webmanifest"><link rel="icon" href="./icon.svg?v=60" type="image/svg+xml"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><style>
+:root{color-scheme:dark;--bg:#101b1b;--panel:#1b2a29;--line:#344643;--muted:#a9bfba;--accent:#d9f29a;--ink:#f2f7f4}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 -apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif}main{max-width:920px;margin:auto;padding:24px 18px 115px}header{display:flex;align-items:center;justify-content:space-between;margin-bottom:26px}.brand{font-weight:850;letter-spacing:.12em;font-size:14px}.brand b{color:var(--accent)}.eyebrow{color:var(--accent);font-size:12px;letter-spacing:.13em;font-weight:800;text-transform:uppercase}h1{font-size:clamp(34px,7vw,57px);letter-spacing:-.055em;line-height:1.03;margin:12px 0}h2{font-size:24px;margin:24px 0 12px;letter-spacing:-.03em}h3{margin:0;font-size:18px}p{margin:7px 0;color:var(--muted)}button,input,textarea,select{font:inherit}button{cursor:pointer;border:1px solid var(--line);background:var(--panel);color:var(--ink);border-radius:13px;padding:12px 15px;min-height:44px}button:focus-visible,a:focus-visible{outline:3px solid var(--accent);outline-offset:3px}button.primary,button.active{background:var(--accent);color:#13231a;border-color:var(--accent);font-weight:800}.pill{border:1px solid var(--line);padding:6px 10px;border-radius:999px;font-size:12px;color:var(--muted)}.week{display:grid;grid-template-columns:repeat(5,1fr);gap:7px;margin:25px 0 18px}.week button{padding:10px 3px;font-size:11px}.week strong{display:block;font-size:23px}.panel{background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:18px;margin:12px 0}.hero{background:linear-gradient(125deg,#263a31,#1b2a29 65%);padding:24px}.stats{display:flex;gap:20px;flex-wrap:wrap;margin:20px 0}.stats strong{font-size:23px;display:block}.stats small{color:var(--muted)}.wide{width:100%}.blockhead{display:flex;justify-content:space-between;gap:12px;align-items:start}.blockhead span{color:var(--accent);font-size:12px;text-align:right}.exercise{display:grid;grid-template-columns:135px 1fr;gap:14px;align-items:center;border-top:1px solid var(--line);padding:13px 0}.exercise img{width:100%;border-radius:12px;display:block}.exercise button{padding:0;border:0;background:transparent;min-height:0;text-align:left}.exercise p{font-size:13px}.rep{color:var(--accent);font-weight:750;font-size:14px}.nav{position:fixed;bottom:0;left:0;right:0;background:#142220f5;border-top:1px solid var(--line);display:flex;justify-content:center;padding:8px 10px calc(8px + env(safe-area-inset-bottom));gap:7px;z-index:10}.nav button{background:none;border:0;flex:1;max-width:200px;color:var(--muted);font-size:12px;padding:8px 4px}.nav button.active{color:var(--accent);background:#263b30}.nav b{display:block;font-size:19px}.hidden{display:none!important}.library{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}.libcard{padding:12px;text-align:left}.libcard img{width:100%;border-radius:12px}.libcard strong{display:block;margin-top:8px}.libcard small{color:var(--muted)}.timer{text-align:center}.clock{font-variant-numeric:tabular-nums;font-size:clamp(64px,18vw,122px);font-weight:850;letter-spacing:-.07em;line-height:1.1;margin:24px 0;color:var(--accent)}.timercontrols{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}.track{height:7px;border-radius:10px;background:var(--line);overflow:hidden}.track div{height:100%;background:var(--accent);transition:width .2s}.timerimg{width:min(100%,320px);border-radius:12px;margin:12px auto}.timerlist{list-style:none;padding:0;text-align:left}.timerlist li{padding:8px;border-top:1px solid var(--line)}input,textarea,select{width:100%;background:#101b1b;border:1px solid var(--line);color:var(--ink);padding:10px;border-radius:10px}label{display:block;margin:10px 0 4px;font-size:13px;color:var(--muted)}.loggrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.check{width:auto;accent-color:var(--accent);margin-right:9px}dialog{max-width:560px;width:calc(100% - 24px);max-height:90vh;overflow:auto;border:1px solid var(--line);background:var(--panel);color:var(--ink);border-radius:20px;padding:18px}dialog::backdrop{background:#000b}dialog img,dialog video{display:block;width:100%;border-radius:12px;margin:12px 0}dialog video{max-height:420px;background:#000}a{color:var(--accent)}.small{font-size:12px;color:var(--muted)}@media(max-width:390px){.exercise{grid-template-columns:105px 1fr}.hero{padding:18px}}@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+.exercise{grid-template-columns:minmax(140px,43%) 1fr;gap:12px}.exercise img,.libcard img{background:#f1f3f2}.videolink{display:block;text-align:center;padding:14px;border-radius:12px;background:var(--accent);color:#13231a;text-decoration:none;font-weight:800;margin-top:12px}.libcard strong{font-size:16px}.libcard img{aspect-ratio:380/209;object-fit:contain}.library{grid-template-columns:repeat(2,minmax(0,1fr))}@media(max-width:390px){.exercise{grid-template-columns:43% 1fr}}@media(min-width:640px){.library{grid-template-columns:repeat(3,minmax(0,1fr))}}dialog img{max-height:330px;object-fit:contain;background:#f1f3f2}
+.exercise button.tech{color:var(--accent);font-size:12px;min-height:36px;font-weight:700;text-decoration:underline}.motion{position:relative;overflow:hidden;border-radius:12px;background:#f1f3f2;aspect-ratio:175/207}.motion svg{display:block;width:100%;height:100%}.motion.large{max-width:340px;margin:12px auto}.motiontag{position:absolute;left:0;right:0;bottom:3px;text-align:center;color:#4f6760;font-size:8px;font-weight:750;letter-spacing:.045em}.motion.large .motiontag{font-size:11px}.motionsub{margin-top:6px;text-align:center;color:var(--muted);font-size:12px}.staticsheet{background:#f1f3f2}.timer .motion{max-width:220px;margin:12px auto}.motioncontrol{width:100%;margin:0 0 10px}.compact{padding:14px}.compact summary{cursor:pointer;font-weight:700;color:var(--accent)}.switch{display:flex;align-items:center;gap:10px;font-size:15px;color:var(--ink);margin:8px 0}.switch input{width:19px;height:19px;accent-color:var(--accent);flex:none}.nextpreview{margin:16px 0;padding:12px;background:#101b1b;border-radius:12px;text-align:left}.nextpreview strong{display:block;color:var(--ink)}.metricgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.metricgrid div{padding:9px;border-bottom:1px solid var(--line)}.metricgrid strong{display:block;font-size:23px;color:var(--accent)}.metricgrid small{color:var(--muted)}.historyrow{display:flex;justify-content:space-between;gap:12px;padding:12px 0;border-top:1px solid var(--line)}.readinessgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.readinessgrid label{margin:0;font-size:12px}.readinessgrid select{padding:7px}.musclelist{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}.musclelist span{border:1px solid var(--line);border-radius:999px;padding:5px 9px;font-size:12px;color:var(--accent)}.motion svg{background:linear-gradient(180deg,#f8faf9,#e8eeeb)}.motion.large .motiontag{bottom:6px}.motion.large svg{border-radius:12px}.techcontrols{display:grid;grid-template-columns:1fr 1fr;gap:8px;align-items:end}.techcontrols label{margin:0}.techcontrols select{padding:10px}.techcontrols button{margin:0}.timercontrols #start{flex-basis:100%;order:-1}.timercontrols button:not(#start){flex:1}.clock.restclock{color:#b9c6c1}.nav button{min-width:0}.minirow{display:flex;align-items:center;justify-content:space-between;gap:10px}.notice{color:var(--accent);font-size:13px}.anatomylegend{display:flex;gap:12px;flex-wrap:wrap;margin:10px 0;font-size:11px;color:var(--muted)}.anatomylegend span{display:flex;align-items:center;gap:5px}.anatomylegend i{width:10px;height:10px;border-radius:50%;display:inline-block}.musclemaps{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:12px;background:#eaf0ef;color:#34484c;border-radius:14px;margin:8px 0 12px}.musclemaps div{text-align:center}.musclemaps svg{display:block;width:100%;height:170px}.musclemaps small{font-weight:700}.primarymuscle span{border-color:#c95755;color:#ff9b98}.secondarymuscle span{border-color:#ae783b;color:#ffc17f}.motion svg{background:radial-gradient(ellipse at 50% 65%,#f8faf9 20%,#e5eeed 100%)}.motion.large{max-width:370px}.motiontag{background:#e6eeeddd;font-size:7.5px;padding:2px 0;bottom:0}.motion.large .motiontag{bottom:0;font-size:10px}.preview3d{position:relative;display:grid;place-items:center;overflow:hidden;border-radius:12px;background:#e8efed;color:#425651;aspect-ratio:175/207;font-size:11px;text-align:center;min-width:0}.preview3d iframe{position:absolute;inset:0;width:100%;height:100%;border:0;pointer-events:none}.pending3d{padding:12px;color:#a9bfba;background:#1b2a29;border:1px solid #344643;border-radius:12px}.full3d{display:block;width:100%;height:min(75vh,680px);border:0;border-radius:12px}.timer .preview3d{max-width:220px;margin:12px auto}.garmin-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.garmin-metric{border:1px solid var(--line);padding:12px;border-radius:12px;background:var(--bg);min-width:0}.garmin-metric small{display:block;color:var(--muted)}.garmin-metric strong{display:block;color:var(--accent);font-size:22px;overflow-wrap:anywhere}#garminPanel input{background:var(--bg);color:var(--ink);border:1px solid var(--line);padding:12px;border-radius:12px}#garminPanel [hidden]{display:none!important}.home-sub{font-size:15px;letter-spacing:.02em}.homehero{background:linear-gradient(145deg,#263b30,#1b2a29 70%);border-color:#466149;padding:22px;margin-top:22px}.homehero h2{font-size:32px;margin:8px 0;line-height:1.08}.homehead{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:22px 0 10px}.homehead h2{margin:0}.home-link{border:0;background:transparent;color:var(--accent);padding:6px;font-size:14px}.homecalendar{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}.homecalendar button{min-width:0;padding:9px 3px;font-size:11px;line-height:1.5}.homecalendar strong{display:block;font-size:20px}.homecalendar button[aria-current=true]{border-color:var(--accent);background:#304735;color:var(--accent)}.homegrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:10px}.home-tile,.home-stat{border:1px solid var(--line);border-radius:15px;background:var(--panel);padding:14px;text-align:left;min-width:0}.home-tile b{color:var(--accent);font-size:23px;display:block}.home-tile strong,.home-tile small,.home-stat small{display:block}.home-tile small,.home-stat small{color:var(--muted);font-size:12px}.home-stat strong{font-size:24px;color:var(--accent);display:block}.nav button{font-size:11px;padding:8px 2px}.nav{gap:3px}.garmin-summary{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.garmin-summary strong{display:block;color:var(--accent);font-size:23px}.garmin-summary small{color:var(--muted)}.activity-row{padding:12px 0;border-bottom:1px solid var(--line)}.activity-row button{font-size:13px;margin-top:8px}.homefoot.hidden{display:none!important}@media(min-width:680px){.homegrid{grid-template-columns:repeat(4,minmax(0,1fr))}.garmin-summary{grid-template-columns:repeat(4,minmax(0,1fr))}}@media(max-width:360px){.nav button{font-size:10px}.homehero{padding:16px}}.weekend-wrap{display:grid;gap:9px;margin:12px 0}.weekend-card{margin:0;padding:15px}.weekend-card summary{cursor:pointer;font-weight:700;color:var(--ink)}.weekend-card summary small{display:block;font-weight:400;color:var(--muted);margin-top:4px}.weekend-card h3{font-size:15px;margin:14px 0 5px;color:var(--accent)}.weekend-card ul{padding-left:18px;margin:8px 0}.weekend-card li{margin:6px 0;font-size:14px}.weekend-card button[data-demo]{padding:4px 7px;font-size:12px;margin-left:4px}.weekend-card p{font-size:14px}.weekend-card .small{font-size:12px}.homecalendar,.week{grid-template-columns:repeat(7,minmax(0,1fr));gap:5px}.homecalendar button,.week button{min-width:0;padding:8px 2px;font-size:11px}.homecalendar button strong,.week button strong{font-size:20px}.weekend-day{border:1px dashed #657c69!important;background:#1d2c29;color:var(--accent)}.weekend-day small{display:block;font-size:10px;line-height:1.2;color:var(--muted)}.weekend-day[aria-current="true"]{border-style:solid!important;background:#304735}.weekend-card{scroll-margin-top:20px}@media(max-width:420px){.homecalendar,.week{gap:3px}.homecalendar button,.week button{font-size:10px;padding:8px 1px}.homecalendar button strong,.week button strong{font-size:17px}.weekend-day small{font-size:9px}}.weekend-options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:14px 0}.weekend-options button{text-align:left;min-width:0;padding:13px}.weekend-options button strong,.weekend-options button small{display:block}.weekend-options button small{color:var(--muted);margin-top:4px}.weekend-options button[aria-pressed=true]{border-color:var(--accent);background:#304735;color:var(--accent)}.weekend-summary-button{text-align:left;width:100%;padding:16px;margin-bottom:8px}.weekend-summary-button strong,.weekend-summary-button small{display:block}.weekend-summary-button small{color:var(--muted);margin-top:5px}.weekend-fit-actions{display:grid;gap:8px}.weekend-day[aria-current=true]{border-style:solid!important;background:#304735}</style></head><body><main><header><div class="brand" style="display:flex;align-items:center;gap:8px"><img src="./icon.svg?v=60" alt="" width="34" height="34"> KETTLEBELL CLUB</div><span class="pill">v6.8 · Anatomía HD+</span></header><section id="home"><div class="eyebrow" id="homeDate"></div><h1>Entrena con<br>propósito.</h1><p class="home-sub">Fuerza · constancia · recuperación</p><div id="homeSession" class="panel homehero"></div><div class="homehead"><h2>Tu semana</h2><button class="home-link" id="homeRoutine">Ver rutina ›</button></div><div id="homeCalendar" class="homecalendar"></div><div id="homeStats" class="homegrid"></div><div class="homehead"><h2>Fin de semana</h2><span class="pill">Opcional</span></div><div id="homeWeekend"></div><div class="homehead"><h2>Recuperación</h2><button id="homeGarmin" class="home-link">Mi Garmin ›</button></div><div class="panel" id="homeRecovery"><p class="small">Conecta Garmin para consultar tu recuperación.</p></div><div class="homehead"><h2>Explorar</h2></div><div class="homegrid"><button id="homeLibrary" class="home-tile"><b>◉</b><strong>Biblioteca 3D</strong><small id="homeCount"></small></button><button id="homeProgress" class="home-tile"><b>▥</b><strong>Mi progreso</strong><small>Semanas y registros</small></button><button id="homeFit" class="home-tile"><b>↓</b><strong>Exportar Garmin</strong><small>FIT por día o semana</small></button><button id="homeTimer" class="home-tile"><b>◷</b><strong>Temporizador</strong><small>Tu sesión preparada</small></button></div><p class="small">2 × 45 lb · entrenamiento silencioso y sin impactos.</p></section><section id="garmin" class="hidden"><div class="homehead"><button id="garminBack" class="home-link">‹ Inicio</button><span class="eyebrow">Conexión privada</span></div><section aria-label="Mi Garmin" class="panel" id="garminPanel"><div class="eyebrow">RECUPERACIÓN · GARMIN CONNECT</div><h2 style="margin:8px 0">Mi Garmin</h2><p class="small" id="garminStatus" role="status" aria-live="polite">Conecta tu cuenta para consultar tus estadísticas.</p><form id="garminForm"><label for="garminPrivate">Clave privada de Kettlebell</label><input id="garminPrivate" type="password" autocomplete="off" required maxlength="512" style="width:100%;margin:6px 0 12px"><button class="primary wide" id="garminSync" type="submit">Sincronizar Garmin</button></form><div id="garminData" hidden><p class="small" id="garminDate"></p><div id="garminMetrics" class="garmin-grid"></div><div id="garminAdvice" class="panel compact"></div><h3 style="margin-top:18px">Últimas actividades</h3><p class="small">Puedes vincular una actividad a una sesión de la misma fecha. Solo se guardará en tu registro local si lo confirmas.</p><div id="garminActivities"></div><button id="garminDisconnect" type="button" class="wide">Cerrar consulta privada</button></div><p class="small">Consulta privada durante esta sesión. Solo los datos de una actividad que vincules expresamente se guardan en tu registro local. Nunca se guardan en GitHub.</p><a style="color:var(--accent)" href="https://kettlebell-garmin.fernandocoronillaventas.workers.dev/" target="_blank" rel="noopener noreferrer">Abrir panel Garmin independiente ↗</a></section></section><section id="workouts" class="hidden"><div class="eyebrow" id="weeklabel">7–11 diciembre · 06:00 AM</div><h1>Tu rutina</h1><p>Plan semanal · 2 × 45 lb</p><label for="weekselect">Rutinas semanales</label><select id="weekselect"></select><details class="panel compact"><summary>Historial y nuevas rutinas</summary><p>Selecciona una semana disponible. Para añadir una nueva, importa su archivo JSON preparado para Kettlebell Club.</p><input id="weekimport" type="file" accept=".json,application/json"><p class="small" id="weekstatus"></p></details><details class="panel compact" id="fitPanel"><summary>Entrenamientos para Garmin · FIT</summary><p>Descarga la sesión seleccionada o la semana completa. Transfiere los archivos FIT por USB a GARMIN/NewFiles.</p><label for="fitSport">Perfil FIT</label><select id="fitSport"><option value="62">HIIT (recomendado)</option><option value="0">Genérico (alternativa)</option></select><button id="fitDay" class="wide">Descargar sesión seleccionada (.fit)</button><button id="fitWeek" class="wide primary" style="margin-top:8px">Descargar semana Garmin (.zip)</button><p id="fitStatus" role="status" class="small"></p><p class="small">Complexes y AMRAP: bloques temporizados con notas; el reloj puede limitar nombres y notas. Envío inalámbrico requiere Training API.</p><a style="color:var(--accent)" href="https://developer.garmin.com/gc-developer-program/overview/" target="_blank" rel="noopener noreferrer">Solicitar acceso oficial a Training API ↗</a></details><div id="readiness" class="panel"></div><div class="week" id="days"></div><div id="dayview"></div><div class="homehead"><h2>Sábado y domingo</h2><span class="pill">Opcional</span></div><div id="routineWeekend"></div></section><section id="weekendSession" class="hidden"><div class="eyebrow">FIN DE SEMANA · OPCIONAL</div><div class="week" id="weekendCalendar"></div><div id="weekendView"></div></section><section id="timer" class="hidden"><div class="eyebrow">Modo entrenamiento</div><h1>Temporizador</h1><label for="timerday">Sesión</label><select id="timerday"></select><div class="panel compact"><label class="switch"><input type="checkbox" id="voice"> Guía por voz en español</label><label class="switch"><input type="checkbox" id="sound"> Avisos de cuenta regresiva</label><label class="switch"><input type="checkbox" id="awake"> Mantener pantalla activa</label><button id="testvoice" class="wide">Probar avisos</button><p id="audioStatus" class="small">Sonido desactivado de inicio, para entrenar sin molestar.</p></div><div class="panel timer"><div class="eyebrow" id="phase">Preparado</div><h2 id="task">Calentamiento</h2><div class="clock" id="clock">05:00</div><div class="track"><div id="bar" style="width:0%"></div></div><p id="timerinfo"></p><div id="timerexercise"></div><div id="nextpreview" class="nextpreview"></div><div class="timercontrols"><button id="prev">Anterior</button><button id="start" class="primary">Iniciar</button><button id="next">Siguiente</button><button id="reset">Reiniciar</button></div><p class="small">Mantén la página abierta durante el entrenamiento. El reloj puede pausar la ejecución cuando el navegador está en segundo plano.</p></div></section><section id="library" class="hidden"><div class="eyebrow">Técnica primero</div><h1>Ejercicios</h1><p>Toca cualquier ejercicio para ver las posiciones ampliadas y abrir su referencia técnica gratuita cuando esté disponible. Los videos externos no determinan tus tiempos ni repeticiones.</p><label for="search">Buscar movimiento</label><input id="search" placeholder="Sentadilla, swing, remo…"><div class="library" id="lib" style="margin-top:15px"></div><div class="library" id="libReview" style="margin-top:15px"></div><p><a href="https://www.acefitness.org/resources/everyone/exercise-library/equipment/kettlebells/" target="_blank" rel="noopener">Consultar biblioteca ACE Fitness</a></p></section><section id="progress" class="hidden"><div class="eyebrow" id="progressweek">Semana 01</div><h1>Tu progreso</h1><div id="metrics" class="panel"></div><div id="historyStats" class="panel"></div><div class="panel"><h2 id="score" style="margin-top:0"></h2><div class="track"><div id="progressbar"></div></div><p>Cada sesión cuenta, incluso si la adaptas.</p></div><div id="logs"></div><button id="export" class="wide">Copiar / exportar registro</button><button id="backup" class="wide" style="margin-top:8px">Descargar respaldo de todas las semanas</button><details class="panel compact"><summary>Restaurar respaldo</summary><input type="file" id="restore" accept=".json,application/json"><p class="small" id="restorestatus"></p></details><p id="storage" class="small"></p></section><section class="panel homefoot" id="setupPanel"><h3>Instalación y conexión</h3><p id="offlineStatus" class="small">Comprobando disponibilidad sin conexión.</p><p class="small">En iPhone, abre en Safari → Compartir → Añadir a pantalla de inicio. Los videos externos y la voz del sistema pueden requerir conexión.</p></section><section class="panel homefoot" id="safetyPanel"><h3>Entrena con control</h3><p>Sin saltos, marchas, arrastres ni golpes. No llegues al fallo. Si 45 lb es excesivo, reduce repeticiones o usa una pesa; omite presses que no controles. Evita swings y cleans dolorosos; cambia por peso muerto solo si es indoloro. Detente si aparece dolor.</p></section></main><nav class="nav" aria-label="Navegación"><button data-tab="home" class="active"><b>⌂</b>Inicio</button><button data-tab="workouts"><b>▦</b>Rutina</button><button data-tab="timer"><b>◷</b>Timer</button><button data-tab="library"><b>▤</b>Ejercicios</button><button data-tab="progress"><b>✓</b>Progreso</button></nav><dialog id="demo"><div style="display:flex;justify-content:space-between;align-items:center;gap:10px"><div><div class="eyebrow">Demostración</div><h2 id="dtitle" style="margin:4px 0"></h2></div><button id="close">Cerrar</button></div><div id="dbody"></div></dialog><script id="kbCatalog">/* Single source of truth for Kettlebell Club. Keep existing exercise keys stable. */
+window.KB_LIBRARY = {
+  "schemaVersion": 1,
+  "exercises": {
+    "Deadlift": {
+      "es": "Peso muerto",
+      "name": "Peso muerto",
+      "eq": "2 pesas",
+      "cue": "Pies firmes, cadera atrás, columna neutra. Extiende caderas y rodillas sin inclinarte hacia atrás.",
+      "p": [
+        "hinge",
+        2,
+        "glutes hamstrings quads",
+        "lower_back abs forearms hands"
+      ],
+      "category": "bisagra",
+      "grip": "lateral",
+      "level": "intermedio",
+      "periodMs": 3600,
+      "status": "active",
+      "quality": "visual-review-pending",
+      "url": "https://tapstart.app/exercises/deadlift/",
+      "source": "Tapstart · variante con una pesa"
+    },
+    "Double row": {
+      "es": "Remo doble",
+      "name": "Remo doble",
+      "eq": "2 pesas",
+      "cue": "Bisagra estable, codos hacia las costillas; evita elevar hombros o balancear el torso.",
+      "p": [
+        "row",
+        2,
+        "lats upper_back biceps",
+        "lower_back abs forearms"
+      ],
+      "category": "tirón",
+      "grip": "lateral",
+      "level": "intermedio",
+      "periodMs": 3600,
+      "status": "active",
+      "quality": "visual-review-pending",
+      "url": "https://ymove.app/resources/kettlebell-exercises",
+      "source": "Your Move · Double Kettlebell Row"
+    },
+    "Goblet squat": {
+      "es": "Sentadilla goblet",
+      "name": "Sentadilla goblet",
+      "eq": "1 pesa",
+      "cue": "Sujeta los laterales del asa frente al esternón; talones apoyados y rodillas siguiendo los dedos de los pies. Baja hasta tu profundidad controlada.",
+      "p": [
+        "goblet",
+        1,
+        "quads glutes",
+        "abs adductors upper_back"
+      ],
+      "category": "sentadilla",
+      "grip": "goblet",
+      "level": "básico",
+      "periodMs": 3600,
+      "status": "active",
+      "quality": "visual-review-pending",
+      "url": "https://tapstart.app/exercises/goblet-squat/",
+      "source": "Tapstart · Goblet squat"
+    },
+    "Russian swing": {
+      "es": "Balanceo ruso",
+      "name": "Balanceo ruso",
+      "eq": "1 pesa",
+      "cue": "Bisagra de cadera, pesa entre los muslos y extensión de cadera hasta llevarla aproximadamente al pecho; brazos relajados.",
+      "p": [
+        "swing",
+        1,
+        "glutes hamstrings",
+        "abs lower_back shoulders forearms"
+      ],
+      "category": "potencia",
+      "grip": "dos manos",
+      "level": "intermedio",
+      "periodMs": 3600,
+      "status": "active",
+      "quality": "visual-review-pending",
+      "url": "https://www.youtube.com/watch?v=yHxcTn1UeAc",
+      "source": "StrongFirst · Swing Basics"
+    },
+    "Farmer hold": {
+      "es": "Sostén bilateral",
+      "name": "Sostén bilateral",
+      "eq": "2 pesas",
+      "cue": "Pies quietos, brazos extendidos, muñecas neutras y hombros sin encogerse.",
+      "p": [
+        "hold",
+        2,
+        "forearms hands",
+        "abs upper_back shoulders"
+      ],
+      "category": "estabilidad",
+      "grip": "lateral",
+      "level": "básico",
+      "periodMs": 3600,
+      "status": "active",
+      "quality": "visual-review-pending"
+    },
+    "Romanian deadlift": {
+      "es": "Peso muerto rumano",
+      "name": "Peso muerto rumano",
+      "eq": "1 o 2 pesas",
+      "cue": "Rodillas ligeramente flexionadas, cadera hacia atrás y pesas cerca de las piernas. Baja solo hasta mantener la espalda neutra.",
+      "p": [
+        "rdl",
+        2,
+        "glutes hamstrings",
+        "lower_back abs forearms hands"
+      ],
+      "category": "bisagra",
+      "grip": "lateral",
+      "level": "intermedio",
+      "periodMs": 3600,
+      "status": "active",
+      "quality": "visual-review-pending",
+      "url": "https://tapstart.app/exercises/romanian-deadlift/",
+      "source": "Tapstart · Peso muerto rumano"
+    },
+    "Front rack squat": {
+      "es": "Sentadilla en rack",
+      "name": "Sentadilla en rack",
+      "eq": "1 pesa",
+      "cue": "Pesa apoyada junto al antebrazo y hombro, codo cerca del cuerpo; rodillas siguen la dirección de los pies.",
+      "p": [
+        "rackSquat",
+        1,
+        "quads glutes",
+        "abs upper_back adductors"
+      ],
+      "category": "sentadilla",
+      "grip": "rack",
+      "level": "intermedio",
+      "periodMs": 3600,
+      "status": "active",
+      "quality": "visual-review-pending",
+      "url": "https://tapstart.app/exercises/front-squat/",
+      "source": "Tapstart · Front squat"
+    },
+    "Reverse lunge": {
+      "es": "Zancada hacia atrás",
+      "name": "Zancada hacia atrás",
+      "eq": "1 pesa",
+      "cue": "Pesa al pecho, paso atrás, talón posterior elevado; baja la rodilla posterior cerca del suelo sin golpearlo.",
+      "p": [
+        "reverse",
+        1,
+        "quads glutes",
+        "hamstrings abs adductors"
+      ],
+      "category": "zancada",
+      "grip": "goblet",
+      "level": "intermedio",
+      "periodMs": 3600,
+      "status": "active",
+      "quality": "visual-review-pending",
+      "url": "https://tapstart.app/exercises/reverse-lunge/",
+      "source": "Tapstart · Zancada hacia atrás"
+    },
+    "B-stance deadlift": {
+      "es": "Peso muerto con apoyo",
+      "name": "Peso muerto con apoyo",
+      "eq": "1 pesa",
+      "cue": "La pierna delantera soporta la mayor carga; pie posterior de apoyo ligero, pelvis nivelada.",
+      "p": [
+        "bst",
+        1,
+        "glutes hamstrings",
+        "abs lower_back forearms"
+      ],
+      "category": "bisagra",
+      "grip": "lateral",
+      "level": "intermedio",
+      "periodMs": 3600,
+      "status": "active",
+      "quality": "visual-review-pending",
+      "url": "https://tapstart.app/exercises/romanian-deadlift/",
+      "source": "Tapstart · Bisagra rumana (variante base, no B-stance)"
+    },
+    "Glute bridge": {
+      "es": "Puente de glúteos",
+      "name": "Puente de glúteos",
+      "eq": "1 pesa",
+      "cue": "Escápulas y pies apoyados; eleva pelvis contrayendo glúteos sin arquear la zona lumbar.",
+      "p": [
+        "bridge",
+        1,
+        "glutes hamstrings",
+        "abs"
+      ],
+      "category": "cadera",
+      "grip": "sobre pelvis",
+      "level": "básico",
+      "periodMs": 3600,
+      "status": "active",
+      "quality": "visual-review-pending",
+      "url": "https://tapstart.app/exercises/glute-bridge/",
+      "source": "Tapstart · Puente de glúteos"
+    },
+    "Front rack hold": {
+      "es": "Sostén en rack",
+      "name": "Sostén en rack",
+      "eq": "1 pesa",
+      "cue": "Pesa apoyada en el antebrazo, muñeca neutra, codo cerca de las costillas.",
+      "p": [
+        "rack",
+        1,
+        "abs shoulders",
+        "biceps forearms upper_back"
+      ],
+      "category": "estabilidad",
+      "grip": "rack",
+      "level": "intermedio",
+      "periodMs": 3600,
+      "status": "active",
+      "quality": "visual-review-pending"
+    },
+    "Single arm row": {
+      "es": "Remo unilateral",
+      "name": "Remo unilateral",
+      "eq": "1 pesa",
+      "cue": "Mantén hombros y pelvis orientados al frente, lleva el codo hacia atrás sin girar el tronco.",
+      "p": [
+        "row",
+        1,
+        "lats upper_back biceps",
+        "abs lower_back forearms"
+      ],
+      "category": "tirón",
+      "grip": "lateral",
+      "level": "intermedio",
+      "periodMs": 3600,
+      "status": "active",
+      "quality": "visual-review-pending",
+      "url": "https://tapstart.app/exercises/row/",
+      "source": "Tapstart · Remo unilateral"
+    },
+    "Clean & press": {
+      "es": "Cargada y press",
+      "name": "Cargada y press",
+      "eq": "1 pesa",
+      "cue": "Estabiliza el rack antes del press; termina con muñeca sobre hombro y costillas controladas.",
+      "p": [
+        "press",
+        1,
+        "glutes hamstrings shoulders triceps",
+        "abs quads forearms"
+      ],
+      "category": "empuje",
+      "grip": "rack a vertical",
+      "level": "avanzado",
+      "periodMs": 5400,
+      "status": "active",
+      "quality": "visual-review-pending",
+      "url": "https://www.acefitness.org/resources/everyone/exercise-library/383/clean-and-press/",
+      "source": "ACE Fitness · Clean and press"
+    },
+    "Floor press": {
+      "es": "Press de suelo",
+      "name": "Press de suelo",
+      "eq": "1 pesa",
+      "cue": "Espalda apoyada, antebrazo vertical; baja el brazo hasta contactar suavemente con el suelo y extiende sin rebote.",
+      "p": [
+        "floor",
+        1,
+        "chest triceps shoulders",
+        "abs forearms"
+      ],
+      "category": "empuje",
+      "grip": "una mano",
+      "level": "intermedio",
+      "periodMs": 3600,
+      "status": "active",
+      "quality": "visual-review-pending",
+      "url": "https://tapstart.app/exercises/floor-press/",
+      "source": "Tapstart · Floor press"
+    },
+    "Gorilla row": {
+      "es": "Remo alterno",
+      "name": "Remo alterno",
+      "eq": "2 pesas",
+      "cue": "Base amplia, bisagra estable; alterna los codos hacia atrás y apoya las pesas suavemente.",
+      "p": [
+        "gorilla",
+        2,
+        "lats upper_back biceps",
+        "abs lower_back forearms"
+      ],
+      "category": "tirón",
+      "grip": "lateral",
+      "level": "intermedio",
+      "periodMs": 4400,
+      "status": "active",
+      "quality": "visual-review-pending",
+      "url": "https://tapstart.app/exercises/gorilla-row/",
+      "source": "Tapstart · Gorilla row"
+    },
+    "Push-up": {
+      "es": "Flexión de pecho",
+      "name": "Flexión de pecho",
+      "eq": "Sin pesa",
+      "cue": "Manos bajo o ligeramente fuera de hombros; cuerpo alineado de cabeza a talones, codos diagonales y pecho hacia el suelo.",
+      "p": [
+        "push",
+        0,
+        "chest triceps shoulders",
+        "abs"
+      ],
+      "category": "empuje",
+      "grip": "sin pesa",
+      "level": "intermedio",
+      "periodMs": 3600,
+      "status": "active",
+      "quality": "visual-review-pending"
+    },
+    "Single arm swing": {
+      "es": "Balanceo unilateral",
+      "name": "Balanceo unilateral",
+      "eq": "1 pesa",
+      "cue": "Impulsa con caderas, mantén pelvis y hombros estables; no tires de la pesa con el brazo.",
+      "p": [
+        "singleSwing",
+        1,
+        "glutes hamstrings",
+        "abs lower_back shoulders forearms"
+      ],
+      "category": "potencia",
+      "grip": "una mano",
+      "level": "avanzado",
+      "periodMs": 3600,
+      "status": "active",
+      "quality": "visual-review-pending",
+      "url": "https://www.youtube.com/watch?v=Kuxabrl16DM&t=270s",
+      "source": "SET FOR SET · One arm swing (4:30)"
+    },
+    "Clean": {
+      "es": "Cargada",
+      "name": "Cargada",
+      "eq": "1 pesa",
+      "cue": "Impulsa con cadera y guía la pesa cerca del cuerpo hacia el rack; evita que golpee el antebrazo.",
+      "p": [
+        "clean",
+        1,
+        "glutes hamstrings quads",
+        "shoulders biceps abs forearms"
+      ],
+      "category": "potencia",
+      "grip": "rack",
+      "level": "avanzado",
+      "periodMs": 4200,
+      "status": "active",
+      "quality": "visual-review-pending",
+      "url": "https://smartworkout.app/es/biblioteca-ejercicios/piernas/clean-con-kettlebell",
+      "source": "SmartWorkout · Cargada"
+    },
+    "Suitcase hold": {
+      "es": "Sostén unilateral",
+      "name": "Sostén unilateral",
+      "eq": "1 pesa",
+      "cue": "Mantén el tronco vertical y la pelvis nivelada sin inclinarte hacia la pesa.",
+      "p": [
+        "hold",
+        1,
+        "forearms hands abs",
+        "upper_back shoulders"
+      ],
+      "category": "estabilidad",
+      "grip": "lateral",
+      "level": "básico",
+      "periodMs": 3600,
+      "status": "active",
+      "quality": "visual-review-pending"
+    },
+    "Sumo deadlift": {
+      "es": "Peso muerto sumo",
+      "name": "Peso muerto sumo",
+      "eq": "1 pesa",
+      "cue": "Base amplia con puntas hacia afuera, rodillas alineadas; pesa centrada entre las piernas.",
+      "p": [
+        "sumo",
+        1,
+        "glutes quads adductors",
+        "hamstrings lower_back abs"
+      ],
+      "category": "bisagra",
+      "grip": "dos manos",
+      "level": "básico",
+      "periodMs": 3600,
+      "status": "active",
+      "quality": "visual-review-pending",
+      "url": "https://tapstart.app/exercises/sumo-deadlift/",
+      "source": "Tapstart · Sumo deadlift"
+    },
+    "Lateral lunge": {
+      "es": "Zancada lateral",
+      "name": "Zancada lateral",
+      "eq": "1 pesa",
+      "cue": "Desplaza el peso hacia la pierna que flexiona; la contraria permanece casi extendida, ambos pies apoyados.",
+      "p": [
+        "lateral",
+        1,
+        "quads glutes adductors",
+        "hamstrings abs"
+      ],
+      "category": "zancada",
+      "grip": "goblet",
+      "level": "intermedio",
+      "periodMs": 3600,
+      "status": "active",
+      "quality": "visual-review-pending",
+      "url": "https://tapstart.app/exercises/lateral-lunge/",
+      "source": "Tapstart · Zancada lateral"
+    },
+    "Standing Twist": {
+      "es": "Giro de tronco de pie",
+      "name": "Standing Twist",
+      "eq": "1 pesa ligera",
+      "cue": "Sujeta la pesa frente al torso con ambas manos; gira con amplitud moderada, sin forzar la zona lumbar. Usa carga ligera. Si solo tienes 45 lb y no controlas la carga, realiza el giro sin pesa o conserva el Front rack hold.",
+      "p": [
+        "twist",
+        1,
+        "abs",
+        "shoulders upper_back forearms"
+      ],
+      "category": "core",
+      "grip": "cuernos · dos manos",
+      "level": "intermedio",
+      "periodMs": 4800,
+      "status": "active",
+      "quality": "user-visual-approved",
+      "source": "Video de referencia aportado por Fernando: Kettlebell Gladiator Exercises; adaptación controlada"
+    },
+    "Kettlebell Halo": {
+      "es": "Halo con kettlebell",
+      "name": "Kettlebell Halo",
+      "eq": "1 pesa ligera",
+      "cue": "Rodea la cabeza lentamente con la pesa sin tocarla; mantén costillas controladas. Usa carga ligera.",
+      "p": [
+        "halo",
+        1,
+        "shoulders",
+        "abs upper_back triceps forearms"
+      ],
+      "category": "movilidad",
+      "grip": "cuernos · dos manos",
+      "level": "intermedio",
+      "periodMs": 6000,
+      "status": "active",
+      "quality": "user-visual-approved",
+      "source": "Video de referencia aportado por Fernando: Kettlebell Gladiator Exercises; adaptación controlada"
+    },
+    "Standing Pullover": {
+      "es": "Pullover de pie",
+      "name": "Standing Pullover",
+      "eq": "1 pesa ligera",
+      "cue": "Lleva la pesa desde el frente por encima de la cabeza y vuelve por el mismo recorrido; evita arquear la espalda. Usa carga ligera.",
+      "p": [
+        "pullover",
+        1,
+        "lats shoulders",
+        "triceps abs forearms"
+      ],
+      "category": "tirón",
+      "grip": "cuernos · dos manos",
+      "level": "intermedio",
+      "periodMs": 4800,
+      "status": "active",
+      "quality": "user-visual-approved",
+      "source": "Video de referencia aportado por Fernando: Kettlebell Gladiator Exercises; adaptación controlada"
+    },
+    "Overhead Triceps Extension": {
+      "es": "Extensión de tríceps sobre cabeza",
+      "name": "Overhead Triceps Extension",
+      "eq": "1 pesa ligera",
+      "cue": "Mantén los brazos superiores elevados y flexiona los codos para bajar la pesa detrás de la cabeza. Usa carga ligera.",
+      "p": [
+        "tricepsExt",
+        1,
+        "triceps",
+        "shoulders abs forearms"
+      ],
+      "category": "empuje",
+      "grip": "cuernos · dos manos",
+      "level": "intermedio",
+      "periodMs": 4800,
+      "status": "active",
+      "quality": "user-visual-approved",
+      "source": "Video de referencia aportado por Fernando: Kettlebell Gladiator Exercises; adaptación controlada"
+    }
+  }
+};
+</script><script src="./garmin-fit.js?v=54"></script><script src="./weekend.js?v=52"></script><script>
+const EX=window.KB_LIBRARY.exercises;let DAYS=[{"day":"Lunes","date":7,"name":"Full body","goal":"Fuerza funcional y resistencia muscular","rpe":"6–7","blocks":[{"label":"A · Complex","mode":"complex","work":120,"rest":0,"rounds":6,"items":[["Deadlift","6 reps"],["Double row","5 reps"],["Goblet squat","6 reps"]]},{"label":"B · Intervalos","mode":"interval","work":40,"rest":20,"rounds":5,"items":[["Russian swing","40 s"],["Farmer hold","40 s"]]},{"label":"C · Finisher","mode":"interval","work":30,"rest":30,"rounds":4,"items":[["Goblet squat","30 s"]]}],"transition":60,"total":38},{"day":"Martes","date":8,"name":"Lower body","goal":"Piernas, glúteos y estabilidad","rpe":"6–7","blocks":[{"label":"A · Complex","mode":"complex","work":180,"rest":0,"rounds":4,"items":[["Romanian deadlift","8 reps"],["Front rack squat","5 reps · alterna lado"],["Reverse lunge","6 reps · 3 por pierna"]]},{"label":"B · Unilateral","mode":"interval","work":40,"rest":20,"rounds":4,"items":[["B-stance deadlift","40 s · derecha"],["B-stance deadlift","40 s · izquierda"],["Glute bridge","40 s"]]},{"label":"C · Finisher","mode":"interval","work":30,"rest":30,"rounds":3,"items":[["Standing Twist","30 s · alterna lados · carga ligera"]]}],"transition":60,"total":39},{"day":"Miércoles","date":9,"name":"Upper body","goal":"Espalda, pecho, hombros y abdomen","rpe":"5–6","blocks":[{"label":"A · Complex","mode":"complex","work":180,"rest":0,"rounds":5,"items":[["Single arm row","5 por brazo"],["Clean & press","2 por brazo"],["Floor press","4 por brazo"]]},{"label":"B · Estabilidad","mode":"interval","work":30,"rest":30,"rounds":4,"items":[["Gorilla row","30 s"],["Front rack hold","15 s por lado"],["Push-up","30 s"]]}],"transition":60,"total":38},{"day":"Jueves","date":10,"name":"Full body flow","goal":"Coordinación y potencia controlada","rpe":"6–7","blocks":[{"label":"A · Flow","mode":"amrap","work":900,"rest":0,"rounds":1,"items":[["Single arm swing","4 por lado"],["Clean","3 por lado"],["Front rack squat","3 por lado"],["Suitcase hold","10 s por lado"]]},{"label":"B · Estabilidad","mode":"interval","work":40,"rest":20,"rounds":4,"items":[["Sumo deadlift","40 s"],["Lateral lunge","40 s · alterna piernas"]]},{"label":"C · Finisher","mode":"interval","work":30,"rest":30,"rounds":4,"items":[["Farmer hold","30 s"]]}],"transition":60,"total":39},{"day":"Viernes","date":11,"name":"HYROX conditioning","goal":"Capacidad cardiovascular sin impacto","rpe":"7 máximo","transition":120,"blocks":[{"label":"A · Circuito HIIT","mode":"interval","work":45,"rest":15,"rounds":4,"items":[["Russian swing","45 s"],["Goblet squat","45 s"],["Gorilla row","45 s"],["Clean","45 s · alterna"],["Farmer hold","45 s"],["Reverse lunge","45 s · alterna"]]},{"label":"B · Finisher","mode":"interval","work":30,"rest":30,"rounds":4,"items":[["Suitcase hold","30 s · alterna lado"]]}],"total":40}];
+const $=id=>document.getElementById(id);let day=0,tab='home',logs={},storageOK=true;const FIRST={id:'2026w01',label:'Semana 01 · 7 al 11 de diciembre de 2026',days:DAYS,weekend:window.KB_WEEKEND.DEFAULT};let activeWeek=FIRST.id, weeks=[FIRST], allLogs={}, recovery={}, settings={voice:false,sound:false,awake:false};try{const saved=JSON.parse(localStorage.getItem('kbClubArchive')||'{}');weeks=[FIRST,...(Array.isArray(saved.weeks)?saved.weeks.filter(w=>w.id!==FIRST.id&&safeWeek(w)):[])];allLogs=saved.logs||{};allLogs[FIRST.id]=allLogs[FIRST.id]||JSON.parse(localStorage.getItem('kb2026w01')||'{}')||{};recovery=saved.recovery||{};settings={...settings,...saved.settings};activeWeek=weeks.some(w=>w.id===saved.active)?saved.active:FIRST.id;}catch(e){storageOK=false}DAYS=weeks.find(w=>w.id===activeWeek).days;logs=allLogs[activeWeek]||{};function save(){try{allLogs[activeWeek]=logs;localStorage.setItem('kbClubArchive',JSON.stringify({weeks:weeks.filter(w=>w.id!==FIRST.id),logs:allLogs,recovery,settings,active:activeWeek}));if(activeWeek===FIRST.id)localStorage.setItem('kb2026w01',JSON.stringify(logs))}catch(e){storageOK=false} $('storage').textContent=storageOK?'Registro privado guardado en este navegador; no se envía al sitio. Exporta una copia si quieres conservarlo.':'El navegador no permite guardar datos de este archivo. Exporta tu registro antes de cerrar.'}const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));function show(t){tab=t;document.querySelectorAll('main>section[id]').forEach(s=>s.classList.toggle('hidden',s.id!==t&&!(s.id==='setupPanel'&&t==='progress')&&!(s.id==='safetyPanel'&&t==='workouts')));document.querySelectorAll('[data-tab]').forEach(b=>b.classList.toggle('active',b.dataset.tab===(t==='garmin'?'home':t==='weekendSession'?'workouts':t)));if(t==='home')renderHome();if(t==='weekendSession')renderWeekendSession();if(t==='progress'){renderLogs();renderMetrics()}if(t==='workouts'){renderRecovery();renderWeekend($('routineWeekend'),weeks.find(w=>w.id===activeWeek))}window.scrollTo(0,0)}document.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>show(b.dataset.tab));function blockMinutes(b){return (b.work+b.rest)*b.rounds*(b.mode==='interval'?b.items.length:1)/60}function desc(b){return b.mode==='interval'?`${b.work}/${b.rest} s · ${b.items.length} estaciones × ${b.rounds}`:b.mode==='complex'?`Cada ${b.work/60} min × ${b.rounds} rondas`:`AMRAP · ${b.work/60} min`}
+
+/* Kettlebell Club 2.2: vector figures with articulated joint trajectories.
+   The reference art is retained separately; no image translation. */
+const KB_POSES={
+ up:[[111,25],[105,47],[98,98],[90,135],[89,173],[111,135],[111,173],[90,77],[91,111],[112,77],[112,111]],
+ hinge:[[150,57],[135,74],[72,104],[95,137],[89,173],[115,137],[111,173],[132,107],[130,139],[144,107],[143,139]],
+ dead:[[144,77],[130,92],[77,116],[99,138],[89,173],[121,138],[111,173],[127,123],[125,157],[139,123],[138,157]],
+ squat:[[112,65],[105,84],[77,132],[115,136],[89,173],[129,136],[111,173],[115,107],[123,83],[126,107],[123,83]],
+ goblet:[[111,25],[105,47],[98,98],[90,135],[89,173],[111,135],[111,173],[119,72],[126,47],[128,73],[126,47]],
+ rack:[[111,25],[105,47],[98,98],[90,135],[89,173],[111,135],[111,173],[91,79],[91,111],[128,70],[117,47]],
+ rackSquat:[[112,65],[105,84],[77,132],[115,136],[89,173],[129,136],[111,173],[91,112],[90,138],[129,105],[117,84]],
+ row:[[150,57],[135,74],[72,104],[95,137],[89,173],[115,137],[111,173],[103,78],[111,103],[113,77],[125,103]],
+ rowR:[[150,57],[135,74],[72,104],[95,137],[89,173],[115,137],[111,173],[132,107],[130,139],[111,78],[125,103]],
+ rowL:[[150,57],[135,74],[72,104],[95,137],[89,173],[115,137],[111,173],[103,78],[111,103],[144,107],[143,139]],
+ swingBack:[[146,61],[131,78],[73,104],[99,138],[89,173],[119,138],[111,173],[105,105],[77,128],[110,108],[77,128]],
+ swingTop:[[111,25],[105,47],[98,98],[90,135],[89,173],[111,135],[111,173],[134,54],[166,59],[138,56],[166,59]],
+ swingOneBack:[[146,61],[131,78],[73,104],[99,138],[89,173],[119,138],[111,173],[104,82],[79,91],[110,108],[77,128]],
+ swingOneTop:[[111,25],[105,47],[98,98],[90,135],[89,173],[111,135],[111,173],[84,75],[70,100],[138,56],[166,59]],
+ cleanMid:[[118,29],[112,51],[97,101],[93,135],[89,173],[113,135],[111,173],[92,81],[88,110],[130,80],[125,91]],
+ press:[[111,25],[105,47],[98,98],[90,135],[89,173],[111,135],[111,173],[92,77],[91,111],[108,25],[109,7]],
+ lunge:[[117,60],[111,81],[106,127],[52,145],[40,173],[140,128],[122,173],[123,103],[133,82],[137,104],[133,82]],
+ lungeMid:[[111,39],[105,59],[100,108],[67,143],[54,173],[122,136],[111,173],[117,84],[126,59],[127,84],[126,59]],
+ bUp:[[111,25],[105,47],[98,98],[76,139],[63,173],[111,135],[111,173],[90,77],[91,111],[112,77],[112,111]],
+ bDown:[[150,57],[135,74],[72,104],[74,140],[63,173],[115,137],[111,173],[112,99],[103,119],[144,107],[143,139]],
+ floorLow:[[34,153],[58,151],[113,153],[144,113],[169,173],[151,115],[181,173],[75,168],[77,138],[72,168],[74,138]],
+ floorHigh:[[34,153],[58,151],[113,153],[144,113],[169,173],[151,115],[181,173],[62,126],[64,101],[59,126],[61,101]],
+ bridgeLow:[[34,153],[58,151],[113,153],[144,113],[169,173],[151,115],[181,173],[82,151],[111,141],[86,150],[111,141]],
+ bridgeHigh:[[34,153],[58,151],[111,116],[143,111],[169,173],[150,113],[181,173],[82,137],[110,105],[86,136],[110,105]],
+ pushHigh:[[35,82],[53,93],[111,120],[142,145],[174,173],[146,145],[179,173],[58,130],[59,173],[67,130],[68,173]],
+ pushLow:[[35,135],[53,144],[111,154],[142,161],[174,173],[146,162],[179,173],[28,158],[59,173],[39,158],[68,173]],
+ wide:[[100,25],[100,47],[100,98],[66,135],[45,173],[134,135],[155,173],[87,79],[98,111],[113,79],[102,111]],
+ wideDown:[[100,66],[100,86],[100,124],[61,141],[45,173],[139,141],[155,173],[87,120],[98,157],[113,120],[102,157]],
+ lateralStart:[[100,25],[100,47],[100,98],[66,135],[45,173],[134,135],[155,173],[84,75],[100,50],[116,75],[100,50]],
+ lateralEnd:[[66,51],[70,73],[64,121],[48,134],[45,173],[119,147],[155,173],[55,97],[70,75],[86,97],[70,75]],
+};
+Object.assign(KB_POSES,{
+ frontUp:[[100,24],[100,47],[100,98],[81,135],[77,173],[119,135],[123,173],[82,75],[96,54],[118,75],[104,54]],
+ frontDown:[[100,62],[100,82],[100,127],[67,139],[77,173],[133,139],[123,173],[82,110],[96,88],[118,110],[104,88]],
+ frontRackUp:[[100,24],[100,47],[100,98],[81,135],[77,173],[119,135],[123,173],[80,80],[78,112],[126,73],[116,48]],
+ frontRackDown:[[100,62],[100,82],[100,127],[67,139],[77,173],[133,139],[123,173],[80,116],[78,144],[126,108],[116,83]]
+});
+const KB_FRONT={
+ "Goblet squat":{p:["frontUp","frontDown"],bells:"goblet",front:true},
+ "Front rack squat":{p:["frontRackUp","frontRackDown"],bells:"rack",front:true}
+};
+const KB_MOTION={
+ "Deadlift":{p:["dead","up"],bells:"both"},
+ "Double row":{p:["hinge","row"],bells:"both"},
+ "Goblet squat":{p:["goblet","squat"],bells:"goblet"},
+ "Russian swing":{p:["swingBack","swingTop"],bells:"goblet",speed:1.8},
+ "Farmer hold":{p:["up"],bells:"both"},
+ "Romanian deadlift":{p:["up","hinge"],bells:"both"},
+ "Front rack squat":{p:["rack","rackSquat"],bells:"rack"},
+ "Reverse lunge":{p:["goblet","lungeMid","lunge"],bells:"goblet"},
+ "B-stance deadlift":{p:["bUp","bDown"],bells:"right"},
+ "Glute bridge":{p:["bridgeLow","bridgeHigh"],bells:"bridge"},
+ "Front rack hold":{p:["rack"],bells:"rack"},
+ "Single arm row":{p:["hinge","rowR"],bells:"right"},
+ "Clean & press":{p:["dead","cleanMid","rack","press","rack","cleanMid"],bells:"clean",speed:5,cycle:true},
+ "Floor press":{p:["floorLow","floorHigh"],bells:"above"},
+ "Gorilla row":{p:["hinge","rowR","hinge","rowL"],bells:"both",speed:4,cycle:true},
+ "Push-up":{p:["pushHigh","pushLow"],bells:"none"},
+ "Single arm swing":{p:["swingOneBack","swingOneTop"],bells:"right",speed:1.8},
+ "Clean":{p:["dead","cleanMid","rack"],bells:"clean",speed:3},
+ "Suitcase hold":{p:["up"],bells:"right"},
+ "Sumo deadlift":{p:["wideDown","wide"],bells:"goblet"},
+ "Lateral lunge":{p:["lateralStart","lateralEnd"],bells:"goblet"},
+};
+
+/* v2.4: original fitness-coach vector artwork. All parts share joint anchors.
+   Curved silhouettes, skin, clothing, hands and footwear; no image scrolling. */
+Object.assign(KB_POSES,{
+ up:[[107,23],[103,45],[98,96],[90,135],[89,173],[108,135],[109,173],[91,75],[92,103],[111,75],[112,103]],
+ hinge:[[143,58],[128,71],[79,99],[92,135],[89,173],[111,135],[109,173],[120,102],[117,130],[132,102],[130,130]],
+ dead:[[139,76],[125,88],[77,111],[98,137],[89,173],[116,137],[109,173],[121,117],[120,150],[132,118],[132,150]],
+ goblet:[[107,23],[103,45],[98,96],[90,135],[89,173],[108,135],[109,173],[115,74],[125,51],[124,74],[125,51]],
+ squat:[[111,65],[104,84],[76,128],[113,135],[89,173],[128,135],[109,173],[111,112],[123,90],[126,112],[123,90]],
+ rack:[[107,23],[103,45],[98,96],[90,135],[89,173],[108,135],[109,173],[90,75],[92,103],[125,70],[116,47]],
+ rackSquat:[[111,65],[104,84],[76,128],[113,135],[89,173],[128,135],[109,173],[92,112],[94,140],[126,109],[117,87]],
+ row:[[143,58],[128,71],[79,99],[92,135],[89,173],[111,135],[109,173],[99,76],[108,100],[111,77],[121,102]],
+ rowR:[[143,58],[128,71],[79,99],[92,135],[89,173],[111,135],[109,173],[120,102],[117,130],[108,77],[121,102]],
+ rowL:[[143,58],[128,71],[79,99],[92,135],[89,173],[111,135],[109,173],[99,76],[108,100],[132,102],[130,130]],
+ swingBack:[[143,58],[128,71],[79,99],[95,137],[89,173],[115,137],[109,173],[106,103],[80,125],[111,103],[80,125]],
+ swingTop:[[107,23],[103,45],[98,96],[90,135],[89,173],[108,135],[109,173],[132,49],[160,54],[132,49],[160,54]],
+ swingOneBack:[[143,58],[128,71],[79,99],[95,137],[89,173],[115,137],[109,173],[103,86],[78,94],[106,103],[80,125]],
+ swingOneTop:[[107,23],[103,45],[98,96],[90,135],[89,173],[108,135],[109,173],[85,74],[67,95],[132,49],[160,54]],
+ cleanMid:[[112,28],[106,49],[96,99],[92,136],[89,173],[112,136],[109,173],[89,78],[89,105],[128,76],[121,55]],
+ press:[[107,23],[103,45],[98,96],[90,135],[89,173],[108,135],[109,173],[91,75],[92,103],[109,15],[110,-14]],
+ lungeMid:[[109,40],[103,59],[96,108],[70,141],[52,173],[122,137],[109,173],[115,85],[125,64],[126,85],[125,64]],
+ lunge:[[113,58],[108,79],[103,126],[65,164],[38,171],[137,129],[109,173],[120,107],[130,84],[132,107],[130,84]],
+ bUp:[[107,23],[103,45],[98,96],[76,139],[63,173],[109,135],[109,173],[90,75],[91,103],[111,75],[112,103]],
+ bDown:[[143,58],[128,71],[79,99],[74,140],[63,173],[113,137],[109,173],[111,94],[94,118],[132,102],[130,130]],
+ floorLow:[[35,159],[58,158],[113,161],[145,121],[169,173],[153,124],[182,173],[77,175],[77,145],[74,175],[74,145]],
+ floorHigh:[[35,159],[58,158],[113,161],[145,121],[169,173],[153,124],[182,173],[61,128],[62,99],[61,128],[62,99]],
+ bridgeLow:[[35,159],[58,158],[113,161],[145,121],[169,173],[153,124],[182,173],[82,154],[110,150],[84,153],[110,150]],
+ bridgeHigh:[[35,159],[58,158],[112,121],[144,114],[169,173],[153,117],[182,173],[83,142],[110,110],[86,140],[110,110]],
+ pushHigh:[[36,77],[55,91],[111,119],[143,145],[174,173],[148,145],[181,173],[59,132],[59,173],[66,132],[66,173]],
+ pushLow:[[38,118],[55,133],[111,150],[145,161],[174,173],[148,162],[181,173],[27,153],[59,173],[37,154],[66,173]],
+ wide:[[100,23],[100,45],[100,96],[69,135],[45,173],[131,135],[155,173],[86,75],[98,108],[114,75],[102,108]],
+ wideDown:[[100,61],[100,82],[100,123],[64,140],[45,173],[136,140],[155,173],[88,114],[98,150],[112,114],[102,150]],
+ lateralStart:[[100,23],[100,45],[100,96],[69,135],[45,173],[131,135],[155,173],[79,75],[96,52],[121,75],[104,52]],
+ lateralEnd:[[68,52],[72,73],[67,120],[49,134],[45,173],[119,147],[155,173],[55,102],[70,79],[91,100],[78,79]]
+});
+KB_MOTION['Sumo deadlift'].front=true;
+KB_MOTION['Lateral lunge'].front=true;
+
+/* Anatomy Edition: qualitative exercise-specific muscle maps, not EMG data. */
+const ANATOMY_NAMES={glutes:'Glúteos',hamstrings:'Isquiotibiales',quads:'Cuádriceps',adductors:'Aductores',calves:'Pantorrillas',lats:'Dorsales',traps:'Trapecio y romboides',erectors:'Erectores espinales',abs:'Abdominales',obliques:'Oblicuos',pecs:'Pectorales',delts:'Deltoides',biceps:'Bíceps',triceps:'Tríceps',forearms:'Antebrazos y agarre'};
+const ANATOMY={
+'Deadlift':[['glutes','hamstrings','quads'],['erectors','abs','forearms','traps']],
+'Double row':[['lats','traps'],['biceps','delts','forearms','erectors','abs']],
+'Goblet squat':[['quads','glutes'],['adductors','abs','erectors','forearms']],
+'Russian swing':[['glutes','hamstrings'],['quads','abs','erectors','forearms','calves']],
+'Farmer hold':[['forearms','traps'],['abs','obliques','erectors']],
+'Romanian deadlift':[['hamstrings','glutes'],['erectors','abs','forearms']],
+'Front rack squat':[['quads','glutes'],['adductors','abs','obliques','erectors','delts']],
+'Reverse lunge':[['quads','glutes'],['hamstrings','adductors','calves','abs']],
+'B-stance deadlift':[['hamstrings','glutes'],['erectors','obliques','forearms','abs']],
+'Glute bridge':[['glutes'],['hamstrings','adductors','abs']],
+'Front rack hold':[['abs','obliques','delts'],['forearms','traps','erectors']],
+'Standing Twist':[['obliques','abs'],['delts','forearms']],
+'Kettlebell Halo':[['delts'],['abs','traps','triceps','forearms']],
+'Standing Pullover':[['lats','delts'],['triceps','abs','forearms']],
+'Overhead Triceps Extension':[['triceps'],['delts','abs','forearms']],
+'Single arm row':[['lats','traps'],['biceps','delts','forearms','obliques','erectors']],
+'Clean & press':[['glutes','hamstrings','delts','triceps'],['quads','abs','traps','forearms']],
+'Floor press':[['pecs','triceps'],['delts','abs','forearms']],
+'Gorilla row':[['lats','traps'],['biceps','delts','forearms','erectors','abs']],
+'Push-up':[['pecs','triceps'],['delts','abs','obliques']],
+'Single arm swing':[['glutes','hamstrings'],['obliques','abs','quads','forearms','erectors']],
+'Clean':[['glutes','hamstrings'],['quads','traps','abs','forearms','delts']],
+'Suitcase hold':[['obliques','forearms'],['abs','traps','erectors']],
+'Sumo deadlift':[['glutes','quads','adductors'],['hamstrings','erectors','abs','forearms']],
+'Lateral lunge':[['quads','glutes','adductors'],['hamstrings','calves','abs']]
+};
+function muscleColor(n,key,muted='#aeb9bc'){const a=ANATOMY[n]||[[],[]];return a[0].includes(key)?'#d83c38':a[1].includes(key)?'#e88a32':muted}
+function muscleLegend(){return '<div class="anatomylegend"><span><i style="background:#d83c38"></i> Principales</span><span><i style="background:#e88a32"></i> Secundarios / estabilizadores</span></div>'}
+function anatomyMap(n,back=false){
+ const col=k=>muscleColor(n,k,'#a7b4b7'),piece=(d,k)=>'<path d="'+d+'" fill="'+col(k)+'" stroke="#76888b" stroke-width=".65" stroke-linejoin="round"/>';
+ let paths='<ellipse cx="55" cy="17" rx="10" ry="13" fill="#a7b4b7"/><path d="M49 28L48 36L34 42L24 53L18 79L13 101L17 113L24 109L28 87L34 71L39 67L40 103L34 126L34 154L32 181L43 184L49 154L54 123L56 123L61 154L67 184L78 181L76 154L76 126L70 103L71 67L76 71L82 87L86 109L93 113L97 101L92 79L86 53L76 42L62 36L61 28Z" fill="#c6ced0" stroke="#71868a" stroke-width=".8"/><path d="M31 181L43 181L45 190L28 190Z M67 181L79 181L82 190L65 190Z" fill="#8c9fa1"/>';
+ const pair=(d,k)=>piece(d,k)+'<g transform="translate(110 0) scale(-1 1)">'+piece(d,k)+'</g>';
+ paths+=pair('M34 43Q22 46 24 62L31 68L39 55Z','delts');
+ paths+=pair('M28 64Q21 67 20 80L25 84L32 67Z',back?'triceps':'biceps');
+ paths+=pair('M20 83Q17 90 16 103L21 106L26 86Z','forearms');
+ if(back){
+  paths+=pair('M49 35L39 43L36 53L54 65L54 39Z','traps');
+  paths+=pair('M39 54L53 66L50 85L43 94L39 79Z','lats');
+  paths+=pair('M53 66L55 67L55 99L50 100L49 85Z','erectors');
+  paths+=pair('M40 98Q45 93 54 101L54 119Q43 124 36 115Z','glutes');
+  paths+=pair('M37 122Q45 120 53 124L48 150L40 153L35 142Z','hamstrings');
+ }else{
+  paths+=pair('M39 44Q48 39 54 45L54 61Q44 66 36 56Z','pecs');
+  paths+=pair('M48 64L54 63L54 97L48 95Z','abs');
+  paths+=pair('M39 65L47 66L47 95L40 100L41 80Z','obliques');
+  paths+=pair('M37 108Q44 106 48 116L44 151L37 150L34 134Z','quads');
+  paths+=pair('M49 112L54 121L50 144L46 150L47 130Z','adductors');
+ }
+ paths+=pair('M37 156Q44 153 47 157L43 178L35 178Z','calves');
+ return '<svg viewBox="0 0 110 195" role="img" aria-label="Mapa muscular '+(back?'posterior':'frontal')+'" xmlns="http://www.w3.org/2000/svg">'+paths+'</svg>'
+}
+function muscleMaps(n){return '<div class="musclemaps"><div>'+anatomyMap(n)+'<small>Frontal</small></div><div>'+anatomyMap(n,true)+'<small>Posterior</small></div></div>'}
+
+function legacyKbArt(n,large=false,speedFactor=1,view='default',anatomy=true){
+ const ex=EX[n],m=view==='front'&&KB_FRONT[n]?KB_FRONT[n]:KB_MOTION[n];
+ if(!m)return '<img src="'+ex.img+'" alt="'+esc(ex.es)+'">';
+ const names=m.p.length===1?m.p:m.cycle?[...m.p,m.p[0]]:[...m.p,...m.p.slice(0,-1).reverse()];
+ const frames=names.map(k=>KB_POSES[k]);const still=frames.length===1;
+ const anim=!still&&!window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+ const duration=(m.speed||3.6)/speedFactor,fmt=x=>Math.round(x*100)/100;
+ const times=frames.map((_,i)=>fmt(i/Math.max(1,frames.length-1))).join(';');
+ const common=' dur="'+duration+'s" repeatCount="indefinite" calcMode="spline" keyTimes="'+times+'" keySplines="'+Array(frames.length-1).fill('0.42 0 0.58 1').join(';')+'"';
+ function attr(name,vals){return !anim||vals.every(v=>v===vals[0])?'':'<animate attributeName="'+name+'" values="'+vals.join(';')+'"'+common+'/>'}
+ function path(fn,fill,stroke='none',sw=0){const v=frames.map(fn);return '<path d="'+v[0]+'" fill="'+fill+'" stroke="'+stroke+'" stroke-width="'+sw+'" stroke-linejoin="round" stroke-linecap="round">'+attr('d',v)+'</path>'}
+ const add=(a,b)=>[a[0]+b[0],a[1]+b[1]],sub=(a,b)=>[a[0]-b[0],a[1]-b[1]],mul=(a,k)=>[a[0]*k,a[1]*k],mix=(a,b,t)=>add(a,mul(sub(b,a),t));
+ const unit=v=>{let l=Math.hypot(...v)||1;return mul(v,1/l)},normal=v=>[-v[1],v[0]],pt=p=>p.map(fmt).join(' ');
+ function local(p,a,b){return add(p,a.map(x=>x*b))}
+ function anchors(p,side){let v=unit(sub(p[1],p[2])),sideways=m.front?[1,0]:normal(v);return {shoulder:add(p[1],mul(sideways,side*(m.front?12:4))),hip:add(p[2],mul(sideways,side*(m.front?7:4)))}}
+ function tapered(a,b,ra,rb,bulge=1){let v=unit(sub(b,a)),q=normal(v),c=mix(a,b,.43),d=mix(a,b,.76),r=(ra+rb)/2*bulge;
+  let A=add(a,mul(q,ra)),B=add(b,mul(q,rb)),C=add(b,mul(q,-rb)),D=add(a,mul(q,-ra));
+  return 'M '+pt(A)+' Q '+pt(add(c,mul(q,r)))+' '+pt(B)+' Q '+pt(add(b,mul(v,rb*.48)))+' '+pt(C)+' Q '+pt(add(d,mul(q,-r)))+' '+pt(D)+' Q '+pt(add(a,mul(v,-ra*.42)))+' '+pt(A)+' Z';
+ }
+ const skin=anatomy?'#c0c9cb':'#c99a78',skinDark=anatomy?'#9eacaf':'#a4775a',shirt=anatomy?'#b7c2c5':'#24685e',shirtShade=anatomy?'#a0aeb1':'#174a43',shorts=anatomy?'#adbabe':'#263b40',farShort=anatomy?'#94a4a8':'#465b60',shoe='#eef2ef',sole='#a8b9b2';
+ function limb(a,b,ra,rb,fill,bulge=1){return path(p=>tapered(a(p),b(p),ra,rb,bulge),fill)}
+ function oval(fn,rx,ry,fill){const xs=frames.map(p=>fmt(fn(p)[0])),ys=frames.map(p=>fmt(fn(p)[1]));return '<ellipse cx="'+xs[0]+'" cy="'+ys[0]+'" rx="'+rx+'" ry="'+ry+'" fill="'+fill+'">'+attr('cx',xs)+attr('cy',ys)+'</ellipse>'}
+ 
+ function patch(a,b,key,width,offset=0){
+  if(!anatomy)return '';
+  const c=muscleColor(n,key,'#a0adb0');
+  return path(p=>{let A=a(p),B=b(p),v=unit(sub(B,A)),q=normal(v);A=add(A,mul(q,offset));B=add(B,mul(q,offset));const L=mix(A,B,.31),R=mix(A,B,.68);
+  return 'M '+pt(A)+' Q '+pt(add(L,mul(q,width)))+' '+pt(R)+' Q '+pt(add(B,mul(q,width*.3)))+' '+pt(B)+' Q '+pt(add(R,mul(q,-width*.76)))+' '+pt(L)+' Q '+pt(add(A,mul(q,-width*.36)))+' '+pt(A)+' Z';},c,'#7f9093',.35)
+ }
+ function torsoMuscles(){
+  if(!anatomy)return '';
+  const t=(f,off=0)=>p=>{let v=unit(sub(p[1],p[2]));return add(mix(p[1],p[2],f),mul(normal(v),off))};
+  if(m.front)return patch(t(.07,-7),t(.32,-7),'pecs',6)+patch(t(.07,7),t(.32,7),'pecs',6)+patch(t(.35,-3),t(.80,-3),'abs',3.5)+patch(t(.35,3),t(.80,3),'abs',3.5)+patch(t(.40,-10),t(.85,-7),'obliques',3)+patch(t(.40,10),t(.85,7),'obliques',3);
+  return patch(t(.06,-7),t(.36,-5),'traps',6)+patch(t(.28,-7),t(.69,-7),'lats',5.5)+patch(t(.65,-8),t(.93,-7),'erectors',3.5)+patch(t(.10,8),t(.35,8),'pecs',5.5)+patch(t(.38,7),t(.83,7),'abs',4.5)+patch(t(.43,2),t(.85,2),'obliques',3.5);
+ }
+ function torso(p){const h=p[2],s=p[1],v=unit(sub(s,h)),q=normal(v),top=add(s,mul(v,3)),a=add(top,mul(q,15)),b=add(top,mul(q,-15)),waist=mix(s,h,.72),end=add(h,mul(v,-5));
+  return 'M '+pt(a)+' Q '+pt(add(mix(s,h,.35),mul(q,15)))+' '+pt(add(waist,mul(q,10)))+' Q '+pt(add(end,mul(q,11)))+' '+pt(add(end,mul(q,10)))+' L '+pt(add(end,mul(q,-10)))+' Q '+pt(add(waist,mul(q,-11)))+' '+pt(add(waist,mul(q,-10)))+' Q '+pt(add(mix(s,h,.35),mul(q,-15)))+' '+pt(b)+' Q '+pt(add(top,mul(v,7)))+' '+pt(a)+' Z';
+ }
+ function headPath(p){let c=p[0],v=unit(sub(c,p[1])),q=normal(v);let at=(x,y)=>pt(add(add(c,mul(q,x)),mul(v,y)));return 'M '+at(-8,4)+' C '+at(-9,15)+' '+at(9,15)+' '+at(9,3)+' Q '+at(10,-4)+' '+at(5,-9)+' Q '+at(0,-12)+' '+at(-5,-9)+' Q '+at(-9,-5)+' '+at(-8,4)+' Z'}
+ function hairPath(p){let c=p[0],v=unit(sub(c,p[1])),q=normal(v);let at=(x,y)=>pt(add(add(c,mul(q,x)),mul(v,y)));return 'M '+at(-8,3)+' C '+at(-10,15)+' '+at(9,15)+' '+at(9,4)+' Q '+at(3,5)+' '+at(-3,6)+' L '+at(-8,1)+' Z'}
+ function foot(p,i,side){const a=p[i],dir=m.front?(side<0?-1:1):1;const f=(x,y)=>pt([a[0]+dir*x,a[1]+y]);return 'M '+f(-5,-5)+' Q '+f(0,-7)+' '+f(5,-3)+' L '+f(14,1)+' Q '+f(19,2)+' '+f(18,7)+' L '+f(-6,7)+' Q '+f(-8,5)+' '+f(-5,-5)+' Z'}
+ function leg(side,k,a){const hip=p=>anchors(p,side).hip,knee=p=>p[k],ankle=p=>p[a],middle=p=>mix(hip(p),knee(p),.64);
+  return limb(knee,ankle,6.2,3.8,side<0?skinDark:skin,1.17)+limb(hip,knee,9.2,6.7,side<0?skinDark:skin,1.17)+(anatomy?'':limb(hip,middle,11,8.5,side<0?farShort:shorts,1.07))+patch(p=>mix(hip(p),knee(p),.12),p=>mix(hip(p),knee(p),.83),'quads',4.7,m.front?0:-3.6)+patch(p=>mix(hip(p),knee(p),.18),p=>mix(hip(p),knee(p),.88),m.front?'adductors':'hamstrings',3.8,m.front?side*3:3.8)+(m.front?'':patch(p=>mix(hip(p),knee(p),-.06),p=>mix(hip(p),knee(p),.29),'glutes',5.7,5))+patch(p=>mix(knee(p),ankle(p),.10),p=>mix(knee(p),ankle(p),.73),'calves',3.8,1.4)+oval(knee,5.0,5.0,side<0?skinDark:skin)+path(p=>foot(p,a,side),shoe,'#81948c',.8)+path(p=>{let q=p[a],d=m.front?(side<0?-1:1):1;return 'M '+pt([q[0]-d*5,q[1]+6])+' L '+pt([q[0]+d*17,q[1]+6])+' L '+pt([q[0]+d*17,q[1]+7.7])+' L '+pt([q[0]-d*5,q[1]+7.7])+' Z'},sole);
+ }
+ function arm(side,e,w){let sh=p=>anchors(p,side).shoulder,el=p=>p[e],wr=p=>p[w],mid=p=>mix(sh(p),el(p),.34),c=side<0?skinDark:skin;
+  return limb(sh,el,5.8,4.6,c,1.15)+limb(el,wr,4.7,3.1,c,1.16)+oval(el,4.3,4.3,c)+(anatomy?patch(sh,p=>mix(sh(p),el(p),.36),'delts',5.6)+patch(p=>mix(sh(p),el(p),.30),p=>mix(sh(p),el(p),.85),'biceps',2.7,-2)+patch(p=>mix(sh(p),el(p),.30),p=>mix(sh(p),el(p),.87),'triceps',2.7,2)+patch(p=>mix(el(p),wr(p),.09),p=>mix(el(p),wr(p),.84),'forearms',3.8):limb(sh,mid,7.1,6.2,side<0?shirtShade:shirt))+oval(wr,4.2,4.8,c);
+ }
+ function bell(side,hand){
+  let transforms=frames.map((p,i)=>{let name=names[i],[x,y]=p[hand],angle=0;
+   if(m.bells==='bridge'){[x,y]=p[2];y-=13;angle=0;}
+   else if(m.bells==='goblet'){x=(p[8][0]+p[10][0])/2;y=(p[8][1]+p[10][1])/2;if(name.includes('swingBack'))angle=55;else if(name.includes('swingTop'))angle=-72;}
+   else if(m.bells==='rack'||(m.bells==='clean'&&name==='rack')){angle=-100;x+=2;}
+   else if(m.bells==='above'||(m.bells==='clean'&&name==='press')){angle=180;}
+   else if(name==='cleanMid'){angle=-70;}
+   else if(name==='swingOneTop'){angle=-72;}
+   else if(name==='swingOneBack'){angle=55;}
+   if(m.bells==='both')x+=side*3;
+   return [fmt(x),fmt(y),angle];
+  });
+  let ts=transforms.map(a=>a.slice(0,2).join(' ')),rs=transforms.map(a=>String(a[2]));
+  const tr=anim&&!ts.every(v=>v===ts[0])?'<animateTransform attributeName="transform" type="translate" values="'+ts.join(';')+'"'+common+'/>':'';
+  const ro=anim&&!rs.every(v=>v===rs[0])?'<animateTransform attributeName="transform" type="rotate" values="'+rs.join(';')+'"'+common+'/>':'';
+  return '<g transform="translate('+ts[0]+')">'+tr+'<g transform="rotate('+rs[0]+')">'+ro+'<path d="M-7 9 V2 Q-7 -3 0 -3 Q7 -3 7 2 V9" fill="none" stroke="#253b40" stroke-width="3.4"/><path d="M-7 7 Q-13 11 -12 18 Q-11 25 0 25 Q11 25 12 18 Q13 11 7 7 Z" fill="#354e54" stroke="#21383d" stroke-width="1"/><path d="M-8 17 Q-6 10 0 10" fill="none" stroke="#82989c" stroke-width="1.7" stroke-linecap="round"/><path d="M-6 23 H6" stroke="#d3ad65" stroke-width="2" stroke-linecap="round"/></g></g>';
+ }
+ let body='<ellipse cx="107" cy="184" rx="68" ry="4" fill="#b6c6c0" opacity=".32"/><path d="M16 184H195" stroke="#baccc3" stroke-width="1"/>';
+ body+=leg(-1,3,4)+arm(-1,7,8);if(m.bells==='both')body+=bell(-1,8);
+ body+=leg(1,5,6)+limb(p=>p[2],p=>mix(p[2],p[1],.20),13,12,shorts)+path(torso,shirt)+torsoMuscles();
+ body+=limb(p=>mix(p[1],p[0],.35),p=>p[0],5,5,skin)+path(headPath,skin)+path(hairPath,anatomy?'#64787e':'#293f42');
+ body+=arm(1,9,10);
+ if(m.bells!=='none')body+=bell(1,10);
+ // Render hands over the handles, so the weights appear held rather than floating.
+ if(m.bells==='both')body+=oval(p=>p[8],3.4,3.5,skinDark);
+ body+=oval(p=>p[10],3.5,3.5,skin);
+ const label=still?'SOSTÉN ESTÁTICO':anim?(anatomy?'MAPA MUSCULAR · EN BUCLE':'DEMONSTRACIÓN EN BUCLE'):'POSICIÓN DE REFERENCIA';
+ const vb=names.includes('press')?'25 -43 165 246':(names.some(k=>/floor|bridge|push/.test(k))?'10 60 200 143':(names.some(k=>/swing|wide|lateral|lunge/.test(k))?'12 -2 190 204':'40 -1 135 203'));const svg='<svg viewBox="'+vb+'" role="img" aria-label="'+esc(ex.es)+(still?', sostén estático':', figura humana ilustrada')+'" xmlns="http://www.w3.org/2000/svg">'+body+'</svg>';
+ return '<div class="motion '+(large?'large':'')+'">'+svg+'<span class="motiontag">'+label+'</span></div>';
+}
+
+const ANATOMY3D=new Set(Object.keys(EX).filter(n=>EX[n].status==='active'));
+function kbArt(n){let e=EX[n];if(!ANATOMY3D.has(n))return '<div class="preview3d pending3d">3D en preparación</div>';return '<div class="preview3d" data-3d="'+esc(n)+'"><span>Cargando 3D…</span></div>'}
+const previewImages=new Map(),previewCanvases=new WeakMap();let previewQueued=false,engine=null,engineReady=false,engineFailed=false,visibleCards=[],lastBatch='',engineTimer=null;
+function previewSize(el){const r=el.getBoundingClientRect(),d=Math.min(3,Math.max(2,window.devicePixelRatio||1));const w=Math.max(440,Math.min(896,Math.ceil((r.width||220)*d/32)*32));return [w,Math.round(w*260/220)]}
+function cardCanvas(el){let c=previewCanvases.get(el);if(!c){c=document.createElement('canvas');const [w,h]=previewSize(el);c.width=w;c.height=h;c.setAttribute('aria-hidden','true');c.style.cssText='position:absolute;inset:0;width:100%;height:100%;object-fit:contain;pointer-events:none';el.append(c);previewCanvases.set(el,c)}return c}
+function paintCard(el,source){const c=cardCanvas(el),[w,h]=previewSize(el);if(c.width!==w||c.height!==h){c.width=w;c.height=h}const ctx=c.getContext('2d');ctx.imageSmoothingEnabled=true;ctx.imageSmoothingQuality='high';ctx.drawImage(source,0,0,c.width,c.height);const label=el.querySelector('span');if(label)label.hidden=true}
+function ensureEngine(){if(engine)return;engine=document.createElement('iframe');engine.title='Motor anatómico compartido';engine.src='./viewer-v68.html?embed=engine&v=236';engine.tabIndex=-1;engine.setAttribute('aria-hidden','true');engine.style.cssText='position:fixed;left:-10000px;top:0;width:220px;height:260px;border:0;pointer-events:none';document.body.append(engine);engineTimer=setTimeout(()=>{if(!engineReady)failEngine('El modelo está tardando. Toca un ejercicio para abrir su visor.')},45000)}
+function failEngine(message){engineFailed=true;for(const el of document.querySelectorAll('[data-3d]')){if(previewImages.has(el.dataset['3d']))continue;const label=el.querySelector('span');if(label){label.hidden=false;label.textContent=message}}}
+function refreshPreviews(){previewQueued=false;const modal=document.getElementById('demo').open;const cards=[...document.querySelectorAll('[data-3d]')];visibleCards=modal?[]:cards.filter(el=>{const r=el.getBoundingClientRect();return r.width>0&&r.height>0&&r.bottom>0&&r.top<innerHeight});for(const el of cards){const image=previewImages.get(el.dataset['3d']);if(image&&!previewCanvases.has(el))paintCard(el,image);if(engineFailed&&!image){const label=el.querySelector('span');if(label)label.textContent='Toca para abrir el visor 3D'}}if(visibleCards.length)ensureEngine();const names=[...new Set(visibleCards.map(el=>el.dataset['3d']))];const signature=JSON.stringify(names);if(signature!==lastBatch){lastBatch=signature;renderCursor=0}startPreviewLoop()}
+window.kbPaintFrame=function(name,source){if(!ANATOMY3D.has(name))return;let c=previewImages.get(name);if(!c){c=document.createElement('canvas');previewImages.set(name,c)}if(c.width!==source.width||c.height!==source.height){c.width=source.width;c.height=source.height}c.getContext('2d').drawImage(source,0,0,c.width,c.height);for(const el of visibleCards)if(el.isConnected&&el.dataset['3d']===name)paintCard(el,c)};
+let engineRAF=0,renderCursor=0;const previewLast=new Map();const reducePreview=matchMedia('(prefers-reduced-motion: reduce)');
+function runPreviewFrame(now){engineRAF=0;if(!engineReady||document.hidden||!visibleCards.length)return;const names=[...new Set(visibleCards.map(el=>el.dataset['3d']))];if(!names.length)return;try{const begin=performance.now();const limit=Math.min(names.length,2);const interval=names.length===1?0:1000/30;for(let i=0;i<limit;i++){const name=names[renderCursor++%names.length];if((!reducePreview.matches||!previewImages.has(name))&&now-(previewLast.get(name)??-Infinity)>=interval-1){engine.contentWindow.kbRenderPreview(name,now,Math.max(440,...visibleCards.filter(el=>el.dataset['3d']===name).map(el=>previewSize(el)[0])));previewLast.set(name,now)}if(performance.now()-begin>12)break}}catch(err){console.error(err);engineReady=false;failEngine('No se pudo actualizar el 3D. Toca para abrir el visor.')}if(engineReady&&!reducePreview.matches)engineRAF=requestAnimationFrame(runPreviewFrame);else if(engineReady&&names.some(n=>!previewImages.has(n)))engineRAF=requestAnimationFrame(runPreviewFrame)}
+function startPreviewLoop(){if(!engineRAF&&engineReady&&visibleCards.length&&!document.hidden)engineRAF=requestAnimationFrame(runPreviewFrame)}
+document.addEventListener('visibilitychange',()=>{if(document.hidden){cancelAnimationFrame(engineRAF);engineRAF=0}else queuePreviews()});
+window.addEventListener('message',e=>{if(e.origin!==location.origin||e.source!==engine?.contentWindow)return;const d=e.data;if(d?.type==='kb-engine-ready'){engineReady=true;engineFailed=false;clearTimeout(engineTimer);lastBatch='';queuePreviews()}else if(d?.type==='kb-engine-error'){engineReady=false;failEngine('No se pudo cargar el 3D. Toca para abrir el visor.')}});
+function queuePreviews(){if(!previewQueued){previewQueued=true;requestAnimationFrame(refreshPreviews)}}
+window.addEventListener('scroll',queuePreviews,{passive:true});window.addEventListener('resize',queuePreviews);new MutationObserver(records=>{if(records.some(r=>r.type==='attributes'||[...r.addedNodes,...r.removedNodes].some(n=>n.nodeType===1&&((n.matches&&n.matches('[data-3d]'))||(n.querySelector&&n.querySelector('[data-3d]'))))))queuePreviews()}).observe(document.body,{childList:true,subtree:true,attributes:true,attributeFilter:['class','open']});document.getElementById('demo').addEventListener('close',queuePreviews);
+function card([n,r]){let e=EX[n];return `<div class="exercise"><button data-demo="${esc(n)}" aria-label="Ver demostración: ${esc(e.es)}">${kbArt(n)}</button><div><button data-demo="${esc(n)}"><h3>${esc(n)} ${e.url?' ▷':''}</h3></button><p>${esc(e.es)} · ${e.eq}</p><div class="rep">${esc(r)}</div><p>${esc(e.cue)}</p><button class="tech" data-demo="${esc(n)}">${e.url?'Ver técnica ▷':'Ver movimiento'}</button></div></div>`}function renderDay(){let d=DAYS[day];$('days').innerHTML=DAYS.map((x,i)=>`<button data-day="${i}" class="${day===i?'active':''}">${x.day.slice(0,3).toUpperCase()}<strong>${x.date}</strong>${logs[i]?.done?'✓':''}</button>`).join('')+weekendButtons(weeks.find(w=>w.id===activeWeek));bindWeekendButtons($('days'),$('routineWeekend'),weeks.find(w=>w.id===activeWeek));$('dayview').innerHTML=`<div class="panel hero"><div class="eyebrow">${d.day} · ${d.date}</div><h1 style="font-size:36px">${d.name}</h1><p>${d.goal}</p><div class="stats"><div><strong>${d.total} min</strong><small>Duración</small></div><div><strong>${d.rpe}</strong><small>Esfuerzo / 10</small></div><div><strong>${d.blocks.length}</strong><small>Bloques</small></div></div><button class="primary wide" id="begin">Comenzar sesión</button></div><div class="panel"><h3>Calentamiento · 5 min</h3><p>1 min cada uno: movilidad suave, bisagra sin peso, sentadilla sin peso, hombros, ensayo sin carga.</p></div>${d.blocks.map(b=>`<div class="panel"><div class="blockhead"><h3>${b.label}</h3><span>${blockMinutes(b)} min<br>${desc(b)}</span></div><p>${b.mode==='complex'?'Completa la secuencia y descansa lo que reste del intervalo.':b.mode==='amrap'?'Completa ambos lados por ronda. Descansa cuando lo necesites.':'Alterna trabajo y descanso; detente antes si pierdes técnica.'}</p>${b.items.map(card).join('')}</div>`).join('')}<div class="panel"><h3>Vuelta a la calma · 5 min</h3><p>Respiración y movilidad suave. Incluye ${d.transition/60} min de transición entre bloques.</p></div><div class="panel"><h3>Garmin Fénix 8</h3>${d.blocks.map(b=>`<p><strong>${b.label}:</strong> ${b.mode==='complex'?`intervalo de ${b.work/60} min × ${b.rounds}, descansa dentro del intervalo`:b.mode==='amrap'?`AMRAP ${b.work/60} min`:`HIIT personalizado, ${b.work} s trabajo, ${b.rest} s descanso, ${b.items.length} movimientos, ${b.rounds} rondas`}</p>`).join('')}</div><button class="wide" id="mark">${logs[day]?.done?'✓ Sesión completada':'Marcar sesión completada'}</button>`;$('begin').onclick=()=>{if(running&&!confirm('¿Reiniciar el temporizador activo?'))return;loadTimer(day);show('timer')};$('mark').onclick=()=>{logs[day]={...(logs[day]||{}),done:!logs[day]?.done};save();renderDay()}}document.addEventListener('click',e=>{let b=e.target.closest('[data-day]');if(b){day=Number(b.dataset.day);renderDay()}b=e.target.closest('[data-demo]');if(b)openDemo(b.dataset.demo)});function openDemo(n){let e=EX[n];$('dtitle').textContent=n;$('dbody').innerHTML=`<p>${esc(e.es)} · ${esc(e.eq)}</p>${ANATOMY3D.has(n)?`<iframe class="full3d" title="Demostración anatómica de ${esc(e.es)}" src="./viewer-v68.html?exercise=${encodeURIComponent(n)}&embed=detail&v=236"></iframe>`:'<p class="pending3d">Demostración 3D en preparación.</p>'}<p>${esc(e.cue)}</p><p class="small">Demostración anatómica orientativa. No uses una carga que no controles.</p>${e.url?`<a class="videolink" href="${esc(e.url)}" target="_blank" rel="noopener noreferrer">Consultar referencia técnica</a>`:''}`;$('demo').showModal();}$('close').onclick=()=>$('demo').close();$('demo').addEventListener('close',()=>{$('dbody').innerHTML=''});function renderLib(){let q=$('search').value.toLowerCase().normalize('NFD').replace(/\p{Diacritic}/gu,'');$('lib').innerHTML=Object.entries(EX).filter(([n,e])=>e.status==='active'&&(n+' '+e.es+' '+e.category+' '+e.grip+' '+e.level).toLowerCase().normalize('NFD').replace(/\p{Diacritic}/gu,'').includes(q)).map(([n,e])=>`<button class="libcard" data-demo="${esc(n)}">${kbArt(n)}<strong>${esc(n)}</strong><small>${esc(e.es)}${e.url?' · ▷ Técnica':''}</small></button>`).join('')||'<p>Sin coincidencias activas.</p>';const drafts=Object.entries(EX).filter(([n,e])=>e.status==='draft'&&(n+' '+e.es+' '+e.category+' '+e.grip+' '+e.level).toLowerCase().normalize('NFD').replace(/\p{Diacritic}/gu,'').includes(q));$('libReview').innerHTML=drafts.map(([n,e])=>`<a class="libcard" style="color:var(--ink);text-decoration:none" href="./hybrid-lab.html?exercise=${encodeURIComponent(n)}&review=1&v=233"><div class="preview3d pending3d">Animación en revisión</div><strong>${esc(n)}</strong><small>${esc(e.es)} · Carga ligera</small><small>Ver prueba 3D</small></a>`).join('')}$('search').oninput=renderLib;function renderLogs(){let count=DAYS.filter((_,i)=>logs[i]?.done).length;$('score').textContent=`${count} / 5 sesiones`;$('progressbar').style.width=count*20+'%';$('logs').innerHTML=DAYS.map((d,i)=>{let l=logs[i]||{};return `<div class="panel"><label style="font-size:17px;color:var(--ink)"><input class="check" type="checkbox" data-i="${i}" data-key="done" ${l.done?'checked':''}>${d.day} · ${d.name}</label><div class="loggrid"><div><label>RPE (1–10)</label><input type="number" min="1" max="10" data-i="${i}" data-key="rpe" value="${esc(l.rpe||'')}"></div><div><label>FC media (ppm)</label><input type="number" min="0" max="250" data-i="${i}" data-key="hr" value="${esc(l.hr||'')}"></div></div><div class="loggrid"><div><label>Minutos reales</label><input type="number" min="0" max="180" data-i="${i}" data-key="minutes" value="${esc(l.minutes??'')}"></div><div><label>Calorías Garmin</label><input type="number" min="0" max="3000" data-i="${i}" data-key="calories" value="${esc(l.calories??'')}"></div><div><label>FC máxima (ppm)</label><input type="number" min="0" max="250" data-i="${i}" data-key="hrmax" value="${esc(l.hrmax??'')}"></div><div><label>Carga Garmin</label><input type="number" min="0" max="2000" data-i="${i}" data-key="load" value="${esc(l.load??'')}"></div></div><label>Rondas / repeticiones</label><input data-i="${i}" data-key="reps" value="${esc(l.reps||'')}"><label>Observaciones</label><textarea rows="2" data-i="${i}" data-key="notes">${esc(l.notes||'')}</textarea></div>`}).join('');save()}$('logs').addEventListener('input',e=>{let a=e.target;if(!a.dataset.key)return;let i=a.dataset.i;logs[i]={...(logs[i]||{}),[a.dataset.key]:a.type==='checkbox'?a.checked:a.value};save();renderMetrics();if(a.type==='checkbox'){let count=DAYS.filter((_,i)=>logs[i]?.done).length;$('score').textContent=`${count} / 5 sesiones`;$('progressbar').style.width=count*20+'%';renderDay()}});$('export').onclick=async()=>{let t=weeks.find(w=>w.id===activeWeek).label+'\n'+DAYS.map((d,i)=>{let l=logs[i]||{};return `${d.day}: ${l.done?'Completado':'Pendiente'} | RPE ${l.rpe||'-'} | FC ${l.hr||'-'} | Min ${l.minutes??'-'} | kcal ${l.calories??'-'} | ${l.reps||''} | ${l.notes||''}`}).join('\n');try{await navigator.clipboard.writeText(t);$('export').textContent='Registro copiado'}catch{let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([t],{type:'text/plain'}));a.download='Kettlebell-registro.txt';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)}};
+
+/* v2.3: weekly archive, quiet guided training, recovery and local analytics. */
+const MUSCLES={
+'Deadlift':['Glúteos, femorales, espalda y agarre','No redondees la espalda; acerca las pesas al cuerpo.'],
+'Double row':['Espalda, bíceps, abdomen','Evita impulsarte con el tronco.'],
+'Goblet squat':['Cuádriceps, glúteos, abdomen','No fuerces profundidad si pierdes control.'],
+'Russian swing':['Glúteos, femorales, abdomen','No lo conviertas en sentadilla ni eleves con los hombros.'],
+'Farmer hold':['Agarre, abdomen, trapecio','No eleves los hombros ni marches.'],
+'Romanian deadlift':['Femorales, glúteos','No flexiones demasiado las rodillas ni redondees la espalda.'],
+'Front rack squat':['Cuádriceps, glúteos, abdomen','Evita dejar caer el codo o inclinar el torso.'],
+'Reverse lunge':['Cuádriceps, glúteos, equilibrio','Apoya el pie trasero sin golpear; controla la rodilla delantera.'],
+'B-stance deadlift':['Femorales, glúteos, estabilidad','No traslades la carga al pie trasero.'],
+'Glute bridge':['Glúteos, femorales','No hiperextiendas la espalda; sujeta la pesa.'],
+'Front rack hold':['Abdomen, hombro, agarre','No arquees la zona lumbar.'],
+'Standing Twist':['Abdomen y oblicuos','Evita forzar la rotación lumbar o usar una carga excesiva.'],
+'Kettlebell Halo':['Hombros y estabilidad','Evita acercar demasiado la pesa a la cabeza; usa carga ligera.'],
+'Standing Pullover':['Dorsales y hombros','Evita arquear la espalda. Usa carga ligera.'],
+'Overhead Triceps Extension':['Tríceps','No fuerces los codos ni la espalda. Usa carga ligera.'],
+'Single arm row':['Espalda, bíceps, abdomen','Evita girar el torso.'],
+'Clean & press':['Glúteos, hombros, tríceps','No golpees el antebrazo; si no controlas 45 lb, omite el press.'],
+'Floor press':['Pecho, tríceps, hombros','No rebotes el brazo contra el suelo.'],
+'Gorilla row':['Espalda, bíceps, abdomen','No arrastres las pesas; bájalas despacio.'],
+'Push-up':['Pecho, tríceps, abdomen','Evita hundir la cadera.'],
+'Single arm swing':['Glúteos, femorales, abdomen','No gires el tronco ni tires con el brazo.'],
+'Clean':['Glúteos, espalda, agarre','No hagas un arco amplio con la pesa.'],
+'Suitcase hold':['Agarre, abdomen lateral','No inclines el cuerpo ni levantes los pies.'],
+'Sumo deadlift':['Glúteos, cuádriceps, aductores','No dejes caer las rodillas hacia dentro.'],
+'Lateral lunge':['Aductores, glúteos, cuádriceps','Mantén los pies apoyados y controla la profundidad.']};
+function techDetails(n){let m=MUSCLES[n],a=ANATOMY[n];if(!m||!a)return '';const tags=(keys,cls)=>'<div class="musclelist '+cls+'">'+keys.map(k=>'<span>'+esc(ANATOMY_NAMES[k])+'</span>').join('')+'</div>';return '<h3>Músculos trabajados</h3>'+muscleMaps(n)+'<p class="small">Grupos musculares orientativos. Los colores no representan porcentajes de activación ni mediciones individuales.</p><h3>Principales</h3>'+tags(a[0],'primarymuscle')+'<h3>Secundarios y estabilizadores</h3>'+tags(a[1],'secondarymuscle')+'<h3>Evita este error</h3><p>'+esc(m[1])+'</p>'}
+function bindMotion(n){const t=$('toggleMotion'),speed=$('motionspeed'),view=$('motionview'),mode=$('anatomymode');function attach(){const v=$('artslot').querySelector('svg');if(!t||!speed)return;if(!v||!v.querySelector('animate,animateTransform')||typeof v.pauseAnimations!=='function'){t.hidden=true;speed.disabled=true;return}t.hidden=false;t.textContent='Pausar';t.onclick=()=>{if(v.animationsPaused()){v.unpauseAnimations();t.textContent='Pausar'}else{v.pauseAnimations();t.textContent='Reproducir'}}}const refresh=()=>{$('artslot').innerHTML=kbArt(n,true,Number(speed?.value||1),view?.value||'default',mode?.value!=='human');attach()};if(speed)speed.onchange=refresh;if(view)view.onchange=refresh;if(mode)mode.onchange=refresh;attach()}
+function validWeek(w){return !!w&&typeof w.id==='string'&&/^[a-zA-Z0-9_-]{1,40}$/.test(w.id)&&typeof w.label==='string'&&w.label.length<=160&&Array.isArray(w.days)&&w.days.length===5&&w.days.every(d=>d&&['Lunes','Martes','Miércoles','Jueves','Viernes'].includes(d.day)&&Number.isInteger(d.date)&&d.date>=1&&d.date<=31&&typeof d.name==='string'&&typeof d.goal==='string'&&typeof d.rpe==='string'&&Number.isFinite(d.total)&&d.total>=20&&d.total<=90&&Number.isInteger(d.transition)&&d.transition>=0&&d.transition<=300&&Array.isArray(d.blocks)&&d.blocks.length>=1&&d.blocks.length<=5&&d.blocks.every(b=>b&&typeof b.label==='string'&&['interval','complex','amrap'].includes(b.mode)&&Number.isInteger(b.work)&&b.work>0&&b.work<=1800&&Number.isInteger(b.rest)&&b.rest>=0&&b.rest<=300&&Number.isInteger(b.rounds)&&b.rounds>=1&&b.rounds<=30&&Array.isArray(b.items)&&b.items.length>0&&b.items.length<=10&&b.items.every(i=>Array.isArray(i)&&Object.prototype.hasOwnProperty.call(EX,i[0])&&EX[i[0]].status==='active'&&typeof i[1]==='string')))}
+// Imported strings must be plain text because the original renderer includes trusted routine text in markup.
+function safeWeek(w){return validWeek(w)&&(w.weekend===undefined||window.KB_WEEKEND.valid(w.weekend,EX))&&w.days.every(d=>[d.name,d.goal,d.rpe,...d.blocks.flatMap(b=>[b.label,...b.items.map(i=>i[1])])].every(x=>x.length<250&&!/[<>]/.test(x)))}
+function drawWeeks(){ $('weekselect').innerHTML=weeks.map(w=>'<option value="'+esc(w.id)+'">'+esc(w.label)+'</option>').join('');$('weekselect').value=activeWeek;$('weeklabel').textContent=weeks.find(w=>w.id===activeWeek).label+' · 06:00 AM';$('progressweek').textContent=weeks.find(w=>w.id===activeWeek).label}
+function chooseWeek(id){if(running&&!confirm('¿Detener la sesión actual y cambiar de semana?')){$('weekselect').value=activeWeek;return}pause();save();let w=weeks.find(w=>w.id===id);if(!w)return;activeWeek=id;DAYS=w.days;logs=allLogs[id]||{};day=0;drawWeeks();$('timerday').innerHTML=DAYS.map((d,i)=>'<option value="'+i+'">'+esc(d.day)+' · '+esc(d.name)+'</option>').join('');loadTimer(0);renderDay();renderRecovery();renderWeekend($('routineWeekend'),w);renderLogs();renderMetrics();save()}
+async function readJson(input){let file=input.files[0];if(!file||file.size>2000000)throw Error('Selecciona un archivo JSON válido de menos de 2 MB.');return JSON.parse(await file.text())}
+function importWeek(w){if(!safeWeek(w)||w.id===FIRST.id)throw Error('Formato de rutina no válido, semana duplicada o ejercicio fuera de la biblioteca.');if(weeks.some(x=>x.id===w.id)&&!confirm('¿Actualizar esta semana conservando su registro?'))return false;weeks=[...weeks.filter(x=>x.id!==w.id),w];drawWeeks();chooseWeek(w.id);save();return true}
+function renderRecovery(){let k=activeWeek+'-'+day,r=recovery[k]||{};let select=(key,label)=>'<label>'+label+'<select data-recovery="'+key+'"><option value="">Sin registrar</option>'+Array.from({length:10},(_,i)=>'<option value="'+(i+1)+'" '+(Number(r[key])===i+1?'selected':'')+'>'+(i+1)+'</option>').join('')+'</select></label>';let msg='Registra cómo te sientes antes de entrenar.';if(['energy','sleep','fatigue'].every(x=>r[x])){let low=Number(r.energy)<=3||Number(r.sleep)<=3||Number(r.fatigue)>=8,moderate=Number(r.energy)<=5||Number(r.sleep)<=5||Number(r.fatigue)>=6;msg=low?'Considera descanso o movilidad suave.':moderate?'Considera una sesión más corta y menos intensa.':'Si te sientes bien, sigue la sesión a intensidad prevista.'}$('readiness').innerHTML='<h3>¿Cómo te sientes hoy?</h3><p class="small">'+esc(DAYS[day].day)+' · 1 = mínimo, 10 = máximo</p><div class="readinessgrid">'+select('energy','Energía')+select('sleep','Sueño')+select('fatigue','Fatiga')+'</div><p class="notice">'+esc(msg)+'</p><p class="small">Orientación subjetiva, no una medición médica ni de Garmin. Si hay dolor, mareo o enfermedad, no fuerces el entrenamiento.</p>'}
+function renderMetrics(){let vals=DAYS.map((d,i)=>logs[i]||{}),done=vals.filter(x=>x.done),nums=(key)=>done.map(x=>x[key]).filter(x=>x!==undefined&&x!==''&&Number.isFinite(Number(x))).map(Number),rpe=nums('rpe'),mins=nums('minutes'),hr=nums('hr');let avg=a=>a.length?(a.reduce((p,c)=>p+c,0)/a.length).toFixed(1):'—';let total=mins.length?mins.reduce((a,b)=>a+b,0)+' min':'—';$('metrics').innerHTML='<h3>Indicadores de esta semana</h3><div class="metricgrid">'+[['Cumplimiento',done.length*20+'%'],['Minutos registrados',total],['RPE medio',avg(rpe)],['FC media registrada',avg(hr)]].map(([k,v])=>'<div><strong>'+esc(v)+'</strong><small>'+k+'</small></div>').join('')+'</div><p class="small">Solo registros reales de sesiones marcadas. Los datos faltantes no se estiman; minutos parciales no equivalen al total semanal.</p>';$('historyStats').innerHTML='<h3>Historial de constancia</h3>'+weeks.map(w=>{let l=w.id===activeWeek?logs:allLogs[w.id]||{},c=w.days.filter((_,i)=>l[i]?.done).length;return '<div class="historyrow"><span>'+esc(w.label)+'</span><strong>'+c+'/5</strong></div><div class="track"><div style="width:'+c*20+'%"></div></div>'}).join('')}
+let audioCtx=null,wake=null,lastNotice='',sessionElapsed=0,lastRunAt=0;
+function stopClockAccounting(){if(lastRunAt){sessionElapsed+=Math.max(0,Date.now()-lastRunAt)/1000;lastRunAt=0}}
+function activateAudio(){if(!settings.sound)return;try{let C=window.AudioContext||window.webkitAudioContext;if(C){audioCtx=audioCtx||new C();audioCtx.resume().catch(()=>{})}}catch{}}
+function beep(high=false){if(!settings.sound||!audioCtx||audioCtx.state!=='running')return;try{let osc=audioCtx.createOscillator(),g=audioCtx.createGain(),t=audioCtx.currentTime;osc.frequency.value=high?740:440;g.gain.setValueAtTime(.045,t);g.gain.exponentialRampToValueAtTime(.001,t+.12);osc.connect(g);g.connect(audioCtx.destination);osc.start(t);osc.stop(t+.14)}catch{}}
+function cancelSpeech(){if('speechSynthesis'in window)window.speechSynthesis.cancel()}
+function speak(t){if(!settings.voice||!('speechSynthesis'in window))return;try{cancelSpeech();const u=new SpeechSynthesisUtterance(t);u.lang='es-MX';u.rate=.92;const v=speechSynthesis.getVoices().find(v=>v.lang==='es-MX')||speechSynthesis.getVoices().find(v=>v.lang.startsWith('es'));if(v)u.voice=v;speechSynthesis.speak(u)}catch{}}
+function describeStep(p){if(!p)return 'Sesión terminada';if(p.items&&p.items.length===1)return EX[p.items[0][0]].es+' · '+EX[p.items[0][0]].eq;return p.title}
+function announceStep(){let p=plan[index];if(!p)return;beep(true);speak(p.phase+'. '+(p.items?p.items.map(([n,r])=>EX[n].es+', '+r).join('. '):p.title))}
+function countdownCue(){if(left<1||left>3)return;let key=index+':'+left;if(lastNotice===key)return;lastNotice=key;beep();speak(String(left))}
+function renderNext(p){let n=plan[index+1];$('nextpreview').innerHTML=p&&n?'<small class="eyebrow">SIGUIENTE · '+esc(n.phase)+'</small><strong>'+esc(describeStep(n))+'</strong><small>'+n.sec+' segundos</small>':p?'<small>Última etapa de la sesión</small>':'<strong>Sesión finalizada</strong>'}
+async function requestWake(){if(!settings.awake||!running||wake||!navigator.wakeLock)return;try{const w=await navigator.wakeLock.request('screen');if(!running||!settings.awake){await w.release();return}wake=w;w.addEventListener('release',()=>{if(wake===w)wake=null},{once:true})}catch{}}
+function releaseWake(){if(wake){const w=wake;wake=null;w.release().catch(()=>{})}}
+function downloadJSON(data,name){const url=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)],{type:'application/json'}));let a=document.createElement('a');a.href=url;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)}
+async function loadPublishedWeeks(){try{const response=await fetch('./weeks.json',{cache:'no-cache'});if(!response.ok)return;const published=await response.json();if(!Array.isArray(published))return;let changed=false;for(const w of published){if(!safeWeek(w)||w.id===FIRST.id||weeks.some(x=>x.id===w.id))continue;weeks.push(w);changed=true}if(changed){drawWeeks();renderMetrics();save();renderHome();$('weekstatus').textContent='Nuevas rutinas disponibles en el selector.'}}catch{}}function initClub(){drawWeeks();loadPublishedWeeks();renderRecovery();renderMetrics();$('weekselect').onchange=e=>chooseWeek(e.target.value);$('weekimport').onchange=async e=>{try{if(running)throw Error('Detén el temporizador primero.');let w=await readJson(e.target);$('weekstatus').textContent=importWeek(w)?'Rutina añadida.':'Sin cambios.'}catch(err){$('weekstatus').textContent=err.message}e.target.value=''};document.addEventListener('click',e=>{if(e.target.closest('[data-day]'))renderRecovery()});$('readiness').onchange=e=>{let k=e.target.dataset.recovery;if(!k)return;let id=activeWeek+'-'+day;recovery[id]={...(recovery[id]||{}),[k]:e.target.value};save();renderRecovery()};['voice','sound','awake'].forEach(k=>{$(k).checked=!!settings[k];$(k).onchange=e=>{settings[k]=e.target.checked;save();if(k==='voice'&&!settings.voice)cancelSpeech();if(k==='awake'){if(settings.awake)requestWake();else releaseWake()}if(k==='sound')activateAudio();}});$('testvoice').onclick=()=>{activateAudio();if(!settings.voice&&!settings.sound){$('audioStatus').textContent='Activa voz o avisos para probarlos.';return}beep(true);speak('Kettlebell Club. Preparado para entrenar.');$('audioStatus').textContent='Prueba enviada. Revisa el volumen del teléfono si no la escuchas.'};$('prev').onclick=()=>{if(index<=0)return;index--;left=plan[index].sec;if(running)deadline=Date.now()+left*1000;lastNotice='';paint();if(running)announceStep()};document.addEventListener('visibilitychange',()=>{if(!document.hidden)requestWake()});$('backup').onclick=()=>{save();downloadJSON({format:'kbclub-v1',weeks:weeks.filter(w=>w.id!==FIRST.id),logs:allLogs,recovery,settings,active:activeWeek},'kettlebell-respaldo.json')};$('restore').onchange=async e=>{try{let b=await readJson(e.target);if(b.format!=='kbclub-v1'||!Array.isArray(b.weeks)||!b.weeks.every(safeWeek)||!b.logs||typeof b.logs!=='object')throw Error('Respaldo no válido.');if(running)throw Error('Detén el temporizador primero.');if(!confirm('¿Restaurar el respaldo? Se combinarán semanas y registros; los días coincidentes usarán los datos del respaldo.'))return;for(const w of b.weeks)if(w.id!==FIRST.id)weeks=[...weeks.filter(x=>x.id!==w.id),w];for(const w of weeks){let src=b.logs[w.id];if(src&&typeof src==='object'){let clean={};for(let i=0;i<7;i++){let x=src[i];if(x&&typeof x==='object'){clean[i]={done:x.done===true};for(let k of ['rpe','hr','minutes','calories','hrmax','load','reps','notes'])if(['string','number'].includes(typeof x[k]))clean[i][k]=String(x[k]).slice(0,1000)}}allLogs[w.id]={...(allLogs[w.id]||{}),...clean}}}if(b.recovery&&typeof b.recovery==='object'){for(const w of weeks)for(let i=0;i<5;i++){let key=w.id+'-'+i,v=b.recovery[key];if(v&&typeof v==='object'){let clean={};for(const k of ['energy','sleep','fatigue'])if(Number.isInteger(Number(v[k]))&&Number(v[k])>=1&&Number(v[k])<=10)clean[k]=String(v[k]);recovery[key]={...(recovery[key]||{}),...clean}}}}logs=allLogs[activeWeek]||{};drawWeeks();renderDay();renderRecovery();renderLogs();renderMetrics();save();$('restorestatus').textContent='Respaldo restaurado.'}catch(err){$('restorestatus').textContent=err.message}finally{e.target.value=''}};if('serviceWorker'in navigator){navigator.serviceWorker.register('./sw.js',{updateViaCache:'none'}).then(reg=>{reg.update().catch(()=>{});return navigator.serviceWorker.ready}).then(()=>{$('offlineStatus').textContent='Modo sin conexión preparado. Las rutinas guardadas se pueden abrir sin internet; el modelo anatómico puede requerir conexión.'}).catch(()=>{$('offlineStatus').textContent='No se pudo activar el modo sin conexión en este navegador.'})}else $('offlineStatus').textContent='Este navegador no admite el modo offline.';if(!('speechSynthesis'in window)){$('voice').disabled=true;$('audioStatus').textContent='Este navegador no ofrece guía de voz.'}if(!navigator.wakeLock)$('awake').disabled=true}
+
+let plan=[],index=0,left=300,running=false,deadline=0,tickId=null,td=0,optionalTimer=null;function makePlan(d){let p=[{phase:'Calentamiento',title:'Movilidad y ensayo sin carga',sec:d.warmup??300,info:'Movilidad suave'}];d.blocks.forEach((b,k)=>{if(k)p.push({phase:'Transición',title:'Recuperación entre bloques',sec:d.transition,info:b.label});for(let r=0;r<b.rounds;r++){if(b.mode==='interval'){b.items.forEach(([n,rep],i)=>{p.push({phase:'Trabajo',title:n,sec:b.work,info:`${b.label} · Ronda ${r+1}/${b.rounds} · Estación ${i+1}/${b.items.length}`,items:[[n,rep]]});if(b.rest)p.push({phase:'Descanso',title:'Respira y prepara la siguiente estación',sec:b.rest,info:b.label})})}else p.push({phase:b.mode==='amrap'?'AMRAP':'Complex',title:b.label,sec:b.work,info:b.mode==='amrap'?'Repite a ritmo técnico · ambos lados por ronda':`Ronda ${r+1}/${b.rounds} · Descansa al completar las reps`,items:b.items})}});p.push({phase:'Vuelta a la calma',title:'Respiración y movilidad suave',sec:d.cooldown??300,info:'Último bloque'});return p}function pause(){stopClockAccounting();if(running)left=Math.max(0,Math.ceil((deadline-Date.now())/1000));running=false;clearInterval(tickId);cancelSpeech();releaseWake();$('start').textContent='Continuar'}function loadTimer(i){optionalTimer=null;const extra=$('timerday').querySelector('option[value="optional"]');if(extra)extra.remove();pause();sessionElapsed=0;lastRunAt=0;lastNotice='';td=i;$('timerexercise').dataset.idx='';plan=makePlan(DAYS[i]);index=0;left=plan[0].sec;$('timerday').value=i;$('start').textContent='Iniciar';paint()}function startOptionalTimer(w,i,d){pause();optionalTimer={week:w.id,index:i,session:d};sessionElapsed=0;lastRunAt=0;lastNotice='';td=-1;const old=$('timerday').querySelector('option[value="optional"]');if(old)old.remove();const opt=document.createElement('option');opt.value='optional';opt.textContent=d.day+' · '+d.name+' (opcional)';$('timerday').append(opt);$('timerday').value='optional';$('timerexercise').dataset.idx='';plan=makePlan(d);index=0;left=plan[0].sec;$('start').textContent='Iniciar';paint();show('timer')}function paint(){let p=plan[index];renderNext(p);$('clock').classList.toggle('restclock',!!p&&['Descanso','Transición'].includes(p.phase));if(!p){$('phase').textContent='Completado';$('task').textContent='¡Sesión terminada!';$('clock').textContent='00:00';$('timerinfo').textContent='Registra tus resultados.';$('timerexercise').innerHTML='';$('bar').style.width='100%';$('start').textContent='Finalizado';$('start').disabled=true;return}$('start').disabled=false;$('phase').textContent=p.phase;$('task').textContent=p.title;$('clock').textContent=`${String(Math.floor(left/60)).padStart(2,'0')}:${String(left%60).padStart(2,'0')}`;$('timerinfo').textContent=p.info;$('bar').style.width=(100*(1-left/p.sec))+'%';if($('timerexercise').dataset.idx!==String(index)+':'+td){$('timerexercise').dataset.idx=String(index)+':'+td;$('timerexercise').innerHTML=p.items?`<ul class="timerlist">${p.items.map(([n,r])=>`<li><button data-demo="${esc(n)}" style="padding:5px 9px;min-height:36px">${esc(n)} ▷</button> <span class="rep">${esc(r)}</span></li>`).join('')}</ul>${p.items.length===1?`${kbArt(p.items[0][0])}`:''}`:''}}function advance(auto=false){let prior=deadline;index++;if(index>=plan.length){pause();left=0;if(optionalTimer){const o=optionalTimer,r=o.week===activeWeek?logs:(allLogs[o.week]||{}),k=o.index+5;r[k]={...(r[k]||{}),done:true,...(sessionElapsed>0?{minutes:Math.round(sessionElapsed/60)}:{})};allLogs[o.week]=r;save()}else{logs[td]={...(logs[td]||{}),done:true,...(sessionElapsed>0?{minutes:Math.round(sessionElapsed/60)}:{})};save();renderDay()}paint();speak('Sesión terminada. Buen trabajo.');return}left=plan[index].sec;if(running)deadline=(auto?prior:Date.now())+left*1000;lastNotice='';paint();if(running)announceStep()}function tick(){if(!running)return;while(running&&Date.now()>=deadline)advance(true);if(running){left=Math.max(0,Math.ceil((deadline-Date.now())/1000));paint();countdownCue()}}$('start').onclick=()=>{if(running){pause();paint()}else if(plan[index]){running=true;lastRunAt=Date.now();lastNotice='';activateAudio();requestWake();deadline=Date.now()+left*1000;announceStep();$('start').textContent='Pausar';tickId=setInterval(tick,200)}};$('next').onclick=()=>{if(plan[index])advance()};$('reset').onclick=()=>{if(!running||confirm('¿Reiniciar sesión?')){if(optionalTimer){const o=optionalTimer;startOptionalTimer(weeks.find(w=>w.id===o.week),o.index,o.session)}else loadTimer(td)}};$('timerday').innerHTML=DAYS.map((d,i)=>`<option value="${i}">${d.day} · ${d.name}</option>`).join('');$('timerday').onchange=e=>{if(e.target.value==='optional')return;if(!running||confirm('¿Cambiar de sesión y reiniciar?'))loadTimer(Number(e.target.value));else e.target.value=optionalTimer?'optional':td};renderDay();renderLib();loadTimer(0);initClub();save();
+
+
+let garminSession=null,garminAt=0;
+function mxToday(){return new Intl.DateTimeFormat('en-CA',{timeZone:'America/Mexico_City',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date())}
+function weekDates(w){const start=w.id===FIRST.id?'2026-12-07':/^\d{4}-\d{2}-\d{2}$/.test(w.id)?w.id:null;if(!start)return [];const base=new Date(start+'T12:00:00Z');if(!Number.isFinite(+base)||base.toISOString().slice(0,10)!==start||base.getUTCDay()!==1)return [];return w.days.map((d,i)=>{const date=new Date(+base+i*86400000);return date.getUTCDate()===d.date?date.toISOString().slice(0,10):null})}
+function homeTarget(){const today=mxToday(),entries=weeks.flatMap(w=>weekDates(w).map((date,i)=>({w,i,date}))).filter(x=>x.date).sort((a,b)=>a.date.localeCompare(b.date));return entries.find(x=>x.date===today)||entries.find(x=>x.date>today&&!((x.w.id===activeWeek?logs:allLogs[x.w.id]||{})[x.i]?.done))||{w:weeks.find(x=>x.id===activeWeek),i:day,date:null}}
+function goSession(id,i,t='workouts'){if(id!==activeWeek){chooseWeek(id);if(activeWeek!==id)return}if(t==='timer'&&running){show('timer');return}day=i;renderDay();renderRecovery();if(t==='timer')loadTimer(i);show(t)}
+function recoveryHint(m){const valid=v=>typeof v==='number'&&Number.isFinite(v)&&v>=0;if(!m)return 'Consulta Garmin y registra cómo te sientes antes de entrenar.';const sleep=valid(m.sleepSeconds)?m.sleepSeconds/3600:null,bb=valid(m.bodyBattery)?m.bodyBattery:null;if(sleep===null&&bb===null)return 'Datos insuficientes. Decide según tu descanso, energía y síntomas.';if((sleep!==null&&sleep<6)||(bb!==null&&bb<25))return 'Considera descanso o una sesión más suave. Revisa cómo te sientes; no fuerces si hay molestias.';if((sleep!==null&&sleep<7)||(bb!==null&&bb<50))return 'Valora reducir la intensidad o las rondas si notas fatiga. No es necesario completar todo.';return 'No se detectan señales bajas en las métricas disponibles. Entrena según tu sensación y técnica, sin aumentar la intensidad solo por estos datos.'}
+function weekendDate(w,i){const f=weekDates(w)[4];return f?new Date(Date.parse(f+'T12:00:00Z')+(i+1)*86400000):null}
+function weekendButtons(w){return [0,1].map(i=>{const d=weekendDate(w,i);return '<button type="button" class="weekend-day" data-weekend-day="'+i+'" aria-label="'+(i===0?'Sábado':'Domingo')+' opcional'+(d?' '+d.getUTCDate():'')+'">'+(i===0?'SÁB':'DOM')+'<strong>'+(d?d.getUTCDate():'—')+'</strong><small>Opc.</small></button>'}).join('')}
+
+let weekendSelection=null;
+function getWeekend(w,i){return (window.KB_WEEKEND.valid(w.weekend,EX)?w.weekend:window.KB_WEEKEND.DEFAULT)[i]}
+function openWeekend(w,i){weekendSelection={week:w.id,index:i,choice:'home'};show('weekendSession')}
+function bindWeekendButtons(calendar,holder,w){calendar.querySelectorAll('[data-weekend-day]').forEach(b=>b.onclick=()=>openWeekend(w,Number(b.dataset.weekendDay)))}
+function renderWeekend(holder,w){if(!holder||!w)return;holder.innerHTML='<p class="small">Elige una opción o descansa. El cumplimiento sigue siendo de cinco sesiones.</p>'+[0,1].map(i=>{const d=getWeekend(w,i),date=weekendDate(w,i);return '<button class="panel weekend-summary-button" data-open-weekend="'+i+'"><strong>'+esc(d.day)+(date?' · '+date.getUTCDate():'')+' ›</strong><small>'+d.run.kmMin+'–'+d.run.kmMax+' km al aire libre · '+window.KB_WEEKEND.minutes(d)+' min en casa · recuperación</small></button>'}).join('');holder.querySelectorAll('[data-open-weekend]').forEach(b=>b.onclick=()=>openWeekend(w,Number(b.dataset.openWeekend)))}
+function optionalDay(w,i,rounds){const d=getWeekend(w,i),date=weekendDate(w,i),home=d.home;return {day:d.day,date:date?.getUTCDate()||i+6,name:home.name,goal:'Fuerza suave y control técnico',rpe:'3–5',total:6+(home.work+home.rest)*(rounds||home.rounds)*home.items.length/60,warmup:180,cooldown:180,transition:0,blocks:[{label:home.name,mode:'interval',work:home.work,rest:home.rest,rounds:rounds||home.rounds,items:home.items}]}}
+function weekendDownload(data,name,type='application/octet-stream'){const url=URL.createObjectURL(new Blob([data],{type}));const a=document.createElement('a');a.href=url;a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),30000)}
+function optionalRunSteps(d,minutes=d.run.minutes){return [{name:'Calentamiento',sec:180,intensity:2,notes:'Caminata suave',type:0,target:0},{name:'Trote o caminata',sec:(minutes-6)*60,intensity:0,notes:d.run.cue+' Distancia orientativa, no obligatoria.',type:0,target:0},{name:'Vuelta a la calma',sec:180,intensity:3,notes:'Camina suave',type:0,target:0}]}
+function renderWeekendSession(){if(!weekendSelection)return;const {week,index:i,choice}=weekendSelection,w=weeks.find(v=>v.id===week);if(!w)return;const d=getWeekend(w,i),date=weekendDate(w,i),home=optionalDay(w,i),record=(w.id===activeWeek?logs:allLogs[w.id]||{})[i+5]||{},comb=i===0?15:10,comboHome=optionalDay(w,i,1);
+ const cal=$('weekendCalendar');cal.innerHTML=w.days.map((v,j)=>'<button data-optional-weekday="'+j+'">'+esc(v.day.slice(0,3).toUpperCase())+'<strong>'+v.date+'</strong></button>').join('')+weekendButtons(w);cal.querySelectorAll('[data-optional-weekday]').forEach(b=>b.onclick=()=>goSession(w.id,Number(b.dataset.optionalWeekday)));bindWeekendButtons(cal,null,w);cal.querySelector('[data-weekend-day="'+i+'"]').setAttribute('aria-current','true');
+ const choices=[['home','En casa',home.total+' min'],['run','Al aire libre',d.run.kmMin+'–'+d.run.kmMax+' km'],['combo','Combinado',comb+comboHome.total+' min'],['rest','Recuperación','Descanso / movilidad']];
+ let name=choice==='home'?home.name:choice==='run'?'Carrera suave':choice==='combo'?'Carrera + kettlebell':'Recuperación activa';let duration=choice==='home'?home.total+' min':choice==='run'?'Hasta '+d.run.minutes+' min':choice==='combo'?(comb+comboHome.total)+' min':'Libre';
+ let html='<div class="panel hero"><div class="eyebrow">'+esc(d.day)+(date?' · '+date.getUTCDate():'')+' · OPCIONAL</div><h1 style="font-size:36px">'+esc(name)+'</h1><p>Entrena sin presión; descansar también es una opción.</p><div class="stats"><div><strong>'+duration+'</strong><small>Duración</small></div><div><strong>3–5</strong><small>Esfuerzo / 10</small></div><div><strong>Opc.</strong><small>No afecta cumplimiento</small></div></div><div class="weekend-options">'+choices.map(([k,n,v])=>'<button data-weekend-choice="'+k+'" aria-pressed="'+(choice===k)+'"><strong>'+n+'</strong><small>'+v+'</small></button>').join('')+'</div>'+(choice==='home'||choice==='combo'?'<button id="weekendStart" class="primary wide">'+(choice==='combo'?'Comenzar circuito en casa':'Comenzar sesión')+'</button>':'')+'</div>';
+ const outdoor=(n,cue)=>'<div class="panel"><h3>Al aire libre · '+n+' min como máximo</h3><p>'+esc(cue)+'</p><p>Incluye 3 min de caminata inicial y 3 min final. No fuerces la distancia, mantén ritmo conversacional. Detente si aparece dolor.</p></div>';
+ const circuit=x=>'<div class="panel"><h3>Calentamiento · 3 min</h3><p>Movilidad suave y ensayo sin carga.</p></div><div class="panel"><div class="blockhead"><h3>'+esc(x.name)+'</h3><span>'+blockMinutes(x.blocks[0])+' min<br>'+desc(x.blocks[0])+'</span></div><p>Controla cada repetición; descansa el tiempo restante. Usa solo una pesa si puedes manejarla con técnica.</p>'+x.blocks[0].items.map(card).join('')+'</div><div class="panel"><h3>Vuelta a la calma · 3 min</h3><p>Respiración y movilidad suave.</p></div>';
+ if(choice==='run')html+=outdoor(d.run.minutes,d.run.kmMin+'–'+d.run.kmMax+' km orientativos. '+d.run.cue);
+ if(choice==='home')html+=circuit(home);
+ if(choice==='combo')html+='<div class="panel"><h3>Combinación opcional</h3><p>'+esc(d.combo)+'</p><p>Solo si estás recuperado: '+comb+' min al aire libre, después una ronda suave. Si prefieres, haz solo una parte.</p></div>'+outdoor(comb,'Caminata rápida o trote muy suave.')+circuit(comboHome);
+ if(choice==='rest')html+='<div class="panel"><h3>Recuperación</h3><p>'+esc(d.recovery)+'</p><p>No es necesario registrar ni completar nada.</p></div>';
+ html+='<div class="panel"><div class="eyebrow">GARMIN FÉNIX 8</div><h3>Tu entrenamiento en el reloj</h3><div class="weekend-fit-actions">'+(choice==='rest'?'': '<button id="weekendFit" class="primary wide">'+(choice==='combo'?'Descargar 2 entrenamientos Garmin (.zip)':'Descargar entrenamiento Garmin (.fit)')+'</button>')+'<button id="weekendGarmin" class="wide">Mi Garmin · sincronizar actividad</button></div><p class="small">FIT por USB, como las sesiones principales. '+(choice==='run'||choice==='combo'?'Carrera por tiempo; distancia orientativa. En combinado se exportan dos archivos, uno de carrera y otro HIIT. ':'')+'Envío inalámbrico no habilitado.</p><p id="weekendFitStatus" role="status" class="small"></p></div><div class="panel"><h3>Registro opcional</h3><p class="small">'+(record.done?'Actividad registrada'+(record.minutes!==undefined?' · '+esc(record.minutes)+' min':'')+(record.hr?' · FC '+esc(record.hr)+' ppm':'')+(record.calories?' · '+esc(record.calories)+' kcal':''):'Sin actividad registrada. No afecta el cumplimiento semanal.')+'</p></div>';
+ $('weekendView').innerHTML=html;$('weekendView').querySelectorAll('[data-weekend-choice]').forEach(b=>b.onclick=()=>{weekendSelection.choice=b.dataset.weekendChoice;renderWeekendSession();window.scrollTo(0,0)});
+ if($('weekendStart'))$('weekendStart').onclick=()=>{if(running&&!confirm('¿Reiniciar el temporizador activo?'))return;startOptionalTimer(w,i,choice==='combo'?comboHome:home)};
+ $('weekendGarmin').onclick=()=>show('garmin');
+ if($('weekendFit'))$('weekendFit').onclick=()=>{try{const slug=w.id+'_'+(i+6),F=window.KB_FIT,makeHome=x=>F.encode(x,EX,'KB '+d.day+' Casa',undefined,62),makeRun=n=>F.encodeSteps(optionalRunSteps(d,n),'KB '+d.day+' Trote',home.date,undefined,1);if(choice==='home'){const r=makeHome(home);if(r.total!==home.total*60)throw Error('Duración incorrecta');weekendDownload(r.data,'KB_'+slug+'_Casa.fit')}else if(choice==='run'){const r=makeRun(d.run.minutes);weekendDownload(r.data,'KB_'+slug+'_Trote.fit')}else{const r=makeRun(comb),s=makeHome(comboHome);weekendDownload(F.zip([{name:'KB_'+slug+'_Trote.fit',data:r.data},{name:'KB_'+slug+'_Casa.fit',data:s.data}]),'KB_'+slug+'_Combinado.zip','application/zip')}$('weekendFitStatus').textContent='Archivo generado. Transfiere al Garmin por USB.'}catch(e){$('weekendFitStatus').textContent=e.message}};
+}
+function renderHome(){const x=homeTarget(),w=x.w,d=w.days[x.i],l=w.id===activeWeek?logs:allLogs[w.id]||{},today=mxToday(),done=w.days.filter((_,i)=>l[i]?.done).length;const min=w.days.reduce((n,_,i)=>n+(l[i]?.done&&Number.isFinite(Number(l[i]?.minutes))?Number(l[i].minutes):0),0);
+ $('homeDate').textContent=new Intl.DateTimeFormat('es-MX',{timeZone:'America/Mexico_City',weekday:'long',day:'numeric',month:'long'}).format(new Date());
+ $('homeSession').innerHTML='<div class="eyebrow">'+(x.date===today?'ENTRENAMIENTO DE HOY':x.date&&x.date>today?'PRÓXIMA SESIÓN':'SESIÓN SELECCIONADA')+'</div><h2>'+esc(d.name)+'</h2><p>'+esc(d.goal)+'</p><div class="stats"><div><strong>'+d.total+' min</strong><small>Duración</small></div><div><strong>'+esc(d.rpe)+'</strong><small>Esfuerzo / 10</small></div><div><strong>'+d.blocks.length+'</strong><small>Bloques</small></div></div><button id="homeStart" class="primary wide">'+(l[x.i]?.done?'Ver sesión completada':'Ver entrenamiento')+'</button>';
+ $('homeStart').onclick=()=>goSession(w.id,x.i);
+ const cw=weeks.find(v=>[0,1].some(i=>weekendDate(v,i)?.toISOString().slice(0,10)===today))||w,cl=cw.id===activeWeek?logs:allLogs[cw.id]||{};
+ $('homeCalendar').innerHTML=cw.days.map((v,i)=>'<button data-home-day="'+i+'" aria-current="'+(cw.id===w.id&&i===x.i)+'">'+esc(v.day.slice(0,3).toUpperCase())+'<strong>'+v.date+'</strong>'+ (cl[i]?.done?'✓':'○')+'</button>').join('')+weekendButtons(cw);
+ $('homeCalendar').querySelectorAll('[data-home-day]').forEach(b=>b.onclick=()=>goSession(cw.id,Number(b.dataset.homeDay)));
+ bindWeekendButtons($('homeCalendar'),$('homeWeekend'),cw);
+ $('homeStats').innerHTML=[['Sesiones',cw.days.filter((_,i)=>cl[i]?.done).length+'/5'],['Min registrados',cw.days.reduce((n,_,i)=>n+(cl[i]?.done&&Number.isFinite(Number(cl[i]?.minutes))?Number(cl[i].minutes):0),0)+' min'],['Cumplimiento',cw.days.filter((_,i)=>cl[i]?.done).length*20+'%'],['Ejercicios',ANATOMY3D.size]].map(([k,v])=>'<div class="home-stat"><strong>'+esc(v)+'</strong><small>'+k+'</small></div>').join('');
+ $('homeCount').textContent=ANATOMY3D.size+' movimientos activos';renderWeekend($('homeWeekend'),cw);
+ const m=garminSession?.metrics;if(m){const fmt=(v,u)=>typeof v==='number'&&Number.isFinite(v)&&v>=0?Math.round(v)+u:'—';const sl=typeof m.sleepSeconds==='number'&&m.sleepSeconds>=0?Math.floor(m.sleepSeconds/3600)+' h '+Math.floor(m.sleepSeconds%3600/60)+' min':'—';const fresh=garminSession.date===today&&Date.now()-garminAt<3600000;$('homeRecovery').innerHTML='<div class="garmin-summary">'+[['Body Battery',fmt(m.bodyBattery,'/100')],['Sueño',sl],['VFC',fmt(m.hrv,' ms')],['FC reposo',fmt(m.restingHR,' ppm')]].map(([k,v])=>'<div><small>'+k+'</small><strong>'+esc(v)+'</strong></div>').join('')+'</div><p class="small">'+esc(garminSession.date||'')+' · '+(fresh?'Última consulta '+new Date(garminAt).toLocaleTimeString('es-MX'):'Datos anteriores; actualiza Garmin')+'</p><p>'+esc(fresh?recoveryHint(m):'Consulta datos recientes antes de ajustar el entrenamiento.')+'</p>';}else $('homeRecovery').innerHTML='<p class="small">Conecta Garmin para consultar tus métricas reales. Tu contraseña no se guarda.</p><button id="connectHome" class="wide">Conectar Garmin</button>';
+ if($('connectHome'))$('connectHome').onclick=()=>show('garmin');
+}
+function renderGarminActivities(rows){const holder=$('garminActivities');holder.replaceChildren();for(const a of rows.slice(0,10)){const box=document.createElement('div');box.className='activity-row';const name=document.createElement('strong');name.textContent=a.name||'Actividad';const detail=document.createElement('p');detail.className='small';detail.textContent=[a.date,typeof a.duration==='number'?Math.round(a.duration/60)+' min':'',typeof a.calories==='number'?Math.round(a.calories)+' kcal':'',typeof a.avgHR==='number'?'FC '+Math.round(a.avgHR)+' ppm':''].filter(Boolean).join(' · ');box.append(name,detail);
+ const date=String(a.date||'').slice(0,10),match=weeks.flatMap(w=>weekDates(w).map((dt,i)=>({w,dt,i}))).find(x=>x.dt===date);if(match&&/hiit|strength|fuerza|kettlebell|entrenamiento funcional/i.test(String(a.name||''))&&typeof a.duration==='number'&&a.duration>=600){const b=document.createElement('button');b.textContent='Vincular a '+match.w.days[match.i].day+' · '+match.w.days[match.i].name;b.onclick=()=>{const records=match.w.id===activeWeek?logs:(allLogs[match.w.id]||{});const old=records[match.i]||{};if(!confirm('¿Guardar esta actividad como la sesión '+match.w.days[match.i].name+'? Se marcará completada y se actualizarán los minutos, calorías y FC media disponibles. Confirma que corresponde a tu rutina.'))return;const next={...old,done:true,minutes:Math.round(a.duration/60)};if(typeof a.calories==='number'&&Number.isFinite(a.calories)&&a.calories>=0)next.calories=Math.round(a.calories);if(typeof a.avgHR==='number'&&Number.isFinite(a.avgHR)&&a.avgHR>=0)next.hr=Math.round(a.avgHR);records[match.i]=next;allLogs[match.w.id]=records;if(match.w.id===activeWeek)logs=records;save();renderMetrics();renderDay();renderHome();b.textContent='Actividad vinculada';b.disabled=true};box.append(b)}const om=weeks.flatMap(w=>[0,1].map(i=>({w,i,date:weekendDate(w,i)?.toISOString().slice(0,10)}))).find(x=>x.date===date);if(om&&typeof a.duration==='number'&&a.duration>=60){const b=document.createElement('button');b.textContent='Vincular a '+(om.i===0?'Sábado':'Domingo')+' opcional';b.onclick=()=>{if(!confirm('¿Registrar esta actividad como actividad opcional del fin de semana? No afecta el cumplimiento de lunes a viernes. Si ya hay una actividad registrada, se reemplazarán sus métricas.'))return;const records=om.w.id===activeWeek?logs:(allLogs[om.w.id]||{}),k=om.i+5,next={done:true,minutes:Math.round(a.duration/60),notes:String(a.name||'Actividad').slice(0,250)};if(typeof a.calories==='number'&&Number.isFinite(a.calories)&&a.calories>=0)next.calories=Math.round(a.calories);if(typeof a.avgHR==='number'&&Number.isFinite(a.avgHR)&&a.avgHR>=0)next.hr=Math.round(a.avgHR);records[k]=next;allLogs[om.w.id]=records;save();b.textContent='Actividad opcional vinculada';b.disabled=true};box.append(b)}holder.append(box)}if(!rows.length)holder.textContent='Sin actividades disponibles.'}
+(function initHome(){ $('homeRoutine').onclick=()=>show('workouts');$('homeGarmin').onclick=()=>show('garmin');$('garminBack').onclick=()=>show('home');$('homeLibrary').onclick=()=>show('library');$('homeProgress').onclick=()=>show('progress');$('homeFit').onclick=()=>{show('workouts');$('fitPanel').open=true;$('fitPanel').scrollIntoView({block:'center'})};$('homeTimer').onclick=()=>{const x=homeTarget();goSession(x.w.id,x.i,'timer')};show('home')})();
+
+(function initGarmin(){
+ const form=$('garminForm'),input=$('garminPrivate'),status=$('garminStatus'),data=$('garminData'),button=$('garminSync');let token='',controller=null,lastSync=0;
+ const fmt=(v,s='')=>typeof v==='number'&&Number.isFinite(v)&&v>=0?Math.round(v).toLocaleString('es-MX')+s:'Sin datos';
+ const dur=v=>typeof v==='number'&&Number.isFinite(v)&&v>=0?Math.floor(Math.round(v/60)/60)+' h '+Math.round(v/60)%60+' min':'Sin datos';
+ function clear(){if(controller)controller.abort();controller=null;token='';garminSession=null;garminAt=0;lastSync=0;renderHome();button.textContent='Sincronizar Garmin';$('garminAdvice').textContent='';input.value='';input.required=true;input.hidden=false;form.querySelector('label').hidden=false;data.hidden=true;$('garminMetrics').replaceChildren();$('garminActivities').replaceChildren();$('garminDate').textContent='';button.disabled=false;status.textContent='Consulta cerrada. Tus estadísticas se eliminaron de esta pantalla.'}
+ $('garminDisconnect').onclick=clear;window.addEventListener('pagehide',clear);
+ form.onsubmit=async e=>{e.preventDefault();if(controller)return;if(input.value)token=input.value;input.value='';if(!token)return;button.disabled=true;status.textContent='Consultando Garmin…';const current=new AbortController();controller=current;const timer=setTimeout(()=>current.abort(),50000);try{const r=await fetch('https://kettlebell-garmin.fernandocoronillaventas.workers.dev/api/garmin',{method:'POST',mode:'cors',credentials:'omit',cache:'no-store',redirect:'error',referrerPolicy:'no-referrer',headers:{'Content-Type':'application/json'},body:JSON.stringify({token}),signal:current.signal});if(!r.ok)throw Error(r.status===401?'Clave privada incorrecta.':r.status===404?'Falta actualizar el servidor Garmin.':'No se pudo consultar Garmin (HTTP '+r.status+').');const j=await r.json();if(current!==controller)return;if(!j.metrics||!Array.isArray(j.activities))throw Error('Respuesta Garmin no válida.');const m=j.metrics;const pairs=[['Body Battery',fmt(m.bodyBattery,' / 100')],['Estrés medio',fmt(m.stress,' / 100')],['Sueño',dur(m.sleepSeconds)],['FC en reposo',fmt(m.restingHR,' ppm')],['VFC nocturna',fmt(m.hrv,' ms')],['Pasos',fmt(m.steps)],['Calorías totales',fmt(m.calories,' kcal')],['Calorías activas',fmt(m.activeCalories,' kcal')]];$('garminMetrics').innerHTML=pairs.map(([k,v])=>'<div class="garmin-metric"><small>'+esc(k)+'</small><strong>'+esc(v)+'</strong></div>').join('');garminSession=j;garminAt=lastSync=Date.now();renderGarminActivities(j.activities);$('garminAdvice').textContent=recoveryHint(m)+' Orientación general, no es la predisposición oficial de Garmin ni modifica tu rutina.';renderHome();$('garminDate').textContent='Datos de '+String(j.date||'')+' · consulta '+new Date().toLocaleTimeString('es-MX');status.textContent=j.partial?'Conexión correcta; algunas métricas no están disponibles.':'Garmin sincronizado.';data.hidden=false;input.required=false;input.hidden=true;form.querySelector('label').hidden=true;button.textContent='Actualizar Garmin'}catch(err){if(current!==controller)return;status.textContent=err.name==='AbortError'?'Tiempo de consulta agotado. Intenta nuevamente.':err instanceof TypeError?'No se pudo acceder al servidor. Comprueba la actualización del Worker y tu conexión.':err.message;token='';garminSession=null;garminAt=0;data.hidden=true;renderHome();button.textContent='Sincronizar Garmin';input.required=true;input.hidden=false;form.querySelector('label').hidden=false}finally{clearTimeout(timer);if(current===controller){controller=null;button.disabled=false}}};
+ const refresh=()=>{if(token&&!controller&&!document.hidden&&(tab==='home'||tab==='garmin')&&Date.now()-lastSync>=600000)form.requestSubmit()};setInterval(refresh,60000);document.addEventListener('visibilitychange',refresh);
+})();
+
+
+(function initFit(){const status=$('fitStatus');const saveFile=(data,name,type)=>{const url=URL.createObjectURL(new Blob([data],{type}));const a=document.createElement('a');a.href=url;a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),30000)};const build=(d,i)=>{const slug=String(activeWeek).replace(/[^a-zA-Z0-9_-]/g,'');const r=window.KB_FIT.encode(d,EX,'KB '+d.day+' '+d.name,undefined,Number($('fitSport').value));if(r.total!==d.total*60)throw Error('La duración de '+d.day+' no coincide con la rutina.');return {name:'KB_'+slug+'_'+(i+1)+'.fit',data:r.data,total:r.total}};$('fitDay').onclick=()=>{try{const f=build(DAYS[day],day);saveFile(f.data,f.name,'application/octet-stream');status.textContent='FIT generado: '+DAYS[day].day+' · '+f.total/60+' min.'}catch(e){status.textContent=e.message}};$('fitWeek').onclick=()=>{try{const f=DAYS.map(build);saveFile(window.KB_FIT.zip(f),'Kettlebell_Garmin_'+activeWeek+'.zip','application/zip');status.textContent='Semana generada: '+f.length+' entrenamientos FIT.'}catch(e){status.textContent=e.message}};})();
+</script></body></html>
