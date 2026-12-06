@@ -32,3 +32,6 @@ Sábado y domingo abren una vista completa con tarjetas 3D, cuatro opciones, y t
 
 ## Motion Lab piloto (separado de v5.4)
 `motion-lab.html` usa la malla anatómica existente y `motion-pilot.js` para cinco movimientos (Deadlift, Goblet squat, Russian swing, Clean, Reverse lunge). Ajustes de ritmo, flexión, rack, apoyo trasero, luces, sombras y kettlebell. Incluye selector, fase y comparación con visor estable. Curvas orientativas, sin captura de movimiento ni piel humana. No reemplaza el visor de las rutinas. Revisión visual y biomecánica pendiente. Prueba: node scripts/validate-motion.cjs.
+
+## Motion Lab 2.0 · humano beta
+Modo opcional humano con GLB CC0 de CharacterCreator / MakeHuman, fijados al commit 852e48f316b90a0937234886630e4fb4cdfd1f78. Cuerpo, camiseta, short, calzado, ropa interior y cabello se descargan a demanda (~10 MB); el adaptador independiente prepara la ropa, remapea las articulaciones y reutiliza las curvas piloto. No se importa código GPL del proveedor. Modelo oculto hasta preparar vestimenta; retorno al modo anatómico ante fallo de carga. Validación estática y metadatos de los seis GLB, no render ni biomecánica certificada. Sin cambios al visor de producción ni Garmin.
