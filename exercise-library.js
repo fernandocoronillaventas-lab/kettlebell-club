@@ -413,6 +413,82 @@ window.KB_LIBRARY = {
       "quality": "visual-review-pending",
       "url": "https://tapstart.app/exercises/lateral-lunge/",
       "source": "Tapstart · Zancada lateral"
+    },
+    "Standing Twist": {
+      "es": "Giro de tronco de pie",
+      "name": "Standing Twist",
+      "eq": "1 pesa ligera",
+      "cue": "Sujeta la pesa frente al torso con ambas manos; gira con amplitud moderada, sin forzar la zona lumbar. Usa carga ligera.",
+      "p": [
+        "twist",
+        1,
+        "abs",
+        "shoulders upper_back forearms"
+      ],
+      "category": "core",
+      "grip": "cuernos · dos manos",
+      "level": "intermedio",
+      "periodMs": 4800,
+      "status": "draft",
+      "quality": "visual-review-pending",
+      "source": "Video de referencia aportado por Fernando: Kettlebell Gladiator Exercises; adaptación controlada"
+    },
+    "Kettlebell Halo": {
+      "es": "Halo con kettlebell",
+      "name": "Kettlebell Halo",
+      "eq": "1 pesa ligera",
+      "cue": "Rodea la cabeza lentamente con la pesa sin tocarla; mantén costillas controladas. Usa carga ligera.",
+      "p": [
+        "halo",
+        1,
+        "shoulders",
+        "abs upper_back triceps forearms"
+      ],
+      "category": "movilidad",
+      "grip": "cuernos · dos manos",
+      "level": "intermedio",
+      "periodMs": 6000,
+      "status": "draft",
+      "quality": "visual-review-pending",
+      "source": "Video de referencia aportado por Fernando: Kettlebell Gladiator Exercises; adaptación controlada"
+    },
+    "Standing Pullover": {
+      "es": "Pullover de pie",
+      "name": "Standing Pullover",
+      "eq": "1 pesa ligera",
+      "cue": "Lleva la pesa desde el frente por encima de la cabeza y vuelve por el mismo recorrido; evita arquear la espalda. Usa carga ligera.",
+      "p": [
+        "pullover",
+        1,
+        "lats shoulders",
+        "triceps abs forearms"
+      ],
+      "category": "tirón",
+      "grip": "cuernos · dos manos",
+      "level": "intermedio",
+      "periodMs": 4800,
+      "status": "draft",
+      "quality": "visual-review-pending",
+      "source": "Video de referencia aportado por Fernando: Kettlebell Gladiator Exercises; adaptación controlada"
+    },
+    "Overhead Triceps Extension": {
+      "es": "Extensión de tríceps sobre cabeza",
+      "name": "Overhead Triceps Extension",
+      "eq": "1 pesa ligera",
+      "cue": "Mantén los brazos superiores elevados y flexiona los codos para bajar la pesa detrás de la cabeza. Usa carga ligera.",
+      "p": [
+        "tricepsExt",
+        1,
+        "triceps",
+        "shoulders abs forearms"
+      ],
+      "category": "empuje",
+      "grip": "cuernos · dos manos",
+      "level": "intermedio",
+      "periodMs": 4800,
+      "status": "draft",
+      "quality": "visual-review-pending",
+      "source": "Video de referencia aportado por Fernando: Kettlebell Gladiator Exercises; adaptación controlada"
     }
   }
 };
