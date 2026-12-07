@@ -1,4 +1,4 @@
-/* Kettlebell Club · real BVH motion retargeting 2.1, experimental.
+/* Kettlebell Club · real BVH motion retargeting 2.2, experimental.
    Preserves target bind lengths; source frame 0 is a calibration pose for CMU. */
 export function createRetargeter(THREE, model, skin, bvh, options={}){
  const V=()=>new THREE.Vector3(), Q=()=>new THREE.Quaternion(), pos=b=>b.getWorldPosition(V()), quat=b=>b.getWorldQuaternion(Q());
@@ -69,7 +69,13 @@ export function createRetargeter(THREE, model, skin, bvh, options={}){
   // guess a palm orientation. Geometry remains unchanged.
   const bendRef=uRef&&safeNorm(project(refForward,uRef));
   if(handAcross&&handLong)handAcross=safeNorm(project(handAcross,handLong));
-  upperChains.push({side,upper,fore,twist,hand,su,sf,sw,clav,scap,uRef,fRef,handLong,handAcross,bendRef});
+  // Resolve only actual phalanx chains; missing digits are left unchanged.
+  const fingerChains=['index','middle','ring','pinky','little','pinkie'].map(f=>{
+   const a=digit(f);if(!a)return null;
+   const next=b=>b.children.find(x=>x.isBone&&targetRef.has(x)&&refDir(b,x));
+   const b=next(a),c=b&&next(b);return b?{a,b,c}:null;
+  }).filter(Boolean).filter((x,i,arr)=>arr.findIndex(y=>y.a===x.a)===i);
+  upperChains.push({side,upper,fore,twist,hand,su,sf,sw,clav,scap,uRef,fRef,handLong,handAcross,bendRef,fingerChains});
  }
  const depth=b=>ancestors(b).length;links.sort((a,b)=>depth(a.t)-depth(b.t));
  const legLen=(a,b,c)=>pos(a).distanceTo(pos(b))+pos(b).distanceTo(pos(c));
@@ -97,7 +103,52 @@ export function createRetargeter(THREE, model, skin, bvh, options={}){
  }
  function align(b,child,target){const a=dir(b,child);if(a&&target)setWorldQ(b,Q().setFromUnitVectors(a,target).multiply(quat(b)))}
  function rotateLocalReference(b,referenceVector){return referenceVector.clone().applyQuaternion(quat(b).multiply(targetRef.get(b).q.clone().invert()))}
- function correctedUpper(mode){
+ // Jump-only relaxation: a neutral hand frame follows the measured forearm.
+ // Inward palms are inferred, since CMU does not capture individual fingers.
+ function refineJumpHand(c,lateral,forward){
+  const {hand,fore,twist,handLong,handAcross,fingerChains}=c;
+  const f=dir(fore,hand);if(!f||!handLong||!handAcross)return null;
+  const measured=rotateLocalReference(hand,handLong).normalize();
+  const angle=Math.acos(Math.max(-1,Math.min(1,measured.dot(f))));
+  const limit=12*Math.PI/180;
+  // Quaternion interpolation limits wrist bend even near opposite directions.
+  const offset=Q().setFromUnitVectors(f,measured);
+  const long=f.clone().applyQuaternion(Q().slerp(offset,angle>1e-7?Math.min(.40,limit/angle):0)).normalize();
+  const inward=lateral.clone().multiplyScalar(c.side==='L'?-1:1);
+  const projected=project(inward,long);
+  const strength=Math.min(1,projected.length()/.24);
+  // If the arm points laterally, the inward direction is ill-defined.
+  // Fade roll toward the measured posture rather than use a discontinuous axis.
+  const palm=safeNorm(projected);
+  if(palm&&strength>0){
+   const edge=safeNorm(V().crossVectors(long,lateral));
+   if(edge){
+    const axis=dir(fore,hand);
+    if(axis)twistToward(fore,axis,rotateLocalReference(hand,handAcross),edge,.30*strength,.90,true);
+    if(twist&&twist!==fore&&ancestors(hand).includes(twist)){
+     const a=dir(twist,hand);if(a)twistToward(twist,a,rotateLocalReference(hand,handAcross),edge,.35*strength,.75,true);
+    }
+    const actual=rotateLocalReference(hand,handLong).normalize();
+    setWorldQ(hand,Q().setFromUnitVectors(actual,long).multiply(quat(hand)));
+    twistToward(hand,long,rotateLocalReference(hand,handAcross),edge,strength,Math.PI);
+   }
+  }else{
+   setWorldQ(hand,Q().setFromUnitVectors(rotateLocalReference(hand,handLong).normalize(),long).multiply(quat(hand)));
+  }
+  // Mild flexion only, around each finger's own measured segment direction.
+  // The thumb is not forced into a grip; no changes to phalanx lengths.
+  const curlToward=(a,b,degrees)=>{
+   const d=dir(a,b);if(!d||!palm)return;
+   const toward=safeNorm(project(palm,d));if(!toward)return;
+   const theta=degrees*Math.PI/180*strength;
+   const target=d.clone().multiplyScalar(Math.cos(theta)).addScaledVector(toward,Math.sin(theta)).normalize();
+   align(a,b,target);
+  };
+  for(const {a,b,c:tip} of fingerChains){curlToward(a,b,8);if(tip)curlToward(b,tip,11)}
+  const actual=rotateLocalReference(hand,handLong).normalize(),finalF=dir(fore,hand);
+  return {wristAngle:Math.acos(Math.max(-1,Math.min(1,actual.dot(finalF))))*180/Math.PI, fingers:fingerChains.length};
+ }
+ function correctedUpper(mode,jumpRefinement=true){
   // Sample actual source torso rotations across the full target spine,
   // including thorax at its upper end. The pelvis and leg transforms stay
   // as in 2.0. No fabricated counter-swing is added to the chest.
@@ -111,17 +162,25 @@ export function createRetargeter(THREE, model, skin, bvh, options={}){
   for(const l of links)if(/^neck|^head/i.test(l.t.name))setWorldQ(l.t,quat(l.s).multiply(l.inv).multiply(l.base));
   const thorax=trunk.at(-1)||hip, chestDelta=quat(thorax).multiply(targetRef.get(thorax).q.clone().invert());
   const lateral=refSide.clone().applyQuaternion(chestDelta).normalize(),forward=refForward.clone().applyQuaternion(chestDelta).normalize(),up=refUp.clone().applyQuaternion(chestDelta).normalize();
-  const locomotion=mode==='walk'||mode==='run';
+  const locomotion=mode==='walk'||mode==='run',jump=mode==='jump'&&jumpRefinement;
   const results=[];
   for(const c of upperChains){
    const {upper,fore,twist,hand,su,sf,sw,clav,scap,bendRef,handLong,handAcross}=c;
    const u=dir(su,sf),f=dir(sf,sw);if(!u||!f)continue;
+   const originalU=u.clone();
    const sign=c.side==='L'?1:-1;
    // Small inferred scapuloclavicular accommodation. CMU has no independent
    // measured scapula/clavicle channels; infer only a bounded contribution.
+   // Small lateral clearance during the jump, proportional to hanging-arm
+   // alignment. Keep the captured forward/backward arm swing and timing.
+   if(jump){
+    const outward=lateral.clone().multiplyScalar(sign),nearBody=Math.max(0,-u.dot(up));
+    const clearance=Math.min(.065,nearBody*.065)*Math.max(0,1-Math.max(0,u.dot(outward))/.24);
+    u.addScaledVector(outward,clearance).normalize();
+   }
    const excursion=u.dot(forward),raise=Math.max(0,u.dot(up)+.25);
    const yaw=Math.max(-.10,Math.min(.10,-sign*excursion*.12));
-   const lift=Math.max(-.04,Math.min(.19,raise*.18));
+   const lift=Math.max(-.04,Math.min(.19,raise*.18+(jump?Math.max(0,excursion)*.025:0)));
    for(const [b,factor] of [[scap,.55],[clav,scap?.45:1]]){
     if(!b)continue;
     const q=Q().setFromAxisAngle(up,yaw*factor).multiply(Q().setFromAxisAngle(forward,sign*lift*factor));
@@ -160,19 +219,20 @@ export function createRetargeter(THREE, model, skin, bvh, options={}){
      twistToward(hand,long,rotateLocalReference(hand,handAcross),thumbEdge,1,Math.PI);
     }
    }
+   const jumpHand=jump?refineJumpHand(c,lateral,forward):null;
    const deg=x=>Math.acos(Math.max(-1,Math.min(1,x)))*180/Math.PI;
-   results.push({side:c.side,upperError:deg(dir(upper,fore).dot(u)),foreError:deg(dir(fore,hand).dot(f)),palmCalibrated:!!(locomotion&&handLong&&handAcross),clavicle:clav?.name||null,scapula:scap?.name||null});
+   results.push({side:c.side,upperError:deg(dir(upper,fore).dot(originalU)),foreError:deg(dir(fore,hand).dot(f)),palmCalibrated:!!((locomotion||jump)&&handLong&&handAcross),jumpHand,clavicle:clav?.name||null,scapula:scap?.name||null});
   }
   return results;
  }
- function apply(time,inPlace=false,correctGround=true,upperCorrection=true){
+ function apply(time,inPlace=false,correctGround=true,upperCorrection=true,jumpRefinement=true){
   sourceAt(Math.min(duration-1e-6,start+Math.max(0,time)));
   for(const r of rest){r.b.position.copy(r.p);r.b.quaternion.copy(r.q)}model.updateMatrixWorld(true);
   const p=pos(sh),travel=p.clone().sub(first).multiplyScalar(scale);
   const dest=targetHip.clone().add(new THREE.Vector3(inPlace?0:travel.x,(p.y-sourceHip.y)*scale,inPlace?0:travel.z));
   hip.position.copy(hip.parent.worldToLocal(dest));model.updateMatrixWorld(true);
   for(const {t,s,base,inv} of links)setWorldQ(t,quat(s).multiply(inv).multiply(base));
-  const upperDiagnostics=upperCorrection?correctedUpper(options.mode||'generic'):[];
+  const upperDiagnostics=upperCorrection?correctedUpper(options.mode||'generic',jumpRefinement):[];
   // Approximate contact-height correction: preserve source foot lift while
   // compensating for different proportions. No full physics or foot locking.
   const sourceLow=Math.min(...srcFeet.map(b=>pos(b).y)),targetLow=Math.min(...targetFeet.map(b=>pos(b).y));
