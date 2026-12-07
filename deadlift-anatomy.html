@@ -4,7 +4,7 @@
 body.preview,body.detail{background:#e8efed}body.preview main{padding:0;max-width:none;height:100vh}body.preview header,body.preview h1,body.preview h1+p,body.preview section:not(:first-of-type),body.preview section:first-of-type>*:not(.stage):not(.status),body.preview .stage label{display:none}body.preview section:first-of-type{padding:0;margin:0;border:0;border-radius:0;background:#e8efed;height:100vh}body.preview .stage{width:100%;height:100%;max-height:none;aspect-ratio:auto;border-radius:0}body.preview .status{position:absolute;bottom:0;left:0;right:0;margin:0;padding:4px;background:#e8efed;color:#425651;font-size:9px;text-align:center}body.preview .status.ready{display:none}body.detail{background:#101b1b}body.detail main{padding:0 3px 12px}body.detail header,body.detail h1,body.detail h1+p,body.detail section:not(:first-of-type){display:none}body.detail section:first-of-type{margin:0;padding:6px}body.detail .stage{max-height:45vh}body:not(.preview):not(.detail) .stage{margin:12px auto;width:min(100%,448px)}body:not(.preview):not(.detail) .stage canvas{width:100%;height:100%}#gripChoice[hidden]{display:none!important}</style>
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.169.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.169.0/examples/jsm/"}}</script></head>
 <body><main><header><strong style="font-size:12px;letter-spacing:.12em;color:#d9f29a">KETTLEBELL CLUB / HYBRID LAB</strong><a href="./anatomia.html?v=56">Volver a rutina</a></header><h1>Peso muerto</h1><p>2 pesas · prototipo con malla anatómica y esqueleto articulado</p>
-<section><label>Ejercicio · biblioteca completa<select id="pilot"><option value="Deadlift">Peso muerto</option><option value="Goblet squat">Sentadilla goblet</option><option value="Clean">Clean</option><option value="Russian swing">Swing ruso</option><option value="Push-up">Flexiones</option></select></label><label id="gripChoice" hidden>Tipo de agarre<select id="gripVariant"><option value="body">Bola · palmas envolventes</option><option value="horns">Laterales del asa</option></select></label><p id="gripInfo" class="status"></p><div class="stage" id="stage"><label>HYBRID LAB · V2.44</label></div><p class="status" id="status" role="status">Preparando el visor 3D. La primera carga requiere conexión.</p>
+<section><label>Ejercicio · biblioteca completa<select id="pilot"><option value="Deadlift">Peso muerto</option><option value="Goblet squat">Sentadilla goblet</option><option value="Clean">Clean</option><option value="Russian swing">Swing ruso</option><option value="Push-up">Flexiones</option></select></label><label id="gripChoice" hidden>Tipo de agarre<select id="gripVariant"><option value="body">Bola · palmas envolventes</option><option value="horns">Laterales del asa</option></select></label><p id="gripInfo" class="status"></p><div class="stage" id="stage"><label>HYBRID LAB · V2.45</label></div><p class="status" id="status" role="status">Preparando el visor 3D. La primera carga requiere conexión.</p>
 <div class="row"><button id="play" class="primary" disabled>Pausar</button><button id="reset" disabled>Reiniciar</button></div>
 <div class="row"><label>Velocidad<select id="speed" disabled><option value=".5">0.5× · lento</option><option value="1" selected>1× · normal</option><option value="1.5">1.5× · rápido</option></select></label></div>
 <label>Acercamiento<input id="zoom" type="range" min="0.8" max="1.8" value="1" step="0.05" disabled></label><label>Girar modelo<input id="angle" type="range" min="-180" max="180" value="38" disabled></label><div class="row"><button data-angle="0" disabled>Frontal</button><button data-angle="45" disabled>45°</button><button data-angle="90" disabled>Lateral</button><button data-angle="180" disabled>Posterior</button></div><label>Posición de la repetición<input id="phase" type="range" min="0" max="1000" value="0" disabled></label>
@@ -461,8 +461,8 @@ window.KB_LIBRARY = {
       "grip": "cuernos · dos manos",
       "level": "intermedio",
       "periodMs": 6000,
-      "status": "active",
-      "quality": "user-visual-approved",
+      "status": "draft",
+      "quality": "visual-review-pending",
       "source": "Video de referencia aportado por Fernando: Kettlebell Gladiator Exercises; adaptación controlada"
     },
     "Standing Pullover": {
@@ -511,7 +511,7 @@ const $=id=>document.getElementById(id);
 const catalog=window.KB_LIBRARY.exercises;
 const params=new URLSearchParams(location.search);const embed=params.get('embed');if(embed==='preview'||embed==='detail')document.body.classList.add(embed);const allowDraft=params.get('review')==='1'&&!embed;const requested=params.get('exercise')||'Deadlift';const selected=Object.hasOwn(catalog,requested)&&(catalog[requested].status==='active'||allowDraft)?requested:'Deadlift';const exercise=Object.hasOwn(catalog,selected)?catalog[selected]:catalog.Deadlift;let [kind,count,mainGroups,assistGroups]=exercise.p;
 document.querySelector('h1').textContent=Object.hasOwn(catalog,selected)?selected:'Deadlift';document.querySelector('h1+p').textContent=exercise.eq+' · anatomía 3D interactiva';const tech=document.querySelectorAll('section')[1];tech.querySelectorAll('p')[0].textContent=exercise.cue;tech.querySelectorAll('p')[1].textContent='Rojo: grupos principales. Naranja: secundarios y estabilizadores. Orientación anatómica aproximada. Referencias técnicas: ACE y StrongFirst.';tech.querySelector('a')?.remove();
-$('pilot').replaceChildren(...Object.entries(catalog).filter(([,e])=>e.status==='active'||allowDraft).map(([key,e])=>{const o=document.createElement('option');o.value=key;o.textContent=key+(e.status==='draft'?' · revisión':'');return o}));$('pilot').value=Object.hasOwn(catalog,selected)?selected:'Deadlift';$('pilot').onchange=()=>{const u=new URL(location.href);u.searchParams.set('exercise',$('pilot').value);u.searchParams.set('v','244');location.href=u.toString()};const gobletFamily=['goblet','reverse','lateral'].includes(kind);const gripSelect=$('gripVariant');$('gripChoice').hidden=!gobletFamily;gripSelect.value=params.get('grip')==='horns'?'horns':'body';const newKinds=['twist','halo','pullover','tricepsExt'];const gripType=()=>newKinds.includes(kind)?'horns':['goblet','reverse','lateral'].includes(kind)?gripSelect.value:kind==='bridge'?'support':kind==='push'?'none':kind==='swing'||kind==='sumo'?'two':kind==='clean'||kind==='press'||kind==='rack'||kind==='rackSquat'||kind==='floor'?'rack':'single';const gripNames={body:'Palmas alrededor de la bola',horns:'Manos en los laterales del asa',support:'Manos estabilizando la pesa sobre la pelvis',none:'Palmas apoyadas en el suelo',two:'Dos manos en la parte superior del asa',rack:'Agarre individual con transición o apoyo en antebrazo',single:'Una mano por asa'};const describeGrip=()=>$('gripInfo').textContent='Agarre: '+gripNames[gripType()];describeGrip();gripSelect.onchange=()=>{describeGrip();const u=new URL(location.href);u.searchParams.set('grip',gripSelect.value);history.replaceState(null,'',u)};const reviewNotes={"Deadlift":"Variante de referencia: dos pesas entre los pies, base amplia, extensión completa y descenso al suelo; comprobar contacto inferior.","Double row":"Torso estable y codos hacia costillas; comprobar trayectoria y muñecas.","Goblet squat":"Carga al pecho; verificar contacto de palmas o cuernos y apoyo de talones.","Russian swing":"Impulso de cadera, brazos largos y pesa hasta pecho; comprobar trayectoria entre piernas.","Farmer hold":"Postura vertical, hombros relajados, muñecas neutras.","Romanian deadlift":"Bisagra con rodillas poco flexionadas; comprobar cercanía a piernas.","Front rack squat":"Rack constante; mano medial al codo, muñeca neutra y bola fuera del torso.","Reverse lunge":"Paso atrás y flexión controlada; comprobar rodilla posterior y estabilidad.","B-stance deadlift":"Pie posterior de apoyo ligero; comprobar distribución de postura y pelvis.","Glute bridge":"Escápulas y pies apoyados; carga estable sobre pelvis; comprobar contacto de manos.","Front rack hold":"Rack compacto, mano frente a clavícula y bola junto al antebrazo.","Single arm row":"Sin rotación excesiva del torso; comprobar codo y agarre unilateral.","Clean & press":"Referencia: carga abajo, extensión de cadera al rack, estabilización con brazo libre lateral, press vertical y retorno controlado; comprobar contacto y alineación.","Floor press":"Antebrazo vertical, brazo libre estable, codo baja al suelo; comprobar apoyo.","Gorilla row":"Base amplia, alternancia suave, torso estable; comprobar apoyo de pesas.","Push-up":"Palmas en suelo, cuerpo alineado, codos diagonales; comprobar dedos y pies.","Single arm swing":"Referencia: pesa entre las piernas durante la bisagra, impulso de cadera y brazo extendido al frente a altura de pecho; validar trayectoria.","Clean":"Pesa entre las piernas, extensión de cadera, recepción sobre antebrazo en rack y retorno controlado sin press.","Suitcase hold":"Carga lateral, pelvis nivelada y tronco vertical.","Sumo deadlift":"Base amplia, rodillas hacia puntas y carga centrada.","Lateral lunge":"Descenso de cadera hacia pierna activa, rodilla cercana a 90 grados como objetivo visual, pierna contraria casi extendida y ambos pies apoyados."};const review=document.createElement('p');review.className='status';review.textContent='Criterio técnico de revisión: '+(reviewNotes[selected]||exercise.cue)+' · Validación visual pendiente.';$('gripInfo').after(review);const status=$('status');
+$('pilot').replaceChildren(...Object.entries(catalog).filter(([,e])=>e.status==='active'||allowDraft).map(([key,e])=>{const o=document.createElement('option');o.value=key;o.textContent=key+(e.status==='draft'?' · revisión':'');return o}));$('pilot').value=Object.hasOwn(catalog,selected)?selected:'Deadlift';$('pilot').onchange=()=>{const u=new URL(location.href);u.searchParams.set('exercise',$('pilot').value);u.searchParams.set('v','245');location.href=u.toString()};const gobletFamily=['goblet','reverse','lateral'].includes(kind);const gripSelect=$('gripVariant');$('gripChoice').hidden=!gobletFamily;gripSelect.value=params.get('grip')==='horns'?'horns':'body';const newKinds=['twist','halo','pullover','tricepsExt'];const gripType=()=>newKinds.includes(kind)?'horns':['goblet','reverse','lateral'].includes(kind)?gripSelect.value:kind==='bridge'?'support':kind==='push'?'none':kind==='swing'||kind==='sumo'?'two':kind==='clean'||kind==='press'||kind==='rack'||kind==='rackSquat'||kind==='floor'?'rack':'single';const gripNames={body:'Palmas alrededor de la bola',horns:'Manos en los laterales del asa',support:'Manos estabilizando la pesa sobre la pelvis',none:'Palmas apoyadas en el suelo',two:'Dos manos en la parte superior del asa',rack:'Agarre individual con transición o apoyo en antebrazo',single:'Una mano por asa'};const describeGrip=()=>$('gripInfo').textContent='Agarre: '+gripNames[gripType()];describeGrip();gripSelect.onchange=()=>{describeGrip();const u=new URL(location.href);u.searchParams.set('grip',gripSelect.value);history.replaceState(null,'',u)};const reviewNotes={"Deadlift":"Variante de referencia: dos pesas entre los pies, base amplia, extensión completa y descenso al suelo; comprobar contacto inferior.","Double row":"Torso estable y codos hacia costillas; comprobar trayectoria y muñecas.","Goblet squat":"Carga al pecho; verificar contacto de palmas o cuernos y apoyo de talones.","Russian swing":"Impulso de cadera, brazos largos y pesa hasta pecho; comprobar trayectoria entre piernas.","Farmer hold":"Postura vertical, hombros relajados, muñecas neutras.","Romanian deadlift":"Bisagra con rodillas poco flexionadas; comprobar cercanía a piernas.","Front rack squat":"Rack constante; mano medial al codo, muñeca neutra y bola fuera del torso.","Reverse lunge":"Paso atrás y flexión controlada; comprobar rodilla posterior y estabilidad.","B-stance deadlift":"Pie posterior de apoyo ligero; comprobar distribución de postura y pelvis.","Glute bridge":"Escápulas y pies apoyados; carga estable sobre pelvis; comprobar contacto de manos.","Front rack hold":"Rack compacto, mano frente a clavícula y bola junto al antebrazo.","Single arm row":"Sin rotación excesiva del torso; comprobar codo y agarre unilateral.","Clean & press":"Referencia: carga abajo, extensión de cadera al rack, estabilización con brazo libre lateral, press vertical y retorno controlado; comprobar contacto y alineación.","Floor press":"Antebrazo vertical, brazo libre estable, codo baja al suelo; comprobar apoyo.","Gorilla row":"Base amplia, alternancia suave, torso estable; comprobar apoyo de pesas.","Push-up":"Palmas en suelo, cuerpo alineado, codos diagonales; comprobar dedos y pies.","Single arm swing":"Referencia: pesa entre las piernas durante la bisagra, impulso de cadera y brazo extendido al frente a altura de pecho; validar trayectoria.","Clean":"Pesa entre las piernas, extensión de cadera, recepción sobre antebrazo en rack y retorno controlado sin press.","Suitcase hold":"Carga lateral, pelvis nivelada y tronco vertical.","Sumo deadlift":"Base amplia, rodillas hacia puntas y carga centrada.","Lateral lunge":"Descenso de cadera hacia pierna activa, rodilla cercana a 90 grados como objetivo visual, pierna contraria casi extendida y ambos pies apoyados."};const review=document.createElement('p');review.className='status';review.textContent='Criterio técnico de revisión: '+(reviewNotes[selected]||exercise.cue)+' · Validación visual pendiente.';$('gripInfo').after(review);const status=$('status');
 const source='https://cdn.jsdelivr.net/gh/heatsy-app/heatsy-body-model@6cf6a0ae7c63bcffca1137ddcec14a31b7254a6d/';
 async function run(){
  const THREE=await import('three');
@@ -612,7 +612,61 @@ async function run(){
  // Dedicated experimental profiles. The bell follows its own continuous path;
  // both hands solve toward the horns. No new motion alters existing profiles.
  function leg(side,ankle,pole,footQ){const thigh=get('thigh.'+side),shin=get('shin.'+side),foot=get('foot.'+side),hip=world(thigh),d=ankle.clone().sub(hip),l1=feet[side].l1,l2=feet[side].l2,axis=d.clone().normalize(),len=Math.max(Math.abs(l1-l2)+.001,Math.min(d.length(),l1+l2-.001));const along=(l1*l1-l2*l2+len*len)/(2*len),height=Math.sqrt(Math.max(0,l1*l1-along*along));const forward=pole.clone().addScaledVector(axis,-pole.dot(axis)).normalize();const knee=hip.clone().addScaledVector(axis,along).addScaledVector(forward,height);aim(thigh,shin,knee.clone().sub(hip));aim(shin,foot,ankle.clone().sub(world(shin)));setWorldQ(foot,footQ)}
- function poseNewUpper(t){
+ // Halo-only pose cache. Build five articulated key poses in the native rig.
+ // Interpolate local joint quaternions, never accumulate per-frame IK twists.
+ let haloFrames=null;
+ function poseHalo(t){
+  const sides=['L','R'],pi=Math.PI,up=v(0,1,0);
+  const shoulders=()=>world(get('upperarm.L')).add(world(get('upperarm.R'))).multiplyScalar(.5);
+  if(!haloFrames){
+   const c=shoulders(),headBone=[...bones.values()].find(b=>/^head$/i.test(b.name)),head=headBone?world(headBone).add(v(0,.07,0)):c.clone().add(v(0,.25,0));
+   const armNames=sides.flatMap(s=>['upperarm.','forearm.','forearm_twist.','hand.'].map(n=>n+s));
+   const joints=armNames.map(get);
+   const keys=[
+    {p:[0,-.30,.28],roll:0,pitch:0,poles:[[.8,-1,.1],[-.8,-1,.1]]},
+    {p:[.25,-.035,.015],roll:-1.10,pitch:-.20,poles:[[1,.15,.1],[-.5,1,.1]]},
+    {p:[0,-.04,-.29],roll:0,pitch:-1.48,poles:[[.85,.9,.15],[-.85,.9,.15]]},
+    {p:[-.25,-.035,.015],roll:1.10,pitch:-.20,poles:[[.5,1,.1],[-1,.15,.1]]}
+   ];
+   haloFrames=keys.map(k=>{
+    rest.forEach(({b,p,q})=>{b.position.copy(p);b.quaternion.copy(q)});gltf.scene.updateMatrixWorld(true);
+    const q=new THREE.Quaternion().setFromEuler(new THREE.Euler(k.pitch,0,pi+k.roll,'ZXY'));
+    const ball=head.clone().add(v(...k.p)),pos=ball.clone().sub(v(0,-.125,0).applyQuaternion(q));
+    for(let i=0;i<2;i++){
+     const side=sides[i],sign=side==='L'?1:-1,hand=get('hand.'+side),upper=get('upperarm.'+side),fore=get('forearm.'+side),mid=digit(side,'middle','01');
+     const contact=v(-sign*.067,-.04,0).applyQuaternion(q).add(pos);
+     const normal=v(sign,0,0).applyQuaternion(q);
+     const long=v(0,-1,0).applyQuaternion(q);
+     const target=contact.clone().addScaledVector(long,-.075).addScaledVector(normal,-.012);
+     const sh=world(upper),l1=sh.distanceTo(world(fore)),l2=world(fore).distanceTo(world(hand));
+     const d=target.clone().sub(sh),axis=d.clone().normalize();
+     // Bound elbow flexion to approximately 55–135 degrees in the key poses.
+     const dist=a=>Math.sqrt(l1*l1+l2*l2-2*l1*l2*Math.cos(a*pi/180));
+     const len=Math.max(dist(45),Math.min(dist(125),d.length()));
+     const end=sh.clone().addScaledVector(axis,len),a=(l1*l1-l2*l2+len*len)/(2*len);
+     const pole=v(...k.poles[i]);pole.addScaledVector(axis,-pole.dot(axis)).normalize();
+     const elbow=sh.clone().addScaledVector(axis,a).addScaledVector(pole,Math.sqrt(Math.max(0,l1*l1-a*a)));
+     aim(upper,fore,elbow.clone().sub(sh));
+     // Preserve the native forearm twist joint instead of independently aiming it.
+     aim(fore,hand,end.clone().sub(world(fore)));
+     if(mid){const dir=world(hand).sub(world(fore)).normalize().lerp(long,.20).normalize();aim(hand,mid,dir)}
+     alignGrip(side,normal);
+    }
+    return {q:joints.map(b=>b.quaternion.clone()),bellQ:q,pos};
+   });
+   haloFrames.push(haloFrames[0]);
+  }
+  const x=Math.min(3.999999,Math.max(0,t*4)),i=Math.floor(x),u=x-i,e=u*u*(3-2*u),a=haloFrames[i],b=haloFrames[i+1];
+  const joints=sides.flatMap(s=>['upperarm.','forearm.','forearm_twist.','hand.'].map(n=>get(n+s)));
+  joints.forEach((bone,j)=>bone.quaternion.copy(a.q[j]).slerp(b.q[j],e));gltf.scene.updateMatrixWorld(true);
+  const bell=bells.R;bell.visible=true;bells.L.visible=false;bell.quaternion.copy(a.bellQ).slerp(b.bellQ,e);
+  // Anchor the handle to the midpoint of both actual grips, not a free-moving target.
+  const l=grip('L'),r=grip('R'),mid=l.clone().add(r).multiplyScalar(.5);
+  bell.position.copy(mid).sub(v(0,-.04,0).applyQuaternion(bell.quaternion));
+  for(const side of sides)closeHand(side,bell,true,'horns');
+  ground.scale.setScalar(1.25);contactShadow.scale.setScalar(1.25);ground.visible=true;contactShadow.visible=true;gltf.scene.updateMatrixWorld(true);skin.skeleton.update();
+ }
+  function poseNewUpper(t){
   const pi=Math.PI,cycle=(1-Math.cos(2*pi*t))/2;
   const up=v(0,1,0),front=v(0,0,1);
   const left=get('upperarm.L'),right=get('upperarm.R');
@@ -687,6 +741,7 @@ async function run(){
  }
   function pose(t){
  rest.forEach(({b,p,q})=>{b.position.copy(p);b.quaternion.copy(q)});gltf.scene.updateMatrixWorld(true);
+ if(kind==='halo'){poseHalo(t);return}
  if(newKinds.includes(kind)){poseNewUpper(t);return}
  const bend=(1-Math.cos(2*Math.PI*t))/2,rad=Math.PI/180;
  const squat=kind==='goblet'||kind==='rackSquat',isRow=kind==='row'||kind==='gorilla',isSwing=kind==='swing'||kind==='singleSwing',fixed=kind==='hold'||kind==='rack',isClean=kind==='clean'||kind==='press';
