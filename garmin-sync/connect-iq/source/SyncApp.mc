@@ -98,7 +98,7 @@ class SyncView extends WatchUi.View {
         }
         var changed=!loaded || !week.equals(nextWeek);
         week=nextWeek; firstDate=start; lastDate=end; files=items; today=currentDate(); loaded=true;
-        if(changed && !context) {
+        if(changed) {
             selected=0;
             for(var j=0;j<7;j++) {
                 var dayItem=files[j] as Lang.Dictionary;
@@ -106,7 +106,7 @@ class SyncView extends WatchUi.View {
             }
         }
         if(!scanInstalled()) { fail("Error lista Garmin"); return; }
-        if(context) {
+        if(context == true) {
             if(changed) { fail("Semana nueva: START"); return; }
             beginQueue();
         } else { fail("Listo"); }
@@ -145,7 +145,8 @@ class SyncView extends WatchUi.View {
     }
     function nextFile() {
         if(idx>=queue.size()) {
-            scanInstalled(); fail("Descarga completada"); return;
+            if(!scanInstalled()) { fail("Importado; revisa HIIT"); return; }
+            fail("Descarga completada"); return;
         }
         status="Descargando "+(idx+1).toString()+"/"+queue.size().toString(); WatchUi.requestUpdate();
         Communications.makeWebRequest(BASE+"/day"+queue[idx].toString()+".fit",{"week"=>week},{
