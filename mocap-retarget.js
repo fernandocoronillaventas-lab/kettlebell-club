@@ -1,5 +1,17 @@
-/* Kettlebell Club · real BVH motion retargeting 2.2, experimental.
+/* Kettlebell Club · real BVH motion retargeting 2.3, experimental.
    Preserves target bind lengths; source frame 0 is a calibration pose for CMU. */
+// Shared analytic two-link IK: fixed segment lengths, reachable endpoint,
+// explicit bend plane. Used for the deeper jump and procedural burpee.
+export function solveLimb(THREE,root,target,pole,l1,l2){
+ const d=target.clone().sub(root),dist=d.length();
+ if(dist<1e-8)d.set(0,-1,0);else d.divideScalar(dist);
+ const len=Math.max(Math.abs(l1-l2)+.001,Math.min(l1+l2-.001,dist));
+ const along=(l1*l1-l2*l2+len*len)/(2*len);
+ const bend=pole.clone().addScaledVector(d,-pole.dot(d));
+ if(bend.lengthSq()<1e-8){bend.set(0,0,1).addScaledVector(d,-d.z);if(bend.lengthSq()<1e-8)bend.set(1,0,0).addScaledVector(d,-d.x)}
+ bend.normalize();
+ return {joint:root.clone().addScaledVector(d,along).addScaledVector(bend,Math.sqrt(Math.max(0,l1*l1-along*along))),end:root.clone().addScaledVector(d,len),error:Math.abs(dist-len)};
+}
 export function createRetargeter(THREE, model, skin, bvh, options={}){
  const V=()=>new THREE.Vector3(), Q=()=>new THREE.Quaternion(), pos=b=>b.getWorldPosition(V()), quat=b=>b.getWorldQuaternion(Q());
  const norm=s=>s.toLowerCase().replace(/[^a-z0-9]/g,'');
@@ -225,13 +237,44 @@ export function createRetargeter(THREE, model, skin, bvh, options={}){
   }
   return results;
  }
- function apply(time,inPlace=false,correctGround=true,upperCorrection=true,jumpRefinement=true){
+ // Grounded flexion correction, driven by captured knee angles and foot lift.
+ // Keeps the ankles at their captured locations, changes hip translation and
+ // solves knees with the same two-link solver used by the burpee.
+ function deepenJump(amount){
+  const legs=['L','R'].map(side=>{
+   const a=T('thigh.'+side),b=T('shin.'+side),c=T('foot.'+side);
+   const h=pos(a),k=pos(b),ankle=pos(c),q=quat(c);
+   const d=ankle.clone().sub(h).normalize();
+   const pole=k.clone().sub(h).addScaledVector(d,-k.clone().sub(h).dot(d));
+   const u=k.clone().sub(h).normalize(),v=ankle.clone().sub(k).normalize();
+   const bend=Math.acos(Math.max(-1,Math.min(1,u.dot(v))))*180/Math.PI;
+   return {a,b,c,ankle,q,pole,bend,l1:h.distanceTo(k),l2:k.distanceTo(ankle)};
+  });
+  const bend=(legs[0].bend+legs[1].bend)/2;
+  const smooth=x=>{x=Math.max(0,Math.min(1,x));return x*x*(3-2*x)};
+  const lift=Math.max(0,(Math.min(...srcFeet.map(b=>pos(b).y))-floor)*scale);
+  const w=smooth((bend-12)/36)*(1-smooth((lift-.025)/.065))*Math.max(0,Math.min(1,amount));
+  if(w<.001)return {depth:0,knee:bend};
+  const lower=.15*w,back=.075*w;
+  const heading=refForward.clone().applyQuaternion(sourceDelta(sh));heading.y=0;heading.normalize();
+  translate(new THREE.Vector3(0,-lower,0).addScaledVector(heading,-back));
+  for(const l of legs){
+   const h=pos(l.a),pole=l.pole.lengthSq()>1e-8?l.pole:heading;
+   const ik=solveLimb(THREE,h,l.ankle,pole,l.l1,l.l2);
+   align(l.a,l.b,ik.joint.clone().sub(h).normalize());
+   align(l.b,l.c,ik.end.clone().sub(pos(l.b)).normalize());
+   setWorldQ(l.c,l.q);
+  }
+  return {depth:lower,knee:legs.reduce((sum,l)=>sum+Math.acos(Math.max(-1,Math.min(1,dir(l.a,l.b).dot(dir(l.b,l.c)))))*180/Math.PI,0)/2};
+ }
+ function apply(time,inPlace=false,correctGround=true,upperCorrection=true,jumpRefinement=true,jumpDepth=1){
   sourceAt(Math.min(duration-1e-6,start+Math.max(0,time)));
   for(const r of rest){r.b.position.copy(r.p);r.b.quaternion.copy(r.q)}model.updateMatrixWorld(true);
   const p=pos(sh),travel=p.clone().sub(first).multiplyScalar(scale);
   const dest=targetHip.clone().add(new THREE.Vector3(inPlace?0:travel.x,(p.y-sourceHip.y)*scale,inPlace?0:travel.z));
   hip.position.copy(hip.parent.worldToLocal(dest));model.updateMatrixWorld(true);
   for(const {t,s,base,inv} of links)setWorldQ(t,quat(s).multiply(inv).multiply(base));
+  const jumpLoad=options.mode==='jump'&&jumpDepth>0?deepenJump(jumpDepth):null;
   const upperDiagnostics=upperCorrection?correctedUpper(options.mode||'generic',jumpRefinement):[];
   // Approximate contact-height correction: preserve source foot lift while
   // compensating for different proportions. No full physics or foot locking.
@@ -239,7 +282,7 @@ export function createRetargeter(THREE, model, skin, bvh, options={}){
   const desired=floorRef+Math.max(0,(sourceLow-floor)*scale),error=desired-targetLow;
   if(correctGround)translate(new THREE.Vector3(0,Math.max(-.30,Math.min(.30,error)),0));
   model.updateMatrixWorld(true);skin.skeleton.update();
-  return {root:pos(hip),correction:error,travel,sourceLow,scale,upperDiagnostics};
+  return {root:pos(hip),correction:error,travel,sourceLow,scale,upperDiagnostics,jumpLoad};
  }
  return {apply,duration:Math.max(dt,duration-start),mapped:links.map(x=>[x.t.name,x.s.name]),scale,sourceBones:sb.length,targetBones:tb.length,spineBones:trunk.map(b=>b.name),upperChains:upperChains.map(c=>({side:c.side,clavicle:c.clav?.name||null,scapula:c.scap?.name||null,handLandmarks:!!(c.handLong&&c.handAcross)}))};
 }
