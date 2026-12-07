@@ -486,8 +486,8 @@ window.KB_LIBRARY = {
       "grip": "cuernos · dos manos",
       "level": "intermedio",
       "periodMs": 4800,
-      "status": "draft",
-      "quality": "visual-review-pending",
+      "status": "active",
+      "quality": "user-visual-approved",
       "source": "Video de referencia aportado por Fernando: Kettlebell Gladiator Exercises; adaptación controlada"
     }
   }
