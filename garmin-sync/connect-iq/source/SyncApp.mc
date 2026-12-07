@@ -107,7 +107,7 @@ class SyncView extends WatchUi.View {
             }
         }
         if(!scanInstalled()) { fail("Error lista Garmin"); return; }
-        if(context == true) {
+        if(download) {
             if(changed) { fail("Semana nueva: START"); return; }
             beginQueue();
         } else { fail("Listo"); }
