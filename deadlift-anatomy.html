@@ -4,7 +4,7 @@
 body.preview,body.detail{background:#e8efed}body.preview main{padding:0;max-width:none;height:100vh}body.preview header,body.preview h1,body.preview h1+p,body.preview section:not(:first-of-type),body.preview section:first-of-type>*:not(.stage):not(.status),body.preview .stage label{display:none}body.preview section:first-of-type{padding:0;margin:0;border:0;border-radius:0;background:#e8efed;height:100vh}body.preview .stage{width:100%;height:100%;max-height:none;aspect-ratio:auto;border-radius:0}body.preview .status{position:absolute;bottom:0;left:0;right:0;margin:0;padding:4px;background:#e8efed;color:#425651;font-size:9px;text-align:center}body.preview .status.ready{display:none}body.detail{background:#101b1b}body.detail main{padding:0 3px 12px}body.detail header,body.detail h1,body.detail h1+p,body.detail section:not(:first-of-type){display:none}body.detail section:first-of-type{margin:0;padding:6px}body.detail .stage{max-height:45vh}body:not(.preview):not(.detail) .stage{margin:12px auto;width:min(100%,448px)}body:not(.preview):not(.detail) .stage canvas{width:100%;height:100%}#gripChoice[hidden]{display:none!important}</style>
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.169.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.169.0/examples/jsm/"}}</script></head>
 <body><main><header><strong style="font-size:12px;letter-spacing:.12em;color:#d9f29a">KETTLEBELL CLUB / HYBRID LAB</strong><a href="./anatomia.html?v=56">Volver a rutina</a></header><h1>Peso muerto</h1><p>2 pesas · prototipo con malla anatómica y esqueleto articulado</p>
-<section><label>Ejercicio · biblioteca completa<select id="pilot"><option value="Deadlift">Peso muerto</option><option value="Goblet squat">Sentadilla goblet</option><option value="Clean">Clean</option><option value="Russian swing">Swing ruso</option><option value="Push-up">Flexiones</option></select></label><label id="gripChoice" hidden>Tipo de agarre<select id="gripVariant"><option value="body">Bola · palmas envolventes</option><option value="horns">Laterales del asa</option></select></label><p id="gripInfo" class="status"></p><div class="stage" id="stage"><label>HYBRID LAB · V2.52</label></div><p class="status" id="status" role="status">Preparando el visor 3D. La primera carga requiere conexión.</p>
+<section><label>Ejercicio · biblioteca completa<select id="pilot"><option value="Deadlift">Peso muerto</option><option value="Goblet squat">Sentadilla goblet</option><option value="Clean">Clean</option><option value="Russian swing">Swing ruso</option><option value="Push-up">Flexiones</option></select></label><label id="gripChoice" hidden>Tipo de agarre<select id="gripVariant"><option value="body">Bola · palmas envolventes</option><option value="horns">Laterales del asa</option></select></label><p id="gripInfo" class="status"></p><div class="stage" id="stage"><label>HYBRID LAB · V2.53</label></div><p class="status" id="status" role="status">Preparando el visor 3D. La primera carga requiere conexión.</p>
 <div class="row"><button id="play" class="primary" disabled>Pausar</button><button id="reset" disabled>Reiniciar</button></div>
 <div class="row"><label>Velocidad<select id="speed" disabled><option value=".5">0.5× · lento</option><option value="1" selected>1× · normal</option><option value="1.5">1.5× · rápido</option></select></label></div>
 <label>Acercamiento<input id="zoom" type="range" min="0.8" max="1.8" value="1" step="0.05" disabled></label><label>Girar modelo<input id="angle" type="range" min="-180" max="180" value="38" disabled></label><div class="row"><button data-angle="0" disabled>Frontal</button><button data-angle="45" disabled>45°</button><button data-angle="90" disabled>Lateral</button><button data-angle="180" disabled>Posterior</button></div><label>Posición de la repetición<input id="phase" type="range" min="0" max="1000" value="0" disabled></label>
@@ -511,7 +511,7 @@ const $=id=>document.getElementById(id);
 const catalog=window.KB_LIBRARY.exercises;
 const params=new URLSearchParams(location.search);const embed=params.get('embed');if(embed==='preview'||embed==='detail')document.body.classList.add(embed);const allowDraft=params.get('review')==='1'&&!embed;const requested=params.get('exercise')||'Deadlift';const selected=Object.hasOwn(catalog,requested)&&(catalog[requested].status==='active'||allowDraft)?requested:'Deadlift';const exercise=Object.hasOwn(catalog,selected)?catalog[selected]:catalog.Deadlift;let [kind,count,mainGroups,assistGroups]=exercise.p;
 document.querySelector('h1').textContent=Object.hasOwn(catalog,selected)?selected:'Deadlift';document.querySelector('h1+p').textContent=exercise.eq+' · anatomía 3D interactiva';const tech=document.querySelectorAll('section')[1];tech.querySelectorAll('p')[0].textContent=exercise.cue;tech.querySelectorAll('p')[1].textContent='Rojo: grupos principales. Naranja: secundarios y estabilizadores. Orientación anatómica aproximada. Referencias técnicas: ACE y StrongFirst.';tech.querySelector('a')?.remove();
-$('pilot').replaceChildren(...Object.entries(catalog).filter(([,e])=>e.status==='active'||allowDraft).map(([key,e])=>{const o=document.createElement('option');o.value=key;o.textContent=key+(e.status==='draft'?' · revisión':'');return o}));$('pilot').value=Object.hasOwn(catalog,selected)?selected:'Deadlift';$('pilot').onchange=()=>{const u=new URL(location.href);u.searchParams.set('exercise',$('pilot').value);u.searchParams.set('v','252');location.href=u.toString()};const gobletFamily=['goblet','reverse','lateral'].includes(kind);const gripSelect=$('gripVariant');$('gripChoice').hidden=!gobletFamily;gripSelect.value=params.get('grip')==='horns'?'horns':'body';const newKinds=['twist','halo','pullover','tricepsExt'];const gripType=()=>newKinds.includes(kind)?'horns':['goblet','reverse','lateral'].includes(kind)?gripSelect.value:kind==='bridge'?'support':kind==='push'?'none':kind==='swing'||kind==='sumo'?'two':kind==='clean'||kind==='press'||kind==='rack'||kind==='rackSquat'||kind==='floor'?'rack':'single';const gripNames={body:'Palmas alrededor de la bola',horns:'Manos en los laterales del asa',support:'Manos estabilizando la pesa sobre la pelvis',none:'Palmas apoyadas en el suelo',two:'Dos manos en la parte superior del asa',rack:'Agarre individual con transición o apoyo en antebrazo',single:'Una mano por asa'};const describeGrip=()=>$('gripInfo').textContent='Agarre: '+gripNames[gripType()];describeGrip();gripSelect.onchange=()=>{describeGrip();const u=new URL(location.href);u.searchParams.set('grip',gripSelect.value);history.replaceState(null,'',u)};const reviewNotes={"Deadlift":"Variante de referencia: dos pesas entre los pies, base amplia, extensión completa y descenso al suelo; comprobar contacto inferior.","Double row":"Torso estable y codos hacia costillas; comprobar trayectoria y muñecas.","Goblet squat":"Carga al pecho; verificar contacto de palmas o cuernos y apoyo de talones.","Russian swing":"Impulso de cadera, brazos largos y pesa hasta pecho; comprobar trayectoria entre piernas.","Farmer hold":"Postura vertical, hombros relajados, muñecas neutras.","Romanian deadlift":"Bisagra con rodillas poco flexionadas; comprobar cercanía a piernas.","Front rack squat":"Rack constante; mano medial al codo, muñeca neutra y bola fuera del torso.","Reverse lunge":"Paso atrás y flexión controlada; comprobar rodilla posterior y estabilidad.","B-stance deadlift":"Pie posterior de apoyo ligero; comprobar distribución de postura y pelvis.","Glute bridge":"Escápulas y pies apoyados; carga estable sobre pelvis; comprobar contacto de manos.","Front rack hold":"Rack compacto, mano frente a clavícula y bola junto al antebrazo.","Single arm row":"Sin rotación excesiva del torso; comprobar codo y agarre unilateral.","Clean & press":"Referencia: carga abajo, extensión de cadera al rack, estabilización con brazo libre lateral, press vertical y retorno controlado; comprobar contacto y alineación.","Floor press":"Antebrazo vertical, brazo libre estable, codo baja al suelo; comprobar apoyo.","Gorilla row":"Base amplia, alternancia suave, torso estable; comprobar apoyo de pesas.","Push-up":"Palmas en suelo, cuerpo alineado, codos diagonales; comprobar dedos y pies.","Single arm swing":"Referencia: pesa entre las piernas durante la bisagra, impulso de cadera y brazo extendido al frente a altura de pecho; validar trayectoria.","Clean":"Pesa entre las piernas, extensión de cadera, recepción sobre antebrazo en rack y retorno controlado sin press.","Suitcase hold":"Carga lateral, pelvis nivelada y tronco vertical.","Sumo deadlift":"Base amplia, rodillas hacia puntas y carga centrada.","Lateral lunge":"Descenso de cadera hacia pierna activa, rodilla cercana a 90 grados como objetivo visual, pierna contraria casi extendida y ambos pies apoyados."};const review=document.createElement('p');review.className='status';review.textContent='Criterio técnico de revisión: '+(reviewNotes[selected]||exercise.cue)+' · Validación visual pendiente.';$('gripInfo').after(review);const status=$('status');
+$('pilot').replaceChildren(...Object.entries(catalog).filter(([,e])=>e.status==='active'||allowDraft).map(([key,e])=>{const o=document.createElement('option');o.value=key;o.textContent=key+(e.status==='draft'?' · revisión':'');return o}));$('pilot').value=Object.hasOwn(catalog,selected)?selected:'Deadlift';$('pilot').onchange=()=>{const u=new URL(location.href);u.searchParams.set('exercise',$('pilot').value);u.searchParams.set('v','253');location.href=u.toString()};const gobletFamily=['goblet','reverse','lateral'].includes(kind);const gripSelect=$('gripVariant');$('gripChoice').hidden=!gobletFamily;gripSelect.value=params.get('grip')==='horns'?'horns':'body';const newKinds=['twist','halo','pullover','tricepsExt'];const gripType=()=>newKinds.includes(kind)?'horns':['goblet','reverse','lateral'].includes(kind)?gripSelect.value:kind==='bridge'?'support':kind==='push'?'none':kind==='swing'||kind==='sumo'?'two':kind==='clean'||kind==='press'||kind==='rack'||kind==='rackSquat'||kind==='floor'?'rack':'single';const gripNames={body:'Palmas alrededor de la bola',horns:'Manos en los laterales del asa',support:'Manos estabilizando la pesa sobre la pelvis',none:'Palmas apoyadas en el suelo',two:'Dos manos en la parte superior del asa',rack:'Agarre individual con transición o apoyo en antebrazo',single:'Una mano por asa'};const describeGrip=()=>$('gripInfo').textContent='Agarre: '+gripNames[gripType()];describeGrip();gripSelect.onchange=()=>{describeGrip();const u=new URL(location.href);u.searchParams.set('grip',gripSelect.value);history.replaceState(null,'',u)};const reviewNotes={"Deadlift":"Variante de referencia: dos pesas entre los pies, base amplia, extensión completa y descenso al suelo; comprobar contacto inferior.","Double row":"Torso estable y codos hacia costillas; comprobar trayectoria y muñecas.","Goblet squat":"Carga al pecho; verificar contacto de palmas o cuernos y apoyo de talones.","Russian swing":"Impulso de cadera, brazos largos y pesa hasta pecho; comprobar trayectoria entre piernas.","Farmer hold":"Postura vertical, hombros relajados, muñecas neutras.","Romanian deadlift":"Bisagra con rodillas poco flexionadas; comprobar cercanía a piernas.","Front rack squat":"Rack constante; mano medial al codo, muñeca neutra y bola fuera del torso.","Reverse lunge":"Paso atrás y flexión controlada; comprobar rodilla posterior y estabilidad.","B-stance deadlift":"Pie posterior de apoyo ligero; comprobar distribución de postura y pelvis.","Glute bridge":"Escápulas y pies apoyados; carga estable sobre pelvis; comprobar contacto de manos.","Front rack hold":"Rack compacto, mano frente a clavícula y bola junto al antebrazo.","Single arm row":"Sin rotación excesiva del torso; comprobar codo y agarre unilateral.","Clean & press":"Referencia: carga abajo, extensión de cadera al rack, estabilización con brazo libre lateral, press vertical y retorno controlado; comprobar contacto y alineación.","Floor press":"Antebrazo vertical, brazo libre estable, codo baja al suelo; comprobar apoyo.","Gorilla row":"Base amplia, alternancia suave, torso estable; comprobar apoyo de pesas.","Push-up":"Palmas en suelo, cuerpo alineado, codos diagonales; comprobar dedos y pies.","Single arm swing":"Referencia: pesa entre las piernas durante la bisagra, impulso de cadera y brazo extendido al frente a altura de pecho; validar trayectoria.","Clean":"Pesa entre las piernas, extensión de cadera, recepción sobre antebrazo en rack y retorno controlado sin press.","Suitcase hold":"Carga lateral, pelvis nivelada y tronco vertical.","Sumo deadlift":"Base amplia, rodillas hacia puntas y carga centrada.","Lateral lunge":"Descenso de cadera hacia pierna activa, rodilla cercana a 90 grados como objetivo visual, pierna contraria casi extendida y ambos pies apoyados."};const review=document.createElement('p');review.className='status';review.textContent='Criterio técnico de revisión: '+(reviewNotes[selected]||exercise.cue)+' · Validación visual pendiente.';$('gripInfo').after(review);const status=$('status');
 const source='https://cdn.jsdelivr.net/gh/heatsy-app/heatsy-body-model@6cf6a0ae7c63bcffca1137ddcec14a31b7254a6d/';
 async function run(){
  const THREE=await import('three');
@@ -730,52 +730,59 @@ async function run(){
  // The forearms swing in the sagittal plane; the two hands share a rigid handle.
  let tricepsRig=null;
  function poseTriceps(t){
-  const sides=['L','R'],pi=Math.PI;
+  const sides=['L','R'],DEG=Math.PI/180;
+  function orient(baseQ,oldAxis,newAxis,oldNormal,newNormal){
+   const swing=new THREE.Quaternion().setFromUnitVectors(oldAxis.clone().normalize(),newAxis.clone().normalize());
+   const n=oldNormal.clone().applyQuaternion(swing);n.addScaledVector(newAxis,-n.dot(newAxis)).normalize();
+   const m=newNormal.clone().addScaledVector(newAxis,-newNormal.dot(newAxis)).normalize();
+   const roll=n.lengthSq()>1e-8&&m.lengthSq()>1e-8?Math.atan2(newAxis.dot(new THREE.Vector3().crossVectors(n,m)),n.dot(m)):0;
+   return new THREE.Quaternion().setFromAxisAngle(newAxis,roll).multiply(swing).multiply(baseQ.clone());
+  }
   if(!tricepsRig)tricepsRig=sides.map(side=>{
    const upper=get('upperarm.'+side),fore=get('forearm.'+side),twist=get('forearm_twist.'+side),hand=get('hand.'+side);
    const sh=world(upper),el=world(fore),wr=world(hand),frame=handFrame(side),handQ=wq(hand);
-   return {side,upper,fore,twist,hand,l1:sh.distanceTo(el),l2:el.distanceTo(wr),upperQ:wq(upper),foreQ:wq(fore),handQ,upperAxis:el.clone().sub(sh).normalize(),foreAxis:wr.clone().sub(el).normalize(),long:frame.long.clone().applyQuaternion(handQ.clone().invert()),normal:frame.palmNormal.clone().applyQuaternion(handQ.clone().invert()),grip:grip(side).sub(wr).applyQuaternion(handQ.clone().invert())};
+   const upperAxis=el.clone().sub(sh).normalize(),foreAxis=wr.clone().sub(el).normalize();
+   let bendNormal=new THREE.Vector3().crossVectors(upperAxis,foreAxis);
+   if(bendNormal.lengthSq()<1e-8)bendNormal=frame.palmNormal.clone();bendNormal.normalize();
+   return {side,upper,fore,twist,hand,l1:sh.distanceTo(el),l2:el.distanceTo(wr),upperQ:wq(upper),handQ,upperAxis,foreAxis,bendNormal,localLong:frame.long.clone().applyQuaternion(handQ.clone().invert()),localNormal:frame.palmNormal.clone().applyQuaternion(handQ.clone().invert())};
   });
-  const flex=sampleCurve(t,[[0,0],[.12,0],[.46,1],[.58,1],[.90,0],[1,0]]);
-  const theta=(8+112*flex)*pi/180;
-  const center=world(tricepsRig[0].upper).add(world(tricepsRig[1].upper)).multiplyScalar(.5);
-  const cross=world(tricepsRig[0].upper).sub(world(tricepsRig[1].upper)).normalize();
-  const up=v(0,1,0),front=v(0,0,1);
-  const dir=up.clone().multiplyScalar(Math.cos(theta)).addScaledVector(front,-Math.sin(theta));
-  const gripPoints=[],handQs=[];
+  const flex=sampleCurve(t,[[0,0],[.10,0],[.42,1],[.58,1],[.90,0],[1,0]]);
+  const elbowFlex=(18+105*flex)*DEG;
+  const cross=world(get('upperarm.L')).sub(world(get('upperarm.R'))).normalize();
+  const up=v(0,1,0),back=v(0,0,-1);
+  const hinge=new THREE.Vector3().crossVectors(up,back).normalize();
+  // Explicit posterior direction: independent of the rig's left/right naming.
+  const upperBase=up.clone().addScaledVector(back,.10).normalize();
+  const grips=[],dirs=[],angles=[];
   for(const r of tricepsRig){
    const sign=r.side==='L'?1:-1,sh=world(r.upper);
-   const elbowDir=up.clone().addScaledVector(cross,-sign*.24).addScaledVector(front,.12).normalize();
-   setWorldQ(r.upper,new THREE.Quaternion().setFromUnitVectors(r.upperAxis,elbowDir).multiply(r.upperQ.clone()));gltf.scene.updateMatrixWorld(true);
-   const el=world(r.fore);
-   const wristDir=dir.clone().addScaledVector(cross,-sign*.22).normalize();
-   const target=el.clone().addScaledVector(wristDir,r.l2);
-   aim(r.fore,r.hand,target.clone().sub(el));gltf.scene.updateMatrixWorld(true);
-   const actual=world(r.hand).sub(el).normalize();
-   const long=r.long.clone().applyQuaternion(r.handQ);
-   let handQ=new THREE.Quaternion().setFromUnitVectors(long,actual).multiply(r.handQ.clone());
-   const currentNormal=r.normal.clone().applyQuaternion(handQ);
-   const normal=cross.clone().multiplyScalar(-sign);
-   currentNormal.addScaledVector(actual,-currentNormal.dot(actual)).normalize();
-   normal.addScaledVector(actual,-normal.dot(actual)).normalize();
-   const roll=Math.atan2(actual.dot(new THREE.Vector3().crossVectors(currentNormal,normal)),currentNormal.dot(normal));
-   handQ.premultiply(new THREE.Quaternion().setFromAxisAngle(actual,roll));
+   const upperDir=upperBase.clone().addScaledVector(cross,-sign*.10).normalize();
+   const elbow=sh.clone().addScaledVector(upperDir,r.l1);
+   const foreDir=upperDir.clone().applyAxisAngle(hinge,elbowFlex).addScaledVector(cross,-sign*.08).normalize();
+   dirs.push(foreDir);
+   const wristTarget=elbow.clone().addScaledVector(foreDir,r.l2);
+   setWorldQ(r.upper,orient(r.upperQ,r.upperAxis,upperDir,r.bendNormal,hinge));gltf.scene.updateMatrixWorld(true);
+   const fr=rest.find(x=>x.b===r.fore),tr=rest.find(x=>x.b===r.twist);
+   if(fr)r.fore.quaternion.copy(fr.q);if(tr)r.twist.quaternion.copy(tr.q);
+   gltf.scene.updateMatrixWorld(true);
+   aim(r.fore,r.hand,wristTarget.clone().sub(world(r.fore)));gltf.scene.updateMatrixWorld(true);
+   const actual=world(r.hand).sub(world(r.fore)).normalize();
+   const normal=cross.clone().multiplyScalar(-sign);normal.addScaledVector(actual,-normal.dot(actual)).normalize();
+   const handQ=orient(r.handQ,r.localLong.clone().applyQuaternion(r.handQ),actual,r.localNormal.clone().applyQuaternion(r.handQ),normal);
    setWorldQ(r.hand,handQ);gltf.scene.updateMatrixWorld(true);
-   gripPoints.push(grip(r.side));handQs.push(handQ);
+   grips.push(grip(r.side));angles.push(world(r.fore).sub(world(r.upper)).normalize().angleTo(actual)/DEG);
   }
   const bell=bells.R;bell.visible=true;bells.L.visible=false;
-  const x=gripPoints[0].clone().sub(gripPoints[1]).normalize();
-  // Ball hangs on the rear side of the hands and rotates with elbow flexion.
-  let y=dir.clone().negate();y.addScaledVector(x,-y.dot(x)).normalize();
+  const x=grips[0].clone().sub(grips[1]).normalize();
+  let y=dirs[0].clone().add(dirs[1]).negate();y.addScaledVector(x,-y.dot(x)).normalize();
   const z=new THREE.Vector3().crossVectors(x,y).normalize();y=new THREE.Vector3().crossVectors(z,x).normalize();
   bell.quaternion.setFromRotationMatrix(new THREE.Matrix4().makeBasis(x,y,z));
-  const mid=gripPoints[0].clone().add(gripPoints[1]).multiplyScalar(.5);
-  bell.position.copy(mid).sub(v(0,-.04,0).applyQuaternion(bell.quaternion));
+  bell.position.copy(grips[0].clone().add(grips[1]).multiplyScalar(.5)).sub(v(0,-.04,0).applyQuaternion(bell.quaternion));
   for(const side of sides)closeHand(side,bell,true,'horns');
-  if(embed!=='engine'){stage.dataset.tricepsFlex=String(Math.round(theta*180/pi));stage.dataset.tricepsGripSpan=String(Math.round(gripPoints[0].distanceTo(gripPoints[1])*1000))}
+  if(embed!=='engine'){stage.dataset.tricepsFlex=angles.map(a=>Math.round(a)).join('/');stage.dataset.tricepsGripSpan=String(Math.round(grips[0].distanceTo(grips[1])*1000))}
   ground.scale.setScalar(1.25);contactShadow.scale.setScalar(1.25);ground.visible=true;contactShadow.visible=true;gltf.scene.updateMatrixWorld(true);skin.skeleton.update();
  }
-  function poseNewUpper(t){
+ function poseNewUpper(t){
   const pi=Math.PI,cycle=(1-Math.cos(2*pi*t))/2;
   const up=v(0,1,0),front=v(0,0,1);
   const left=get('upperarm.L'),right=get('upperarm.R');
