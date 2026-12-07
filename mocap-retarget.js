@@ -60,7 +60,7 @@ export function createRetargeter(THREE, model, skin, bvh, options={}){
   const su=S(full+'Arm'),sf=S(full+'ForeArm'),sw=S(full+'Hand');
   const clav=ancestors(upper).find(b=>b.isBone&&/clav|collar|shoulder/i.test(b.name)&&!trunk.includes(b)&&b!==hip);
   const scap=ancestors(upper).find(b=>b.isBone&&/scapula/i.test(b.name)&&!trunk.includes(b)&&b!==hip&&b!==clav);
-  const digit=(f)=>T(f+'01'+side,f+'1'+side,'f'+f+'01'+side,f+'finger01'+side,f+'proximal'+side);
+  const digit=(f)=>T(f+'01'+side,f+'1'+side,'f'+f+'01'+side,f+'finger01'+side,'finger'+f+'01'+side,f+'proximal'+side,'proximal'+f+side,side+f+'01',side+f+'1')||tb.find(b=>ancestors(b).includes(hand)&&norm(b.name).includes(f)&&/(01|proximal|1)$/.test(norm(b.name).replace(new RegExp(side.toLowerCase()+'$'),'')));
   const mid=digit('middle')||digit('index'),index=digit('index'),pinky=digit('pinky')||digit('little')||digit('pinkie');
   const uRef=refDir(upper,fore),fRef=refDir(fore,hand);
   const handLong=mid?refDir(hand,mid):fRef;
@@ -89,10 +89,10 @@ export function createRetargeter(THREE, model, skin, bvh, options={}){
  function translate(delta){const p=pos(hip).add(delta);hip.position.copy(hip.parent.worldToLocal(p));model.updateMatrixWorld(true)}
  // Signed twist around an already aligned segment. This cannot alter its
  // direction or length. Near a straight elbow, reduce roll to avoid flips.
- function twistToward(b,axis,from,to,weight=1,limit=Math.PI){
+ function twistToward(b,axis,from,to,weight=1,limit=Math.PI,soft=false){
   const a=safeNorm(project(from,axis)),c=safeNorm(project(to,axis));if(!a||!c)return;
   const angle=Math.atan2(axis.dot(V().crossVectors(a,c)),Math.max(-1,Math.min(1,a.dot(c))));
-  const amount=Math.max(-limit,Math.min(limit,angle))*weight;
+  const amount=soft?Math.sin(angle)*limit*weight:Math.max(-limit,Math.min(limit,angle))*weight;
   setWorldQ(b,Q().setFromAxisAngle(axis,amount).multiply(quat(b)));
  }
  function align(b,child,target){const a=dir(b,child);if(a&&target)setWorldQ(b,Q().setFromUnitVectors(a,target).multiply(quat(b)))}
@@ -134,7 +134,7 @@ export function createRetargeter(THREE, model, skin, bvh, options={}){
    const bend=project(f,u),bendMag=bend.length();
    if(bendRef&&bendMag>.035){
     const weight=Math.min(1,(bendMag-.035)/.25);
-    twistToward(upper,u,rotateLocalReference(upper,bendRef),bend,weight,Math.PI*.65);
+    twistToward(upper,u,rotateLocalReference(upper,bendRef),bend,weight,Math.PI*.65,true);
    }
    align(fore,hand,f);
    // Correct roll of the anatomical hand using its actual finger landmarks.
@@ -151,13 +151,13 @@ export function createRetargeter(THREE, model, skin, bvh, options={}){
      // a final wrist correction keeps the thumb edge natural. Rotate around
      // the wrist axis only, so elbow and wrist targets are not moved.
      const foreAxis=dir(fore,hand);
-     if(foreAxis)twistToward(fore,foreAxis,rotateLocalReference(hand,handAcross),thumbEdge,.38,Math.PI*.50);
+     if(foreAxis)twistToward(fore,foreAxis,rotateLocalReference(hand,handAcross),thumbEdge,.38,Math.PI*.50,true);
      if(twist&&twist!==fore&&ancestors(hand).includes(twist)){
-      const axis=dir(twist,hand);if(axis)twistToward(twist,axis,rotateLocalReference(hand,handAcross),thumbEdge,.45,Math.PI*.45);
+      const axis=dir(twist,hand);if(axis)twistToward(twist,axis,rotateLocalReference(hand,handAcross),thumbEdge,.45,Math.PI*.45,true);
      }
      const now=rotateLocalReference(hand,handLong).normalize();
      setWorldQ(hand,Q().setFromUnitVectors(now,long).multiply(quat(hand)));
-     twistToward(hand,long,rotateLocalReference(hand,handAcross),thumbEdge,.94,Math.PI);
+     twistToward(hand,long,rotateLocalReference(hand,handAcross),thumbEdge,1,Math.PI);
     }
    }
    const deg=x=>Math.acos(Math.max(-1,Math.min(1,x)))*180/Math.PI;
