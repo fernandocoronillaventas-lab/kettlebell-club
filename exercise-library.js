@@ -448,8 +448,8 @@ window.KB_LIBRARY = {
       "grip": "cuernos · dos manos",
       "level": "intermedio",
       "periodMs": 6000,
-      "status": "active",
-      "quality": "user-visual-approved",
+      "status": "draft",
+      "quality": "visual-review-pending",
       "source": "Video de referencia aportado por Fernando: Kettlebell Gladiator Exercises; adaptación controlada"
     },
     "Standing Pullover": {
