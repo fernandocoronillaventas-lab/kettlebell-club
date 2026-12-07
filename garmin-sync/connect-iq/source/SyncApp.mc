@@ -96,6 +96,7 @@ class SyncView extends WatchUi.View {
                 loaded=false; fail("Sesion incorrecta"); return;
             }
         }
+        var download = context as Lang.Boolean;
         var changed=!loaded || !week.equals(nextWeek);
         week=nextWeek; firstDate=start; lastDate=end; files=items; today=currentDate(); loaded=true;
         if(changed) {
