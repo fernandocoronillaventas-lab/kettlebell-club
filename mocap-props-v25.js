@@ -1,7 +1,7 @@
 /* Kettlebell Club · Prop System 1.1 · geometric constraints, not physics. */
 import {solveLimb} from './mocap-retarget.js?v=23';
 export const OBJECTS={
- kettlebell:{label:'Pesa rusa',massKg:20.4,com:[0,-.145,0],bottom:-.235,grips:{single:{p:[0,0,0],axis:[1,0,0]},twoL:{p:[.058,0,0],axis:[1,0,0]},twoR:{p:[-.058,0,0],axis:[1,0,0]},hornL:{p:[.112,-.043,0],axis:[0,1,0]},hornR:{p:[-.112,-.043,0],axis:[0,1,0]}}},
+ kettlebell:{label:'Pesa rusa',massKg:20.4,com:[0,-.145,0],bottom:-.235,grips:{single:{p:[0,0,0],axis:[1,0,0]},twoL:{p:[.058,0,0],axis:[1,0,0]},twoR:{p:[-.058,0,0],axis:[1,0,0]},hornL:{p:[.112,-.043,0],axis:[-.38461538461538464,.9230769230769231,0]},hornR:{p:[-.112,-.043,0],axis:[.38461538461538464,.9230769230769231,0]}}},
  dumbbell:{label:'Mancuerna',massKg:10,com:[0,0,0],bottom:-.065,grips:{single:{p:[0,0,0],axis:[1,0,0]}}},
  barbell:{label:'Barra',massKg:20,com:[0,0,0],bottom:-.15,grips:{twoL:{p:[.26,0,0],axis:[1,0,0]},twoR:{p:[-.26,0,0],axis:[1,0,0]}}},
  ball:{label:'Balón medicinal',massKg:5,com:[0,0,0],bottom:-.125,grips:{hornL:{p:[.116,0,0],axis:[0,1,0],surface:true},hornR:{p:[-.116,0,0],axis:[0,1,0],surface:true}}},
@@ -87,7 +87,7 @@ export function createPropRig(THREE,model,skin,scene,id,options={}){
   return {g,com,points,handleCurve};
  }
  const props=Array.from({length:cfg.grip==='double'?2:1},build);
- function basis(x,y){x=x.clone().normalize();y=unit(project(y,x))||unit(project(forward,x));return Q().setFromRotationMatrix(new THREE.Matrix4().makeBasis(x,y,V().crossVectors(x,y).normalize()))}
+ function basis(x,y){x=x.clone().normalize();y=unit(project(y,x))||unit(project(forward,x))||unit(project(side,x))||unit(project(up,x));return Q().setFromRotationMatrix(new THREE.Matrix4().makeBasis(x,y,V().crossVectors(x,y).normalize()))}
  const singleQ=()=>basis(forward,up),sharedQ=()=>basis(side,up);
  const measurements={wrists:[],elbows:[],knees:[],floorGap:[]};
  function solve(a,b,c,target,pole,length){
@@ -108,7 +108,7 @@ export function createPropRig(THREE,model,skin,scene,id,options={}){
   worldQ(s.h,q);
  }
  function handQ(s,axis,f,palmHint){
-  const long=unit(project(f,axis))||unit(project(up,axis))||unit(project(forward,axis));
+  const long=unit(project(f,axis))||unit(project(up,axis))||unit(project(forward,axis))||unit(project(side,axis));
   const across=axis.clone().normalize(),normal=V().crossVectors(across,long).multiplyScalar(s.palmSign);
   if(normal.dot(palmHint)<0)across.negate();
   const cross=V().crossVectors(across,long).normalize();
@@ -134,7 +134,7 @@ export function createPropRig(THREE,model,skin,scene,id,options={}){
  function attach(s,p,name,palmHint,pole){
   const socket=desc.grips[name],anchor=p.g.localToWorld(V(...socket.p)),axis=V(...socket.axis).applyQuaternion(p.g.quaternion).normalize(),shoulder=pos(s.a);
   let f=unit(anchor.clone().sub(shoulder))||up.clone().negate(),q=handQ(s,axis,f,palmHint);
-  for(let i=0;i<5;i++){
+  for(let i=0;i<8;i++){
    const wrist=anchor.clone().sub(s.gripOffset.clone().applyQuaternion(q));
    const ik=solveLimb(THREE,shoulder,wrist,pole,s.arm[0],s.arm[1]);
    f=unit(ik.end.clone().sub(ik.joint))||f;q=handQ(s,axis,f,palmHint);
