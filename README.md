@@ -35,3 +35,11 @@ Sábado y domingo abren una vista completa con tarjetas 3D, cuatro opciones, y t
 
 ## Motion Lab 2.0 · humano beta
 Modo opcional humano con GLB CC0 de CharacterCreator / MakeHuman, fijados al commit 852e48f316b90a0937234886630e4fb4cdfd1f78. Cuerpo, camiseta, short, calzado, ropa interior y cabello se descargan a demanda (~10 MB); el adaptador independiente prepara la ropa, remapea las articulaciones y reutiliza las curvas piloto. No se importa código GPL del proveedor. Modelo oculto hasta preparar vestimenta; retorno al modo anatómico ante fallo de carga. Validación estática y metadatos de los seis GLB, no render ni biomecánica certificada. Sin cambios al visor de producción ni Garmin.
+
+
+## Modelo maestro 1.0 · laboratorio de rig
+- Abrir `master-rig.html`. Reutiliza el personaje humano vestido de 53 huesos del piloto; 52 articulaciones editables y traslación de pelvis, IK de brazos/piernas, rotaciones FK, agarre de dedos, objetivos y dirección de flexión.
+- `master-rig.js` contiene el controlador general; `master-poses.js` contiene 13 poses y 8 clips de ejemplo en borrador. Los movimientos nuevos son datos JSON (schema 1, duración y fases 0–1), no nuevos modelos.
+- Guardar pose local, capturar fotogramas, importar/exportar clips. Avisos de objetivos fuera del alcance y separación de manos con pesa compartida. No son pruebas clínicas ni detección completa de colisiones.
+- Comprobaciones ejecutadas: nombres de 52 articulaciones contra JSON del modelo de 53 huesos; 808 muestras de clips, cierre de ciclos, 101 muestras IK con longitud de segmentos conservada, sintaxis del módulo HTML. Falta render en navegador, revisión de ropa, muñecas y agarres, y aprobación de cada clip antes de migrarlo a producción.
+- No se cambia el visor de rutinas, la biblioteca activa, las rutinas ni la sincronización Garmin. Los JSON exportados todavía no se importan automáticamente a la biblioteca activa. El archivo `human-pilot.js` conserva las licencias CC0 y el adaptador de ropa. No hay nuevos recursos externos aparte de los ya usados por el piloto.
