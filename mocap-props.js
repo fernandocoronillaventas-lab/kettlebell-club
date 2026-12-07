@@ -98,7 +98,7 @@ export function createPropRig(THREE,model,skin,scene,id,options={}){
    const inward=unit(on.clone().sub(root))||palm,wrap=unit(project(long,inward))||unit(project(palm,inward));
    if(!wrap)continue;
    const target=on.clone().addScaledVector(inward,.017).addScaledVector(wrap,-.008);
-   solve(a,b,c,target,wrap,l1&&[l1,l2]);
+   solve(a,b,c,target,wrap,[l1,l2]);
   }
  }
  function attach(s,p,name,palmHint,pole){
@@ -124,7 +124,7 @@ export function createPropRig(THREE,model,skin,scene,id,options={}){
   else if(swing){depth=.13*L*(1-u);back=.25*L*(1-u);pitch=48*(1-u)}
   const root=center.clone().addScaledVector(up,-depth).addScaledVector(forward,-back);rootTo(root);
   worldQ(hip,Q().setFromAxisAngle(pitchAxis,pitch*rad).multiply(ref.get(hip).w.clone()));
-  const errors=[];
+  const errors=[],gripErrors=[];
   for(const s of sides){
    const ankle=s.ankle.clone().addScaledVector(side,s.sign*(squat||swing||hinge?.045:.015));
    errors.push(solve(s.th,s.kn,s.ft,ankle,forward.clone().addScaledVector(side,s.sign*.14),s.leg));worldQ(s.ft,ref.get(s.ft).w.clone());
@@ -138,8 +138,8 @@ export function createPropRig(THREE,model,skin,scene,id,options={}){
    else if(cfg.pattern==='box'){at=mid.clone().addScaledVector(up,-A*.87).addScaledVector(forward,.20);phase=u>.8?'Recogida':'Elevación'}
    else {at=mid.clone().addScaledVector(up,-A*.94).addScaledVector(forward,.13);phase=u>.8?'Bisagra inferior':'Peso muerto'}
    place(props[0],lowerClamp(at,q),q);
-   for(const s of active){const name=(cfg.grip==='horns'?'horn':'two')+s.s,palm=cfg.grip==='horns'?side.clone().multiplyScalar(-s.sign):hint;errors.push(attach(s,props[0],name,palm,forward.clone().negate().addScaledVector(side,s.sign*.55)))}
-   return finish(phase,errors);
+   for(const s of active){const name=(cfg.grip==='horns'?'horn':'two')+s.s,palm=cfg.grip==='horns'?side.clone().multiplyScalar(-s.sign):hint;gripErrors.push(attach(s,props[0],name,palm,forward.clone().negate().addScaledVector(side,s.sign*.55)))}
+   return finish(phase,errors,gripErrors);
   }
   for(const [i,s] of active.entries()){
    const shoulder=pos(s.a),reach=s.arm[0]+s.arm[1],out=side.clone().multiplyScalar(s.sign);let at,q=singleQ(),hint=out.clone().negate(),pole=forward.clone().negate().addScaledVector(out,.35);
@@ -147,15 +147,15 @@ export function createPropRig(THREE,model,skin,scene,id,options={}){
     q=basis(forward.clone().multiplyScalar(.55).addScaledVector(side,.83),up.clone().addScaledVector(forward,.45).addScaledVector(out,-.42));hint=forward.clone().negate();pole=out.clone().addScaledVector(forward,.20).addScaledVector(up,-.60);
    }else if(row){at=shoulder.clone().addScaledVector(up,-reach*(.92-.47*u)).addScaledVector(forward,-.13*u).addScaledVector(out,.09);pole=out.clone().multiplyScalar(.25).addScaledVector(forward,-1)}
    else {at=shoulder.clone().addScaledVector(up,-reach*.99).addScaledVector(out,.095).addScaledVector(forward,hinge?.025:0)}
-   place(props[i],lowerClamp(at,q),q);errors.push(attach(s,props[i],'single',hint,pole));
+   place(props[i],lowerClamp(at,q),q);gripErrors.push(attach(s,props[i],'single',hint,pole));
   }
   for(const s of sides.filter(x=>!active.includes(x))){const sh=pos(s.a),reach=s.arm[0]+s.arm[1];solve(s.a,s.b,s.h,sh.clone().addScaledVector(up,-reach*.97).addScaledVector(side,s.sign*.07),forward.clone(),s.arm)}
-  return finish(cfg.pattern==='hold'?'Sostén':cfg.pattern==='rack'?'Rack':press?(u>.8?'Extensión':'Press'):row?(u>.8?'Contracción':'Remo'):'Bisagra',errors);
+  return finish(cfg.pattern==='hold'?'Sostén':cfg.pattern==='rack'?'Rack':press?(u>.8?'Extensión':'Press'):row?(u>.8?'Contracción':'Remo'):'Bisagra',errors,gripErrors);
  }
- function finish(phase,errors){
+ function finish(phase,errors,gripErrors){
   for(const p of props){p.com.visible=!!options.markers;for(const [name,m] of Object.entries(p.points))m.visible=!!options.markers&&(cfg.grip==='horns'?name.startsWith('horn'):cfg.grip==='two'?name.startsWith('two'):name==='single')}
   model.updateMatrixWorld(true);skin.skeleton.update();
-  return {root:pos(hip),correction:0,upperDiagnostics:[],phase,ikError:Math.max(...errors),gripError:Math.max(...errors.slice(2)),object:desc.label,mass:desc.massKg,scale:1};
+  return {root:pos(hip),correction:0,upperDiagnostics:[],phase,ikError:Math.max(...errors,...gripErrors),gripError:Math.max(0,...gripErrors),object:desc.label,mass:desc.massKg,scale:1};
  }
  function dispose(){scene.remove(group);group.traverse(o=>{if(o.geometry)o.geometry.dispose()});for(const m of [mat,metal,markerMat,gripMat])m.dispose()}
  return {apply,dispose,duration:cfg.seconds,mapped:[],scale:1,targetBones:bones.length,spineBones:[],procedural:true,prop:true,config:cfg};
