@@ -1,4 +1,15 @@
-# Kettlebell Club Sync 1.1
+# Kettlebell Club Sync 1.2
+
+## Actualización desde 1.1
+La nueva interfaz para Fenix 8 Solar muestra el tipo de sesión, fecha, minutos, estado de instalación, colores por categoría y el avance de las cinco descargas hábiles. START descarga una sesión disponible, abre una instalada mediante System.exitTo(workout.toIntent()) o descarga los días hábiles pendientes desde Semana completa. Garmin puede pedir elegir una actividad nativa. Los indicadores representan instalaciones, no sesiones realizadas.
+
+- No se necesita cambiar ni volver a desplegar el Worker 1.1 si ya funciona /v2/week.json.
+- Sustituir únicamente source/SyncApp.mc en el proyecto local existente. Conservar manifest.xml, recursos y la misma clave de desarrollo.
+- Compilar para fenix8solar47mm, conservar una copia del PRG anterior fuera del reloj y sustituir GARMIN/APPS/KettlebellSync.prg.
+- Pruebas físicas pendientes: diseño en pantalla MIP, navegación, lanzamiento nativo de HIIT y trote, descarga sin duplicados y nueva semana.
+- El catálogo se consulta al abrir la aplicación; las nuevas rutinas no exigen recompilar, pero las descargas FIT son iniciadas por el usuario. No se eliminan entrenamientos.
+
+## Antecedentes de la versión 1.1
 La versión 1.0 fue compilada e instalada por Fernando y confirmó descarga individual y semanal y ejecución HIIT en Fenix 8 Solar 47 mm. La v1.1 está en código fuente; falta compilación, despliegue del Worker y prueba física.
 
 ## Actualizar sin afectar el sistema existente
