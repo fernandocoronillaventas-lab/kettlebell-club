@@ -694,7 +694,7 @@ window.KB_LIBRARY = {
       "es": "Marcha estática unilateral",
       "name": "Marcha estática unilateral",
       "eq": "1 pesa · carga ajustable",
-      "cue": "Marcha en el mismo lugar, sin saltar. Eleva una rodilla de forma moderada, baja el pie lentamente y alterna. Mantén el tronco vertical, un pie siempre apoyado y las pesas estables a los lados. Empieza sin carga o con una carga que puedas controlar; cambia de mano entre series.",
+      "cue": "Marcha en el mismo lugar, sin saltar. Eleva una rodilla hacia la altura de la cadera (muslo aproximadamente horizontal), solo hasta donde mantengas el equilibrio y el control. Baja el pie lentamente y alterna. Mantén el tronco vertical, un pie siempre apoyado y las pesas estables a los lados. Empieza sin carga o con una carga que puedas controlar; cambia de mano entre series.",
       "p": [
         "marchHold",
         1,
@@ -705,7 +705,7 @@ window.KB_LIBRARY = {
       "grip": "lateral",
       "level": "intermedio",
       "periodMs": 4800,
-      "status": "draft",
+      "status": "active",
       "quality": "visual-review-pending",
       "source": "Marcha estacionaria controlada; adaptación del patrón Suitcase hold",
       "variantOf": "Suitcase hold"
@@ -714,7 +714,7 @@ window.KB_LIBRARY = {
       "es": "Marcha estática con dos pesas",
       "name": "Marcha estática con dos pesas",
       "eq": "2 pesas · carga ajustable",
-      "cue": "Marcha en el mismo lugar, sin saltar. Eleva una rodilla de forma moderada, baja el pie lentamente y alterna. Mantén el tronco vertical, un pie siempre apoyado y las pesas estables a los lados. Empieza sin carga o con una carga que puedas controlar; no dejes caer las pesas.",
+      "cue": "Marcha en el mismo lugar, sin saltar. Eleva una rodilla hacia la altura de la cadera (muslo aproximadamente horizontal), solo hasta donde mantengas el equilibrio y el control. Baja el pie lentamente y alterna. Mantén el tronco vertical, un pie siempre apoyado y las pesas estables a los lados. Empieza sin carga o con una carga que puedas controlar; no dejes caer las pesas.",
       "p": [
         "marchHold",
         2,
@@ -725,7 +725,7 @@ window.KB_LIBRARY = {
       "grip": "lateral",
       "level": "avanzado",
       "periodMs": 4800,
-      "status": "draft",
+      "status": "active",
       "quality": "visual-review-pending",
       "source": "Marcha estacionaria controlada; adaptación del patrón Farmer hold",
       "variantOf": "Farmer hold"
@@ -734,7 +734,7 @@ window.KB_LIBRARY = {
       "es": "Marcha estática con pesa al pecho",
       "name": "Marcha estática con pesa al pecho",
       "eq": "1 pesa · carga ajustable",
-      "cue": "Marcha en el mismo lugar, sin saltar. Eleva una rodilla de forma moderada, baja el pie lentamente y alterna. Mantén el tronco vertical, un pie siempre apoyado y las pesas estables frente al pecho. Empieza sin carga o con una carga que puedas controlar; no dejes caer las pesas.",
+      "cue": "Marcha en el mismo lugar, sin saltar. Eleva una rodilla hacia la altura de la cadera (muslo aproximadamente horizontal), solo hasta donde mantengas el equilibrio y el control. Baja el pie lentamente y alterna. Mantén el tronco vertical, un pie siempre apoyado y las pesas estables frente al pecho. Empieza sin carga o con una carga que puedas controlar; no dejes caer las pesas.",
       "p": [
         "marchGoblet",
         1,
@@ -745,7 +745,7 @@ window.KB_LIBRARY = {
       "grip": "goblet",
       "level": "intermedio",
       "periodMs": 4800,
-      "status": "draft",
+      "status": "active",
       "quality": "visual-review-pending",
       "source": "Marcha estacionaria controlada; adaptación del patrón Goblet squat",
       "variantOf": "Goblet squat"
@@ -754,7 +754,7 @@ window.KB_LIBRARY = {
       "es": "Marcha estática en rack unilateral",
       "name": "Marcha estática en rack unilateral",
       "eq": "1 pesa · carga ajustable",
-      "cue": "Marcha en el mismo lugar, sin saltar. Eleva una rodilla de forma moderada, baja el pie lentamente y alterna. Mantén el tronco vertical, un pie siempre apoyado y las pesas estables en rack. Empieza sin carga o con una carga que puedas controlar; cambia de mano entre series.",
+      "cue": "Marcha en el mismo lugar, sin saltar. Eleva una rodilla hacia la altura de la cadera (muslo aproximadamente horizontal), solo hasta donde mantengas el equilibrio y el control. Baja el pie lentamente y alterna. Mantén el tronco vertical, un pie siempre apoyado y las pesas estables en rack. Empieza sin carga o con una carga que puedas controlar; cambia de mano entre series.",
       "p": [
         "marchRack",
         1,
@@ -765,7 +765,7 @@ window.KB_LIBRARY = {
       "grip": "rack",
       "level": "intermedio",
       "periodMs": 4800,
-      "status": "draft",
+      "status": "active",
       "quality": "visual-review-pending",
       "source": "Marcha estacionaria controlada; adaptación del patrón Front rack hold",
       "variantOf": "Front rack hold"
@@ -774,7 +774,7 @@ window.KB_LIBRARY = {
       "es": "Marcha estática en rack bilateral",
       "name": "Marcha estática en rack bilateral",
       "eq": "2 pesas · carga ajustable",
-      "cue": "Marcha en el mismo lugar, sin saltar. Eleva una rodilla de forma moderada, baja el pie lentamente y alterna. Mantén el tronco vertical, un pie siempre apoyado y las pesas estables en rack. Empieza sin carga o con una carga que puedas controlar; no dejes caer las pesas.",
+      "cue": "Marcha en el mismo lugar, sin saltar. Eleva una rodilla hacia la altura de la cadera (muslo aproximadamente horizontal), solo hasta donde mantengas el equilibrio y el control. Baja el pie lentamente y alterna. Mantén el tronco vertical, un pie siempre apoyado y las pesas estables en rack. Empieza sin carga o con una carga que puedas controlar; no dejes caer las pesas.",
       "p": [
         "marchRack",
         2,
@@ -785,7 +785,7 @@ window.KB_LIBRARY = {
       "grip": "rack",
       "level": "avanzado",
       "periodMs": 4800,
-      "status": "draft",
+      "status": "active",
       "quality": "visual-review-pending",
       "source": "Marcha estacionaria controlada; adaptación del patrón Double front rack hold",
       "variantOf": "Double front rack hold"
