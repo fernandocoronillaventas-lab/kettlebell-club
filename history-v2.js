@@ -1,6 +1,6 @@
 /* KB Club history v2. Pure helpers; no network or credentials. */
 (function(root){
- const fields=['rpe','rpeSource','activeCalories','hr','minutes','calories','hrmax','load','reps','notes','date','source','garminId','garminName','garminSyncedAt','updatedAt'];
+ const fields=['feeling','evaluatedAt','rpe','rpeSource','activeCalories','hr','minutes','calories','hrmax','load','reps','notes','date','source','garminId','garminName','garminSyncedAt','updatedAt'];
  const obj=x=>x&&typeof x==='object'&&!Array.isArray(x)?x:{};
  const validNum=x=>typeof x==='number'&&Number.isFinite(x)&&x>=0;
  function cleanRecord(x){const out={};x=obj(x);if(typeof x.done==='boolean')out.done=x.done;for(const k of fields){const v=x[k];if(typeof v==='string')out[k]=v.slice(0,1000);else if(typeof v==='number'&&Number.isFinite(v))out[k]=v}return out}
@@ -19,5 +19,6 @@
  function openDB(){return new Promise((resolve,reject)=>{if(!root.indexedDB){reject(Error('IndexedDB no disponible'));return}const q=root.indexedDB.open('kbClubHistory',1);q.onupgradeneeded=()=>{if(!q.result.objectStoreNames.contains('archive'))q.result.createObjectStore('archive')};q.onsuccess=()=>resolve(q.result);q.onerror=()=>reject(q.error);q.onblocked=()=>reject(Error('Respaldo bloqueado'))})}
  async function readBackup(){const db=await openDB();try{return await new Promise((resolve,reject)=>{const q=db.transaction('archive','readonly').objectStore('archive').get('logs');q.onsuccess=()=>resolve(q.result||{});q.onerror=()=>reject(q.error)})}finally{db.close()}}
  async function writeBackup(logs){const db=await openDB();try{await new Promise((resolve,reject)=>{const t=db.transaction('archive','readwrite'),store=t.objectStore('archive'),q=store.get('logs');q.onsuccess=()=>store.put(mergeLogs(q.result,logs),'logs');t.oncomplete=resolve;t.onerror=()=>reject(t.error);t.onabort=()=>reject(t.error)})}finally{db.close()}}
- root.KB_HISTORY={cleanRecord,mergeLogs,activityDate,activityKey,strength,named,unique,matchDay,applyActivity,chooseAutomatic,readBackup,writeBackup};
+ function evaluateRecord(old,kind,value,now){const next={...cleanRecord(old)};if(kind==='feeling'&&['great','good','normal','tired','veryTired'].includes(value))next.feeling=value;else if(kind==='rpe'&&[2,4,6,8,10].includes(Number(value))){next.rpe=Number(value);next.rpeSource='personal'}else return null;next.evaluatedAt=now;next.updatedAt=now;return next}
+ root.KB_HISTORY={evaluateRecord,cleanRecord,mergeLogs,activityDate,activityKey,strength,named,unique,matchDay,applyActivity,chooseAutomatic,readBackup,writeBackup};
 })(typeof window==='undefined'?globalThis:window);
