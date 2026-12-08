@@ -14,7 +14,8 @@ const cors = {
   'Vary': 'Origin'
 };
 const esc = x => String(x ?? '').replace(/[&<>"']/g,c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const n = (...v) => v.find(x => typeof x === 'number' && Number.isFinite(x) && x >= 0) ?? null;
+const n = (...v) => {for(const x of v){if(typeof x!=='number'&&!(typeof x==='string'&&x.trim()!==''))continue;const y=Number(x);if(Number.isFinite(y)&&y>=0)return y}return null};
+const hr = (...v) => n(...v.filter(x=>Number(x)>0&&Number(x)<=250));
 function json(data,status=200,allowed=false) {
   return Response.json(data,{status,headers:{...security,...(allowed?cors:{})}});
 }
@@ -55,7 +56,7 @@ async function stats(key) {
   ]);
   const d=daily.data||{},s=sleep.data?.dailySleepDTO||sleep.data||{},h=hrv.data?.hrvSummary||{};
   const metrics={bodyBattery:n(d.bodyBatteryMostRecentValue),stress:n(d.averageStressLevel),restingHR:n(d.restingHeartRate),sleepSeconds:n(s.sleepTimeSeconds),hrv:n(h.lastNightAvg),steps:n(d.totalSteps),calories:n(d.totalKilocalories),activeCalories:n(d.activeKilocalories)};
-  const activities=(Array.isArray(activity.data)?activity.data:[]).slice(0,10).map(x=>({name:String(x.activityName||x.activityType?.typeKey||'Actividad').slice(0,200),date:String(x.startTimeLocal||'').slice(0,40),duration:n(x.duration),calories:n(x.calories),avgHR:n(x.averageHR,x.averageHeartRate,x.avgHR,x.averageHeartRateInBeatsPerMinute),maxHR:n(x.maxHR,x.maxHeartRate,x.maximumHeartRate,x.maxHeartRateInBeatsPerMinute),trainingLoad:n(x.activityTrainingLoad,x.trainingLoad),activityType:String(x.activityType?.typeKey||x.activityType||'').slice(0,100)}));
+  const activities=(Array.isArray(activity.data)?activity.data:[]).slice(0,10).map(x=>({name:String(x.activityName||x.activityType?.typeKey||'Actividad').slice(0,200),date:String(x.startTimeLocal||'').slice(0,40),duration:n(x.duration),calories:n(x.calories),avgHR:hr(x.averageHR,x.averageHeartRate,x.avgHR,x.averageHeartRateInBeatsPerMinute),maxHR:hr(x.maxHR,x.maxHeartRate,x.maximumHeartRate,x.maxHeartRateInBeatsPerMinute),trainingLoad:n(x.activityTrainingLoad,x.trainingLoad),activityType:String(x.activityType?.typeKey||x.activityType||'').slice(0,100)}));
   return {schema:6,date:today,metrics,activities,partial:[daily,sleep,hrv,activity].some(x=>x.status!==200)||Object.values(metrics).some(x=>x===null)};
 }
 export default {async fetch(request,env) {
