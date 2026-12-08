@@ -489,6 +489,206 @@ window.KB_LIBRARY = {
       "status": "active",
       "quality": "user-visual-approved",
       "source": "Video de referencia aportado por Fernando: Kettlebell Gladiator Exercises; adaptación controlada"
+    },
+    "Double front rack squat": {
+      "es": "Sentadilla con dos pesas en rack",
+      "name": "Sentadilla con dos pesas en rack",
+      "eq": "2 pesas · carga ajustable",
+      "cue": "Mantén una pesa en cada rack, codos próximos al torso y pies firmes. Desciende solo hasta una profundidad controlada. Domina primero la variante ligera; no es obligatorio usar 2 × 45 lb.",
+      "p": [
+        "rackSquat",
+        2,
+        "quads glutes",
+        "abs upper_back adductors"
+      ],
+      "category": "sentadilla",
+      "grip": "rack",
+      "level": "avanzado",
+      "periodMs": 3600,
+      "status": "draft",
+      "quality": "visual-review-pending",
+      "source": "Variante bilateral experimental del patrón Front rack squat",
+      "variantOf": "Front rack squat"
+    },
+    "Double front rack hold": {
+      "es": "Sostén bilateral en rack",
+      "name": "Sostén bilateral en rack",
+      "eq": "2 pesas · carga ajustable",
+      "cue": "Mantén una pesa por antebrazo, muñecas neutras y costillas controladas. Domina primero la variante ligera; no es obligatorio usar 2 × 45 lb.",
+      "p": [
+        "rack",
+        2,
+        "abs shoulders",
+        "biceps forearms upper_back"
+      ],
+      "category": "estabilidad",
+      "grip": "rack",
+      "level": "avanzado",
+      "periodMs": 3600,
+      "status": "draft",
+      "quality": "visual-review-pending",
+      "source": "Variante bilateral experimental del patrón Front rack hold",
+      "variantOf": "Front rack hold"
+    },
+    "Double kettlebell swing": {
+      "es": "Balanceo con dos pesas",
+      "name": "Balanceo con dos pesas",
+      "eq": "2 pesas · carga ajustable",
+      "cue": "Adopta una base suficientemente amplia para que pasen ambas pesas sin tocarse ni golpear las piernas; impulsa desde la cadera. Domina primero la variante ligera; no es obligatorio usar 2 × 45 lb.",
+      "p": [
+        "singleSwing",
+        2,
+        "glutes hamstrings",
+        "abs lower_back shoulders forearms"
+      ],
+      "category": "potencia",
+      "grip": "una mano por pesa",
+      "level": "avanzado",
+      "periodMs": 3600,
+      "status": "draft",
+      "quality": "visual-review-pending",
+      "source": "Variante bilateral experimental del patrón Single arm swing",
+      "variantOf": "Single arm swing"
+    },
+    "Double clean": {
+      "es": "Cargada doble",
+      "name": "Cargada doble",
+      "eq": "2 pesas · carga ajustable",
+      "cue": "Guía ambas pesas hacia sus respectivos antebrazos sin golpearlos. Mantén la espalda neutra y controla la bajada. Domina primero la variante ligera; no es obligatorio usar 2 × 45 lb.",
+      "p": [
+        "clean",
+        2,
+        "glutes hamstrings quads",
+        "shoulders biceps abs forearms"
+      ],
+      "category": "potencia",
+      "grip": "rack",
+      "level": "avanzado",
+      "periodMs": 4200,
+      "status": "draft",
+      "quality": "visual-review-pending",
+      "source": "Variante bilateral experimental del patrón Clean",
+      "variantOf": "Clean"
+    },
+    "Double clean & press": {
+      "es": "Cargada y press doble",
+      "name": "Cargada y press doble",
+      "eq": "2 pesas · carga ajustable",
+      "cue": "Estabiliza ambas pesas en rack antes de presionar. Evita arquear la espalda o chocar las pesas. Domina primero la variante ligera; no es obligatorio usar 2 × 45 lb.",
+      "p": [
+        "press",
+        2,
+        "glutes hamstrings shoulders triceps",
+        "abs quads forearms"
+      ],
+      "category": "empuje",
+      "grip": "rack a vertical",
+      "level": "avanzado",
+      "periodMs": 5400,
+      "status": "draft",
+      "quality": "visual-review-pending",
+      "source": "Variante bilateral experimental del patrón Clean & press",
+      "variantOf": "Clean & press"
+    },
+    "Double floor press": {
+      "es": "Press de suelo doble",
+      "name": "Press de suelo doble",
+      "eq": "2 pesas · carga ajustable",
+      "cue": "Con espalda apoyada, presiona ambas pesas con antebrazos verticales. Baja los brazos de forma controlada, sin rebote. Domina primero la variante ligera; no es obligatorio usar 2 × 45 lb.",
+      "p": [
+        "floor",
+        2,
+        "chest triceps shoulders",
+        "abs forearms"
+      ],
+      "category": "empuje",
+      "grip": "una mano por pesa",
+      "level": "avanzado",
+      "periodMs": 3600,
+      "status": "draft",
+      "quality": "visual-review-pending",
+      "source": "Variante bilateral experimental del patrón Floor press",
+      "variantOf": "Floor press"
+    },
+    "Double B-stance deadlift": {
+      "es": "Peso muerto con apoyo y dos pesas",
+      "name": "Peso muerto con apoyo y dos pesas",
+      "eq": "2 pesas · carga ajustable",
+      "cue": "Sostén una pesa en cada mano; carga principalmente la pierna delantera y usa el pie posterior como apoyo. Domina primero la variante ligera; no es obligatorio usar 2 × 45 lb.",
+      "p": [
+        "bst",
+        2,
+        "glutes hamstrings",
+        "abs lower_back forearms"
+      ],
+      "category": "bisagra",
+      "grip": "lateral",
+      "level": "avanzado",
+      "periodMs": 3600,
+      "status": "draft",
+      "quality": "visual-review-pending",
+      "source": "Variante bilateral experimental del patrón B-stance deadlift",
+      "variantOf": "B-stance deadlift"
+    },
+    "Double reverse lunge": {
+      "es": "Zancada hacia atrás con dos pesas",
+      "name": "Zancada hacia atrás con dos pesas",
+      "eq": "2 pesas · carga ajustable",
+      "cue": "Sostén las pesas a los lados. Da un paso atrás de forma controlada y evita golpear la rodilla o las pesas. Domina primero la variante ligera; no es obligatorio usar 2 × 45 lb.",
+      "p": [
+        "reverse",
+        2,
+        "quads glutes",
+        "hamstrings abs adductors"
+      ],
+      "category": "zancada",
+      "grip": "lateral",
+      "level": "avanzado",
+      "periodMs": 3600,
+      "status": "draft",
+      "quality": "visual-review-pending",
+      "source": "Variante bilateral experimental del patrón Reverse lunge",
+      "variantOf": "Reverse lunge"
+    },
+    "Double lateral lunge": {
+      "es": "Zancada lateral con dos pesas",
+      "name": "Zancada lateral con dos pesas",
+      "eq": "2 pesas · carga ajustable",
+      "cue": "Sostén una pesa por mano, con espacio respecto a las piernas. Desplaza la cadera hacia la pierna activa sin perder equilibrio. Domina primero la variante ligera; no es obligatorio usar 2 × 45 lb.",
+      "p": [
+        "lateral",
+        2,
+        "quads glutes adductors",
+        "hamstrings abs"
+      ],
+      "category": "zancada",
+      "grip": "lateral",
+      "level": "avanzado",
+      "periodMs": 3600,
+      "status": "draft",
+      "quality": "visual-review-pending",
+      "source": "Variante bilateral experimental del patrón Lateral lunge",
+      "variantOf": "Lateral lunge"
+    },
+    "Double sumo deadlift": {
+      "es": "Peso muerto sumo con dos pesas",
+      "name": "Peso muerto sumo con dos pesas",
+      "eq": "2 pesas · carga ajustable",
+      "cue": "Usa una base amplia y separa las pesas entre las piernas; evita que se toquen. Baja con control y sin dejar caer las pesas. Domina primero la variante ligera; no es obligatorio usar 2 × 45 lb.",
+      "p": [
+        "sumo",
+        2,
+        "glutes quads adductors",
+        "hamstrings lower_back abs"
+      ],
+      "category": "bisagra",
+      "grip": "una mano por pesa",
+      "level": "avanzado",
+      "periodMs": 3600,
+      "status": "draft",
+      "quality": "visual-review-pending",
+      "source": "Variante bilateral experimental del patrón Sumo deadlift",
+      "variantOf": "Sumo deadlift"
     }
   }
 };
