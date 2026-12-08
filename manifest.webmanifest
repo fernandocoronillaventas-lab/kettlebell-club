@@ -10,13 +10,13 @@
   "theme_color": "#101918",
   "icons": [
     {
-      "src": "icon-192.png",
+      "src": "kbclub-192-2026.png",
       "sizes": "192x192",
       "type": "image/png",
       "purpose": "any"
     },
     {
-      "src": "icon-512.png",
+      "src": "kbclub-512-2026.png",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "any"

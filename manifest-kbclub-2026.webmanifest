@@ -1,0 +1,25 @@
+{
+  "id": "./",
+  "name": "Kettlebell Club",
+  "short_name": "KB Club",
+  "lang": "es-MX",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#101918",
+  "theme_color": "#101918",
+  "icons": [
+    {
+      "src": "kbclub-192-2026.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "kbclub-512-2026.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}
