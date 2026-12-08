@@ -505,8 +505,8 @@ window.KB_LIBRARY = {
       "grip": "rack",
       "level": "avanzado",
       "periodMs": 3600,
-      "status": "draft",
-      "quality": "visual-review-pending",
+      "status": "active",
+      "quality": "user-visual-approved",
       "source": "Variante bilateral experimental del patrón Front rack squat",
       "variantOf": "Front rack squat"
     },
@@ -525,8 +525,8 @@ window.KB_LIBRARY = {
       "grip": "rack",
       "level": "avanzado",
       "periodMs": 3600,
-      "status": "draft",
-      "quality": "visual-review-pending",
+      "status": "active",
+      "quality": "user-visual-approved",
       "source": "Variante bilateral experimental del patrón Front rack hold",
       "variantOf": "Front rack hold"
     },
@@ -545,8 +545,8 @@ window.KB_LIBRARY = {
       "grip": "una mano por pesa",
       "level": "avanzado",
       "periodMs": 3600,
-      "status": "draft",
-      "quality": "visual-review-pending",
+      "status": "active",
+      "quality": "user-visual-approved",
       "source": "Variante bilateral experimental del patrón Single arm swing",
       "variantOf": "Single arm swing"
     },
@@ -565,8 +565,8 @@ window.KB_LIBRARY = {
       "grip": "rack",
       "level": "avanzado",
       "periodMs": 4200,
-      "status": "draft",
-      "quality": "visual-review-pending",
+      "status": "active",
+      "quality": "user-visual-approved",
       "source": "Variante bilateral experimental del patrón Clean",
       "variantOf": "Clean"
     },
@@ -585,8 +585,8 @@ window.KB_LIBRARY = {
       "grip": "rack a vertical",
       "level": "avanzado",
       "periodMs": 5400,
-      "status": "draft",
-      "quality": "visual-review-pending",
+      "status": "active",
+      "quality": "user-visual-approved",
       "source": "Variante bilateral experimental del patrón Clean & press",
       "variantOf": "Clean & press"
     },
@@ -605,8 +605,8 @@ window.KB_LIBRARY = {
       "grip": "una mano por pesa",
       "level": "avanzado",
       "periodMs": 3600,
-      "status": "draft",
-      "quality": "visual-review-pending",
+      "status": "active",
+      "quality": "user-visual-approved",
       "source": "Variante bilateral experimental del patrón Floor press",
       "variantOf": "Floor press"
     },
@@ -625,8 +625,8 @@ window.KB_LIBRARY = {
       "grip": "lateral",
       "level": "avanzado",
       "periodMs": 3600,
-      "status": "draft",
-      "quality": "visual-review-pending",
+      "status": "active",
+      "quality": "user-visual-approved",
       "source": "Variante bilateral experimental del patrón B-stance deadlift",
       "variantOf": "B-stance deadlift"
     },
@@ -645,8 +645,8 @@ window.KB_LIBRARY = {
       "grip": "lateral",
       "level": "avanzado",
       "periodMs": 3600,
-      "status": "draft",
-      "quality": "visual-review-pending",
+      "status": "active",
+      "quality": "user-visual-approved",
       "source": "Variante bilateral experimental del patrón Reverse lunge",
       "variantOf": "Reverse lunge"
     },
@@ -665,8 +665,8 @@ window.KB_LIBRARY = {
       "grip": "lateral",
       "level": "avanzado",
       "periodMs": 3600,
-      "status": "draft",
-      "quality": "visual-review-pending",
+      "status": "active",
+      "quality": "user-visual-approved",
       "source": "Variante bilateral experimental del patrón Lateral lunge",
       "variantOf": "Lateral lunge"
     },
@@ -685,10 +685,110 @@ window.KB_LIBRARY = {
       "grip": "una mano por pesa",
       "level": "avanzado",
       "periodMs": 3600,
-      "status": "draft",
-      "quality": "visual-review-pending",
+      "status": "active",
+      "quality": "user-visual-approved",
       "source": "Variante bilateral experimental del patrón Sumo deadlift",
       "variantOf": "Sumo deadlift"
+    },
+    "Suitcase march": {
+      "es": "Marcha estática unilateral",
+      "name": "Marcha estática unilateral",
+      "eq": "1 pesa · carga ajustable",
+      "cue": "Marcha en el mismo lugar, sin saltar. Eleva una rodilla de forma moderada, baja el pie lentamente y alterna. Mantén el tronco vertical, un pie siempre apoyado y las pesas estables a los lados. Empieza sin carga o con una carga que puedas controlar; cambia de mano entre series.",
+      "p": [
+        "marchHold",
+        1,
+        "hip_flexors quads glutes abs",
+        "forearms hands obliques calves"
+      ],
+      "category": "estabilidad",
+      "grip": "lateral",
+      "level": "intermedio",
+      "periodMs": 4800,
+      "status": "draft",
+      "quality": "visual-review-pending",
+      "source": "Marcha estacionaria controlada; adaptación del patrón Suitcase hold",
+      "variantOf": "Suitcase hold"
+    },
+    "Farmer march": {
+      "es": "Marcha estática con dos pesas",
+      "name": "Marcha estática con dos pesas",
+      "eq": "2 pesas · carga ajustable",
+      "cue": "Marcha en el mismo lugar, sin saltar. Eleva una rodilla de forma moderada, baja el pie lentamente y alterna. Mantén el tronco vertical, un pie siempre apoyado y las pesas estables a los lados. Empieza sin carga o con una carga que puedas controlar; no dejes caer las pesas.",
+      "p": [
+        "marchHold",
+        2,
+        "hip_flexors quads glutes abs",
+        "forearms hands obliques calves"
+      ],
+      "category": "estabilidad",
+      "grip": "lateral",
+      "level": "avanzado",
+      "periodMs": 4800,
+      "status": "draft",
+      "quality": "visual-review-pending",
+      "source": "Marcha estacionaria controlada; adaptación del patrón Farmer hold",
+      "variantOf": "Farmer hold"
+    },
+    "Goblet march": {
+      "es": "Marcha estática con pesa al pecho",
+      "name": "Marcha estática con pesa al pecho",
+      "eq": "1 pesa · carga ajustable",
+      "cue": "Marcha en el mismo lugar, sin saltar. Eleva una rodilla de forma moderada, baja el pie lentamente y alterna. Mantén el tronco vertical, un pie siempre apoyado y las pesas estables frente al pecho. Empieza sin carga o con una carga que puedas controlar; no dejes caer las pesas.",
+      "p": [
+        "marchGoblet",
+        1,
+        "hip_flexors quads glutes abs",
+        "shoulders biceps forearms obliques"
+      ],
+      "category": "estabilidad",
+      "grip": "goblet",
+      "level": "intermedio",
+      "periodMs": 4800,
+      "status": "draft",
+      "quality": "visual-review-pending",
+      "source": "Marcha estacionaria controlada; adaptación del patrón Goblet squat",
+      "variantOf": "Goblet squat"
+    },
+    "Front rack march": {
+      "es": "Marcha estática en rack unilateral",
+      "name": "Marcha estática en rack unilateral",
+      "eq": "1 pesa · carga ajustable",
+      "cue": "Marcha en el mismo lugar, sin saltar. Eleva una rodilla de forma moderada, baja el pie lentamente y alterna. Mantén el tronco vertical, un pie siempre apoyado y las pesas estables en rack. Empieza sin carga o con una carga que puedas controlar; cambia de mano entre series.",
+      "p": [
+        "marchRack",
+        1,
+        "hip_flexors quads glutes abs",
+        "shoulders upper_back forearms obliques"
+      ],
+      "category": "estabilidad",
+      "grip": "rack",
+      "level": "intermedio",
+      "periodMs": 4800,
+      "status": "draft",
+      "quality": "visual-review-pending",
+      "source": "Marcha estacionaria controlada; adaptación del patrón Front rack hold",
+      "variantOf": "Front rack hold"
+    },
+    "Double front rack march": {
+      "es": "Marcha estática en rack bilateral",
+      "name": "Marcha estática en rack bilateral",
+      "eq": "2 pesas · carga ajustable",
+      "cue": "Marcha en el mismo lugar, sin saltar. Eleva una rodilla de forma moderada, baja el pie lentamente y alterna. Mantén el tronco vertical, un pie siempre apoyado y las pesas estables en rack. Empieza sin carga o con una carga que puedas controlar; no dejes caer las pesas.",
+      "p": [
+        "marchRack",
+        2,
+        "hip_flexors quads glutes abs",
+        "shoulders upper_back forearms obliques"
+      ],
+      "category": "estabilidad",
+      "grip": "rack",
+      "level": "avanzado",
+      "periodMs": 4800,
+      "status": "draft",
+      "quality": "visual-review-pending",
+      "source": "Marcha estacionaria controlada; adaptación del patrón Double front rack hold",
+      "variantOf": "Double front rack hold"
     }
   }
 };
