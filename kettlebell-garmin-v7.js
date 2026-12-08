@@ -75,7 +75,8 @@ async function stats(key) {
   // unavailable detail endpoint must not block the original summary.
   const eligible=rows.filter(x=>/kettlebell|\bKB\b|hiit|strength|fuerza|pesas rusas/i.test(String(x.activityName||'')+' '+String(x.activityType?.typeKey||''))&&/^\d+$/.test(String(x.activityId||''))).slice(0,5);
   const details=await Promise.all(eligible.map(async x=>[x.activityId,(await read('/activity-service/activity/'+String(x.activityId),token,8000)).data||{}]));
-  const byId=new Map(details);
+  const byId = new Map();
+  for (const [id, detail] of details) byId.set(id, detail);
   const activities=rows.map(x=>activityRecord(x,byId.get(x.activityId)||{}));
   return {schema:7,date:today,metrics,activities,partial:[daily,sleep,hrv,activity].some(x=>x.status!==200)||Object.values(metrics).some(x=>x===null)};
 }
