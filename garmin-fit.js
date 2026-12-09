@@ -12,7 +12,7 @@ function steps(day,ex){
  const out=[];const time=(name,sec,intensity,notes='')=>{if(!Number.isInteger(sec)||sec<0||sec>3600)throw Error('Duracion no valida');if(sec)out.push({name,sec,intensity,notes,type:0,target:0})};
  time('Calentamiento',day.warmup??300,2,'Movilidad suave y ensayo sin carga');
  for(let i=0;i<day.blocks.length;i++){const x=day.blocks[i];if(i)time('Transicion',day.transition,4);const start=out.length;
- if(x.mode==='interval'){for(const [name,reps] of x.items){time(name,x.work,0,(ex[name]?.es||name)+' | '+reps+' | '+(ex[name]?.eq||''));time('Descanso',x.rest,1)}}
+ if(['interval','emom','tabata'].includes(x.mode)){if(x.mode==='emom'&&(x.work!==60||x.rest!==0))throw Error('EMOM invalido');if(x.mode==='tabata'&&(x.work!==20||x.rest!==10||x.rounds*x.items.length!==8))throw Error('Tabata invalido');for(const [name,reps] of x.items){time((x.mode==='emom'?'EMOM ':x.mode==='tabata'?'Tabata ':'')+name,x.work,0,(ex[name]?.es||name)+' | '+reps+' | '+(ex[name]?.eq||'')+(x.mode==='emom'?' | Descansa el resto del minuto.':''));time('Descanso',x.rest,1)}}
  else if(x.mode==='complex'||x.mode==='amrap'){time(x.mode==='complex'?'Complex '+(i+1):'AMRAP '+(i+1),x.work,0,x.items.map(([n,r])=>n+' '+r).join('; ')+'; '+(x.mode==='complex'?'Descansa el tiempo restante.':'Repite a ritmo tecnico.'));time('Descanso',x.rest,1)}else throw Error('Bloque no compatible');
  if(!Number.isInteger(x.rounds)||x.rounds<1||x.rounds>30||out.length===start)throw Error('Rondas no validas');
  if(x.rounds>1)out.push({name:'Repetir x'+x.rounds,sec:start,intensity:0,notes:'Repite el bloque '+x.rounds+' veces',type:6,target:x.rounds});}
