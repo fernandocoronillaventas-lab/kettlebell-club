@@ -824,6 +824,46 @@ window.KB_LIBRARY = {
       "quality": "visual-review-pending",
       "source": "Postura isométrica derivada del modelo de flexión"
     },
+    "Dead bug": {
+      "es": "Dead bug alternado",
+      "name": "Dead bug alternado",
+      "eq": "Sin pesa",
+      "cue": "Boca arriba, rodillas y caderas a 90 grados. Baja lentamente brazo y pierna contrarios sin arquear la espalda. Acorta el recorrido si hace falta. No continúes si hay dolor.",
+      "p": [
+        "deadBug",
+        0,
+        "abs",
+        "obliques"
+      ],
+      "category": "core",
+      "grip": "sin pesa",
+      "level": "intermedio",
+      "periodMs": 7000,
+      "status": "active",
+      "quality": "visual-review-pending",
+      "source": "Animación articulada de core",
+      "variantOf": "Push-up"
+    },
+    "Bird dog": {
+      "es": "Bird dog alternado",
+      "name": "Bird dog alternado",
+      "eq": "Sin pesa",
+      "cue": "En cuatro apoyos, extiende brazo y pierna contrarios sin girar la pelvis ni arquear la espalda. Pausa brevemente y alterna. No continúes si hay dolor.",
+      "p": [
+        "birdDog",
+        0,
+        "abs",
+        "glutes back"
+      ],
+      "category": "core",
+      "grip": "sin pesa",
+      "level": "intermedio",
+      "periodMs": 7000,
+      "status": "active",
+      "quality": "visual-review-pending",
+      "source": "Animación articulada de core",
+      "variantOf": "Push-up"
+    },
     "Wide push-up": {
       "es": "Lagartija con manos amplias",
       "name": "Lagartija con manos amplias",
@@ -939,7 +979,7 @@ for(const [id,es,seconds,main,assist] of [
 
 const params=new URLSearchParams(location.search);const embed=['engine','detail','preview'].includes(params.get('embed'))?params.get('embed'):null;if(embed==='preview'||embed==='detail')document.body.classList.add(embed);const allowDraft=params.get('review')==='1'&&!embed;const requested=embed==='engine'?'Deadlift':params.get('exercise')||'Deadlift';const selected=Object.hasOwn(catalog,requested)&&(catalog[requested].status==='active'||allowDraft)?requested:'Deadlift';const exercise=Object.hasOwn(catalog,selected)?catalog[selected]:catalog.Deadlift;let [kind,count,mainGroups,assistGroups]=exercise.p;
 document.querySelector('h1').textContent=selected;document.querySelector('h1+p').textContent=exercise.eq+' · anatomía 3D interactiva';const tech=document.querySelectorAll('section')[1];tech.querySelectorAll('p')[0].textContent=exercise.cue;tech.querySelectorAll('p')[1].textContent='Rojo: grupos principales. Naranja: secundarios y estabilizadores. Orientación anatómica aproximada. Referencias técnicas: ACE y StrongFirst.';tech.querySelector('a')?.remove();
-$('pilot').replaceChildren(...Object.entries(catalog).filter(([,e])=>e.status==='active'||allowDraft).map(([key,e])=>{const o=document.createElement('option');o.value=key;o.textContent=key+(e.status==='draft'?' · revisión':'');return o}));$('pilot').value=Object.hasOwn(catalog,selected)?selected:'Deadlift';$('pilot').onchange=()=>{const u=new URL(location.href);u.searchParams.set('exercise',$('pilot').value);u.searchParams.set('v','17');location.href=u.toString()};const marchKinds={marchHold:'hold',marchRack:'rack',marchGoblet:'goblet'};const pushKinds={pushWide:'push',pushClose:'push',plankHigh:'push'};const poseKind=()=>marchKinds[kind]||pushKinds[kind]||kind;const gobletFamily=count===1&&['goblet','reverse','lateral'].includes(poseKind());const gripSelect=$('gripVariant');$('gripChoice').hidden=!gobletFamily;gripSelect.value=params.get('grip')==='horns'?'horns':'body';const newKinds=['twist','halo','pullover','tricepsExt'];const gripType=()=>{const k=poseKind();return k==='curlShared'?'horns':newKinds.includes(k)?'horns':count===1&&['goblet','reverse','lateral'].includes(k)?gripSelect.value:k==='bridge'?'support':k==='push'?'none':count===1&&(k==='swing'||k==='sumo')?'two':k==='clean'||k==='press'||k==='rack'||k==='rackSquat'||k==='floor'?'rack':'single'};const gripNames={body:'Palmas alrededor de la bola',horns:'Manos en los laterales del asa',support:'Manos estabilizando la pesa sobre la pelvis',none:'Palmas apoyadas en el suelo',two:'Dos manos en la parte superior del asa',rack:'Agarre individual con transición o apoyo en antebrazo',single:'Una mano por asa'};const describeGrip=()=>$('gripInfo').textContent='Agarre: '+gripNames[gripType()];describeGrip();gripSelect.onchange=()=>{describeGrip();const u=new URL(location.href);u.searchParams.set('grip',gripSelect.value);history.replaceState(null,'',u)};const reviewNotes={"Deadlift":"Variante de referencia: dos pesas entre los pies, base amplia, extensión completa y descenso al suelo; comprobar contacto inferior.","Double row":"Torso estable y codos hacia costillas; comprobar trayectoria y muñecas.","Goblet squat":"Carga al pecho; verificar contacto de palmas o cuernos y apoyo de talones.","Russian swing":"Impulso de cadera, brazos largos y pesa hasta pecho; comprobar trayectoria entre piernas.","Farmer hold":"Postura vertical, hombros relajados, muñecas neutras.","Romanian deadlift":"Bisagra con rodillas poco flexionadas; comprobar cercanía a piernas.","Front rack squat":"Rack constante; mano medial al codo, muñeca neutra y bola fuera del torso.","Reverse lunge":"Paso atrás y flexión controlada; comprobar rodilla posterior y estabilidad.","B-stance deadlift":"Pie posterior de apoyo ligero; comprobar distribución de postura y pelvis.","Glute bridge":"Escápulas y pies apoyados; carga estable sobre pelvis; comprobar contacto de manos.","Front rack hold":"Rack compacto, mano frente a clavícula y bola junto al antebrazo.","Single arm row":"Sin rotación excesiva del torso; comprobar codo y agarre unilateral.","Clean & press":"Referencia: carga abajo, extensión de cadera al rack, estabilización con brazo libre lateral, press vertical y retorno controlado; comprobar contacto y alineación.","Floor press":"Antebrazo vertical, brazo libre estable, codo baja al suelo; comprobar apoyo.","Gorilla row":"Base amplia, alternancia suave, torso estable; comprobar apoyo de pesas.","Push-up":"Palmas en suelo, cuerpo alineado, codos diagonales; comprobar dedos y pies.","Single arm swing":"Referencia: pesa entre las piernas durante la bisagra, impulso de cadera y brazo extendido al frente a altura de pecho; validar trayectoria.","Clean":"Pesa entre las piernas, extensión de cadera, recepción sobre antebrazo en rack y retorno controlado sin press.","Suitcase hold":"Carga lateral, pelvis nivelada y tronco vertical.","Sumo deadlift":"Base amplia, rodillas hacia puntas y carga centrada.","Lateral lunge":"Descenso de cadera hacia pierna activa, rodilla cercana a 90 grados como objetivo visual, pierna contraria casi extendida y ambos pies apoyados."};const review=document.createElement('p');review.className='status';review.textContent='Criterio técnico de revisión: '+(reviewNotes[selected]||exercise.cue)+' · Validación visual pendiente.';$('gripInfo').after(review);const status=$('status');
+$('pilot').replaceChildren(...Object.entries(catalog).filter(([,e])=>e.status==='active'||allowDraft).map(([key,e])=>{const o=document.createElement('option');o.value=key;o.textContent=key+(e.status==='draft'?' · revisión':'');return o}));$('pilot').value=Object.hasOwn(catalog,selected)?selected:'Deadlift';$('pilot').onchange=()=>{const u=new URL(location.href);u.searchParams.set('exercise',$('pilot').value);u.searchParams.set('v','17');location.href=u.toString()};const marchKinds={marchHold:'hold',marchRack:'rack',marchGoblet:'goblet'};const pushKinds={pushWide:'push',pushClose:'push',plankHigh:'push'};const poseKind=()=>marchKinds[kind]||pushKinds[kind]||kind;const gobletFamily=count===1&&['goblet','reverse','lateral'].includes(poseKind());const gripSelect=$('gripVariant');$('gripChoice').hidden=!gobletFamily;gripSelect.value=params.get('grip')==='horns'?'horns':'body';const newKinds=['twist','halo','pullover','tricepsExt'];const gripType=()=>{const k=poseKind();return k==='curlShared'?'horns':newKinds.includes(k)?'horns':count===1&&['goblet','reverse','lateral'].includes(k)?gripSelect.value:k==='bridge'?'support':k==='push'?'none':count===1&&(k==='swing'||k==='sumo')?'two':k==='clean'||k==='press'||k==='rack'||k==='rackSquat'||k==='floor'?'rack':'single'};const gripNames={body:'Palmas alrededor de la bola',horns:'Manos en los laterales del asa',support:'Manos estabilizando la pesa sobre la pelvis',none:'Palmas apoyadas en el suelo',two:'Dos manos en la parte superior del asa',rack:'Agarre individual con transición o apoyo en antebrazo',single:'Una mano por asa'};const describeGrip=()=>$('gripInfo').textContent=count===0?'Sin pesa':'Agarre: '+gripNames[gripType()];describeGrip();gripSelect.onchange=()=>{describeGrip();const u=new URL(location.href);u.searchParams.set('grip',gripSelect.value);history.replaceState(null,'',u)};const reviewNotes={"Deadlift":"Variante de referencia: dos pesas entre los pies, base amplia, extensión completa y descenso al suelo; comprobar contacto inferior.","Double row":"Torso estable y codos hacia costillas; comprobar trayectoria y muñecas.","Goblet squat":"Carga al pecho; verificar contacto de palmas o cuernos y apoyo de talones.","Russian swing":"Impulso de cadera, brazos largos y pesa hasta pecho; comprobar trayectoria entre piernas.","Farmer hold":"Postura vertical, hombros relajados, muñecas neutras.","Romanian deadlift":"Bisagra con rodillas poco flexionadas; comprobar cercanía a piernas.","Front rack squat":"Rack constante; mano medial al codo, muñeca neutra y bola fuera del torso.","Reverse lunge":"Paso atrás y flexión controlada; comprobar rodilla posterior y estabilidad.","B-stance deadlift":"Pie posterior de apoyo ligero; comprobar distribución de postura y pelvis.","Glute bridge":"Escápulas y pies apoyados; carga estable sobre pelvis; comprobar contacto de manos.","Front rack hold":"Rack compacto, mano frente a clavícula y bola junto al antebrazo.","Single arm row":"Sin rotación excesiva del torso; comprobar codo y agarre unilateral.","Clean & press":"Referencia: carga abajo, extensión de cadera al rack, estabilización con brazo libre lateral, press vertical y retorno controlado; comprobar contacto y alineación.","Floor press":"Antebrazo vertical, brazo libre estable, codo baja al suelo; comprobar apoyo.","Gorilla row":"Base amplia, alternancia suave, torso estable; comprobar apoyo de pesas.","Push-up":"Palmas en suelo, cuerpo alineado, codos diagonales; comprobar dedos y pies.","Single arm swing":"Referencia: pesa entre las piernas durante la bisagra, impulso de cadera y brazo extendido al frente a altura de pecho; validar trayectoria.","Clean":"Pesa entre las piernas, extensión de cadera, recepción sobre antebrazo en rack y retorno controlado sin press.","Suitcase hold":"Carga lateral, pelvis nivelada y tronco vertical.","Sumo deadlift":"Base amplia, rodillas hacia puntas y carga centrada.","Lateral lunge":"Descenso de cadera hacia pierna activa, rodilla cercana a 90 grados como objetivo visual, pierna contraria casi extendida y ambos pies apoyados."};const review=document.createElement('p');review.className='status';review.textContent='Criterio técnico de revisión: '+(reviewNotes[selected]||exercise.cue)+' · Validación visual pendiente.';$('gripInfo').after(review);const status=$('status');
 const source='https://cdn.jsdelivr.net/gh/heatsy-app/heatsy-body-model@6cf6a0ae7c63bcffca1137ddcec14a31b7254a6d/';
 async function run(){
  const THREE=await import('three');
@@ -1265,7 +1305,85 @@ function raiseMarchLeg(side,lift){
  aim(thigh,shin,thighDirection);aim(shin,foot,shinDirection);
  setWorldQ(foot,feet[side].q.clone());gltf.scene.updateMatrixWorld(true);
 }
+
+ // Core floor poses use the native articulated rig and fixed world-space supports.
+ const coreKinds=['plankHigh','deadBug','birdDog'];
+ function corePose(t,k){
+  supportReport=null;
+  rest.forEach(({b,p,q})=>{b.position.copy(p);b.quaternion.copy(q)});
+  gltf.scene.updateMatrixWorld(true);
+  const sides=['L','R'],supine=k==='deadBug',bird=k==='birdDog';
+  const midpoint=names=>world(get(names[0])).add(world(get(names[1]))).multiplyScalar(.5);
+  const shoulders=()=>midpoint(['upperarm.L','upperarm.R']);
+  const hips=()=>midpoint(['thigh.L','thigh.R']);
+  const ankles=()=>midpoint(['foot.L','foot.R']);
+  const translate=d=>{pelvis.position.add(d.clone().applyQuaternion(pelvis.parent.getWorldQuaternion(new THREE.Quaternion()).invert()));gltf.scene.updateMatrixWorld(true)};
+  const orient=(actual,target)=>{setWorldQ(pelvis,new THREE.Quaternion().setFromUnitVectors(actual.normalize(),target.normalize()).multiply(wq(pelvis)));gltf.scene.updateMatrixWorld(true)};
+  const armLength=s=>world(get('upperarm.'+s)).distanceTo(world(get('forearm.'+s)))+world(get('forearm.'+s)).distanceTo(world(get('hand.'+s)));
+  const armReach=armLength('R');
+  const wristY=.045,kneeY=.075;
+  const floorFootQ=s=>new THREE.Quaternion().setFromAxisAngle(v(1,0,0),Math.PI/2).multiply(feet[s].q);
+  if(supine){
+   orient(shoulders().sub(hips()),v(0,0,-1));
+   translate(v(0,.135,.12).sub(hips()));
+  }else if(bird){
+   const hipHeight=feet.R.l1+kneeY,shoulderHeight=armReach+wristY-.018;
+   const torso=shoulders().distanceTo(hips());
+   orient(shoulders().sub(hips()),v(0,shoulderHeight-hipHeight,Math.sqrt(Math.max(.03,torso*torso-(shoulderHeight-hipHeight)**2))));
+   translate(v(0,hipHeight,-.25).sub(hips()));
+  }else{
+   const ankleY=.13,shoulderY=armReach+wristY-.018;
+   const len=shoulders().distanceTo(ankles());
+   orient(shoulders().sub(ankles()),v(0,shoulderY-ankleY,Math.sqrt(Math.max(.04,len*len-(shoulderY-ankleY)**2))));
+   translate(v(0,ankleY,-.72).sub(ankles()));
+  }
+  const liftL=Math.pow(Math.max(0,Math.sin(2*Math.PI*t)),2);
+  const liftR=Math.pow(Math.max(0,-Math.sin(2*Math.PI*t)),2);
+  for(const s of sides){
+   const sign=s==='L'?1:-1,legLift=s==='L'?liftL:liftR,armLift=s==='L'?liftR:liftL;
+   const thigh=get('thigh.'+s),shin=get('shin.'+s),foot=get('foot.'+s);
+   if(supine){
+    const a=legLift*Math.PI*.43;
+    const upper=v(0,Math.cos(a),Math.sin(a)),lower=v(0,Math.sin(a)*.20,1).normalize();
+    aim(thigh,shin,upper);gltf.scene.updateMatrixWorld(true);
+    aim(shin,foot,lower);setWorldQ(foot,new THREE.Quaternion().setFromAxisAngle(v(1,0,0),-a).multiply(feet[s].q));
+   }else if(bird){
+    const a=legLift*Math.PI/2;
+    aim(thigh,shin,v(0,-Math.cos(a),-Math.sin(a)));gltf.scene.updateMatrixWorld(true);
+    aim(shin,foot,v(0,0,-1));
+    setWorldQ(foot,new THREE.Quaternion().setFromAxisAngle(v(1,0,0),-Math.PI/2*(1-legLift)).multiply(feet[s].q));
+   }else{
+    setWorldQ(foot,floorFootQ(s));
+   }
+   gltf.scene.updateMatrixWorld(true);
+   const shoulder=world(get('upperarm.'+s)),hand=get('hand.'+s),mid=digit(s,'middle','01'),reach=armLength(s)-.012;
+   let target,handDir,palm;
+   if(supine){
+    const a=armLift*Math.PI*.43;
+    handDir=v(0,Math.cos(a),-Math.sin(a));target=shoulder.clone().addScaledVector(handDir,reach);palm=v(-sign,0,0);
+   }else if(bird){
+    const a=armLift*Math.PI/2;
+    handDir=v(0,-Math.cos(a),Math.sin(a));
+    target=shoulder.clone().addScaledVector(handDir,reach);
+    if(armLift<.001)target.y=wristY;
+    handDir=v(0,0,1);palm=v(0,-1,0);
+   }else{
+    target=v(shoulder.x,wristY,shoulder.z+.015);handDir=v(0,0,1);palm=v(0,-1,0);
+   }
+   armIK(s,target,v(sign*.25,0,-1));
+   if(mid)aim(hand,mid,handDir);
+   alignGrip(s,palm);gltf.scene.updateMatrixWorld(true);
+   if(!supine&&(!bird||armLift<.001)){
+    const f=handFrame(s),contact=f.knuckle.clone().addScaledVector(f.palmNormal,.018);
+    const correction=Math.max(-.035,Math.min(.035,.008-contact.y));
+    if(Math.abs(correction)>.002){target.y+=correction;armIK(s,target,v(sign*.25,0,-1));if(mid)aim(hand,mid,v(0,0,1));alignGrip(s,palm);}
+   }
+  }
+  bells.L.visible=bells.R.visible=false;ground.scale.setScalar(1.75);contactShadow.scale.setScalar(1.65);
+  ground.visible=true;contactShadow.visible=true;gltf.scene.updateMatrixWorld(true);skin.skeleton.update();
+ }
 function poseBase(t){
+ if(coreKinds.includes(kind))return corePose(t,kind);
  const marching=Object.hasOwn(marchKinds,kind);const pattern=poseKind();return posePattern(t,pattern,marching,kind)
 }
 function posePattern(t,kind,marching,variant){
@@ -1520,16 +1638,16 @@ function posePattern(t,kind,marching,variant){
   }catch(e){$('scanReport').textContent='No se completó el análisis: '+e.message}
   finally{locked.forEach(x=>x.el.disabled=x.disabled);$('smartGrip').checked=smart;$('showContacts').checked=markers;$('newIK').checked=ik;gripSelect.value=originalGrip;phase=previous;$('phase').value=Math.round(phase*1000);pose(phase);playing=wasPlaying;$('play').textContent=playing?'Pausar':'Reproducir';scanRunning=false;updateGripControl();render()}
  };
- function resize(){const w=stage.clientWidth,h=stage.clientHeight;renderer.setSize(w,h,false);const aspect=w/Math.max(h,1),floorView=['bridge','floor','push','master-burpee'].includes(kind),half=floorView?Math.max(.82,1.20/Math.max(aspect,.1)):Math.max(isMaster?1.22:1.04,(kind==='lateral'?.88:isMaster?.84:.66)/Math.max(aspect,.1));camera.left=-half*aspect;camera.right=half*aspect;camera.top=half;camera.bottom=-half;camera.updateProjectionMatrix()}
+ function resize(){const w=stage.clientWidth,h=stage.clientHeight;renderer.setSize(w,h,false);const aspect=w/Math.max(h,1),floorView=['bridge','floor','push','master-burpee',...coreKinds].includes(kind),half=floorView?Math.max(.82,1.20/Math.max(aspect,.1)):Math.max(isMaster?1.22:1.04,(kind==='lateral'?.88:isMaster?.84:.66)/Math.max(aspect,.1));camera.left=-half*aspect;camera.right=half*aspect;camera.top=half;camera.bottom=-half;camera.updateProjectionMatrix()}
  
- function render(){const a=angle*Math.PI/180;if(masterRig){camera.position.set(3.5*Math.sin(a),kind==='master-burpee'?1.65:1.2,3.5*Math.cos(a));camera.lookAt(0,.85,0);if($('autoFrame').checked)autoCamera.fit();renderer.render(scene,camera);return}const floorView=['bridge','floor','push'].includes(poseKind());camera.position.set(3.5*Math.sin(a),floorView?1.8:1.0,3.5*Math.cos(a));camera.lookAt(0,poseKind()==='push'?.30:floorView?.30:.85,poseKind()==='push'?-.08:0);if($('autoFrame').checked)autoCamera.fit();renderer.render(scene,camera)}
+ function render(){const a=angle*Math.PI/180;if(masterRig){camera.position.set(3.5*Math.sin(a),kind==='master-burpee'?1.65:1.2,3.5*Math.cos(a));camera.lookAt(0,.85,0);if($('autoFrame').checked)autoCamera.fit();renderer.render(scene,camera);return}const floorView=['bridge','floor','push'].includes(poseKind())||coreKinds.includes(kind);camera.position.set(3.5*Math.sin(a),floorView?1.8:1.0,3.5*Math.cos(a));camera.lookAt(0,floorView?.30:.85,poseKind()==='push'?-.08:0);if($('autoFrame').checked)autoCamera.fit();renderer.render(scene,camera)}
  let lastSnapshot=-Infinity;function snapshot(now){if(embed!=='preview'||parent===window||now-lastSnapshot<1800)return;lastSnapshot=now;try{const c=document.createElement('canvas');c.width=240;c.height=Math.max(1,Math.round(240*renderer.domElement.height/renderer.domElement.width));c.getContext('2d').drawImage(renderer.domElement,0,0,c.width,c.height);parent.postMessage({type:'kb-preview',image:c.toDataURL('image/webp',.78)},location.origin)}catch{}}
  let lastMetrics=0;function updateMetrics(now){if(embed||scanRunning||now-lastMetrics<250)return;lastMetrics=now;$('bioMetrics').textContent=supportReport?'Patrón: '+supportReport.family+' · diferencia de tobillos respecto a objetivos '+(supportReport.ankleError*100).toFixed(1)+' cm · ajuste pelvis '+(supportReport.rootShift*100).toFixed(1)+' cm':isMaster?'Movimiento maestro 2.3 sin modificaciones':bioEnabled()?'Patrón especializado conservado · '+(kind==='push'?'ajuste de muñecas activo':'sin ajuste de apoyos adicional'):'Comparación: biomecánica 1.1';if(masterRig){$('propMetrics').textContent=masterFrame?.phase?'Fase: '+masterFrame.phase+' · error IK aproximado '+(masterFrame.ikError*100).toFixed(1)+' cm':'Motor maestro 2.3 · captura real adaptada';return}const groups=objectGroups();if(!groups.length){$('propMetrics').textContent='Sin instrumento';return}report=contactLab.inspect(groups,kind);const cm=x=>x===null?'N/D':(x*100).toFixed(1)+' cm';const alerts=[...new Set(report.hits.filter(h=>!h.intended).map(h=>h.label))];$('propMetrics').textContent='Separación máxima mano–objetivo: '+cm(report.maxGap)+' · altura inferior: '+cm(report.ground)+' · '+(alerts.length?'Revisar proximidad: '+alerts.join(', '):'Sin alertas en proxies evaluados')+' · no es validación biomecánica.'}
  function frame(now){const dt=Math.max(0,Math.min(.10,(now-last)/1000));last=now;if(playing){phase=(phase+dt*Number($('speed').value)/(exercise.periodMs/1000))%1;$('phase').value=Math.round(phase*1000);pose(phase)}render();updateMetrics(now);snapshot(now);requestAnimationFrame(frame)}
  if(embed==='engine'){
   stage.style.cssText='width:220px;height:260px;max-height:none;aspect-ratio:auto';renderer.setPixelRatio(1);renderer.setSize(220,260,false);
   let loadedKind='';const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
-  function selectEngine(name){if(loadedKind===name)return;loadedKind=name;[kind,count,mainGroups,assistGroups]=catalog[name].p;primary=new Set(mainGroups.split(' '));secondary=new Set(assistGroups.split(' '));angle=['hinge','rdl','bst','swing','singleSwing','row','gorilla','clean','press'].includes(kind)?62:['bridge','floor','push'].includes(kind)?55:kind==='lateral'?15:38;paintColors();resize()}
+  function selectEngine(name){if(loadedKind===name)return;loadedKind=name;[kind,count,mainGroups,assistGroups]=catalog[name].p;primary=new Set(mainGroups.split(' '));secondary=new Set(assistGroups.split(' '));angle=['hinge','rdl','bst','swing','singleSwing','row','gorilla','clean','press'].includes(kind)?62:['bridge','floor','push',...coreKinds].includes(kind)?65:kind==='lateral'?15:38;paintColors();resize()}
   window.kbRenderPreview=function(name,now,width=440){if(!Object.hasOwn(catalog,name)||catalog[name].p[0].startsWith('master-')||!['active','draft'].includes(catalog[name].status))return false;selectEngine(name);const scale=Math.max(1,Math.min(896/220,width/220));const w=Math.round(220*scale),ht=Math.round(260*scale);if(renderer.domElement.width!==w||renderer.domElement.height!==ht)renderer.setSize(w,ht,false);const period=catalog[name].periodMs;pose(reduce?0:(now%period)/period);render();parent.kbPaintFrame(name,renderer.domElement);return true};
   // Smoke test first frame before announcing readiness.
   selectEngine('Deadlift');pose(0);render();
