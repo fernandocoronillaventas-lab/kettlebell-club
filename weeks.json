@@ -1,1 +1,418 @@
-[]
+[
+  {
+    "id": "2026-12-14",
+    "label": "Semana 02 · 14 al 18 de diciembre de 2026",
+    "days": [
+      {
+        "day": "Lunes",
+        "date": 14,
+        "name": "Full body · Strength EMOM",
+        "goal": "Fuerza de cuerpo completo; solo tras valoración de la molestia abdominal si persiste. Bloque A prioritario.",
+        "rpe": "7 en A; 6 en B/C",
+        "transition": 60,
+        "blocks": [
+          {
+            "label": "A · PRINCIPAL · EMOM de fuerza",
+            "mode": "emom",
+            "work": 60,
+            "rest": 0,
+            "rounds": 4,
+            "items": [
+              [
+                "Deadlift",
+                "6 reps con 2 KB si controlas"
+              ],
+              [
+                "Double row",
+                "6 reps estrictas"
+              ],
+              [
+                "Double front rack squat",
+                "4 reps; una KB si hace falta"
+              ]
+            ]
+          },
+          {
+            "label": "B · AMRAP técnico",
+            "mode": "amrap",
+            "work": 600,
+            "rest": 0,
+            "rounds": 1,
+            "items": [
+              [
+                "Reverse lunge",
+                "4 reps totales; 1 KB"
+              ],
+              [
+                "Push-up",
+                "6–8 reps"
+              ],
+              [
+                "Glute bridge",
+                "8 reps sin peso"
+              ]
+            ]
+          },
+          {
+            "label": "C · Core controlado",
+            "mode": "interval",
+            "work": 30,
+            "rest": 30,
+            "rounds": 2,
+            "items": [
+              [
+                "Dead bug",
+                "Lento y sin dolor; si no, descansa"
+              ],
+              [
+                "High plank",
+                "15–20 s; resto descanso. Omite si molesta"
+              ]
+            ]
+          }
+        ],
+        "total": 38
+      },
+      {
+        "day": "Martes",
+        "date": 15,
+        "name": "Lower body · Strength & balance",
+        "goal": "Piernas y glúteos. Dos KB solo con técnica estable. Sin saltos ni marcha. Si hay dolor, suspende.",
+        "rpe": "7 en A; 6 en B/C",
+        "transition": 60,
+        "blocks": [
+          {
+            "label": "A · PRINCIPAL · Complex de pierna",
+            "mode": "complex",
+            "work": 180,
+            "rest": 0,
+            "rounds": 4,
+            "items": [
+              [
+                "Romanian deadlift",
+                "6 reps con 2 KB si controlas"
+              ],
+              [
+                "Goblet squat",
+                "6 reps"
+              ],
+              [
+                "Reverse lunge",
+                "4 reps totales con 1 KB"
+              ]
+            ]
+          },
+          {
+            "label": "B · Unilateral y cadera",
+            "mode": "interval",
+            "work": 40,
+            "rest": 20,
+            "rounds": 3,
+            "items": [
+              [
+                "B-stance deadlift",
+                "6 reps derecha; descansa lo restante"
+              ],
+              [
+                "B-stance deadlift",
+                "6 reps izquierda; descansa lo restante"
+              ],
+              [
+                "Glute bridge",
+                "8–10 reps sin peso"
+              ]
+            ]
+          },
+          {
+            "label": "C · Estabilidad lateral",
+            "mode": "interval",
+            "work": 30,
+            "rest": 30,
+            "rounds": 2,
+            "items": [
+              [
+                "Suitcase hold",
+                "15–20 s derecha; solo tras valoración y sin dolor"
+              ],
+              [
+                "Suitcase hold",
+                "15–20 s izquierda; solo tras valoración y sin dolor"
+              ]
+            ]
+          }
+        ],
+        "total": 37
+      },
+      {
+        "day": "Miércoles",
+        "date": 16,
+        "name": "Upper body · Chest, back & arms",
+        "goal": "Fuerza de tren superior y bíceps. No busques fallo. Core solo si la molestia está valorada y resuelta.",
+        "rpe": "7–8 en A si recuperado; 6 en B/C",
+        "transition": 60,
+        "blocks": [
+          {
+            "label": "A · PRINCIPAL · Complex de fuerza",
+            "mode": "complex",
+            "work": 180,
+            "rest": 0,
+            "rounds": 4,
+            "items": [
+              [
+                "Double row",
+                "8 reps estrictas"
+              ],
+              [
+                "Double floor press",
+                "6 reps; usa una KB si hace falta"
+              ]
+            ]
+          },
+          {
+            "label": "B · EMOM · Brazos y pecho",
+            "mode": "emom",
+            "work": 60,
+            "rest": 0,
+            "rounds": 5,
+            "items": [
+              [
+                "Two-hand kettlebell curl",
+                "4–6 estrictas; solo con carga controlable, si no omite"
+              ],
+              [
+                "Close-grip push-up",
+                "5–8 reps; rodillas si hace falta"
+              ]
+            ]
+          },
+          {
+            "label": "C · Tabata técnico de core",
+            "mode": "tabata",
+            "work": 20,
+            "rest": 10,
+            "rounds": 4,
+            "items": [
+              [
+                "Bicycle crunch",
+                "Lento; solo tras valoración y sin dolor; si no descansa"
+              ],
+              [
+                "Dead bug",
+                "Alterna sin arquear; omite si molesta"
+              ]
+            ]
+          }
+        ],
+        "total": 38
+      },
+      {
+        "day": "Jueves",
+        "date": 17,
+        "name": "Full body · Control & endurance",
+        "goal": "Sesión de fuerza submáxima, sin competir con el reloj. Reduce carga si hay fatiga.",
+        "rpe": "6–7 en A; 5–6 en B/C",
+        "transition": 60,
+        "blocks": [
+          {
+            "label": "A · PRINCIPAL · EMOM submáximo",
+            "mode": "emom",
+            "work": 60,
+            "rest": 0,
+            "rounds": 4,
+            "items": [
+              [
+                "Double sumo deadlift",
+                "6 reps controladas"
+              ],
+              [
+                "Front rack squat",
+                "4 reps con 1 KB; alterna lado cada ronda"
+              ],
+              [
+                "Single arm row",
+                "5 reps por lado; 1 KB"
+              ]
+            ]
+          },
+          {
+            "label": "B · AMRAP de resistencia",
+            "mode": "amrap",
+            "work": 600,
+            "rest": 0,
+            "rounds": 1,
+            "items": [
+              [
+                "Lateral lunge",
+                "4 reps totales sin carga o 1 KB"
+              ],
+              [
+                "Glute bridge",
+                "8 reps sin peso"
+              ],
+              [
+                "Farmer hold",
+                "15 s; 1–2 KB solo tras valoración"
+              ]
+            ]
+          },
+          {
+            "label": "C · Core y control",
+            "mode": "interval",
+            "work": 30,
+            "rest": 30,
+            "rounds": 2,
+            "items": [
+              [
+                "Dead bug",
+                "Ritmo suave; omite si molesta"
+              ],
+              [
+                "Bird dog",
+                "Alterna despacio; omite si molesta"
+              ]
+            ]
+          }
+        ],
+        "total": 38
+      },
+      {
+        "day": "Viernes",
+        "date": 18,
+        "name": "HIIT · Kettlebell conditioning",
+        "goal": "Acondicionamiento sin impacto. Mantén técnica y esfuerzo moderado; no busques máximas repeticiones.",
+        "rpe": "7 en A; 6–7 en B/C",
+        "transition": 60,
+        "blocks": [
+          {
+            "label": "A · PRINCIPAL · Complex",
+            "mode": "complex",
+            "work": 180,
+            "rest": 0,
+            "rounds": 4,
+            "items": [
+              [
+                "Double sumo deadlift",
+                "6 reps con 2 KB si controlas"
+              ],
+              [
+                "Double floor press",
+                "5 reps; una KB si hace falta"
+              ],
+              [
+                "Goblet squat",
+                "5 reps"
+              ]
+            ]
+          },
+          {
+            "label": "B · HIIT sin impacto",
+            "mode": "interval",
+            "work": 40,
+            "rest": 20,
+            "rounds": 4,
+            "items": [
+              [
+                "Russian swing",
+                "8–10 reps con 1 KB solo tras valoración y sin dolor; si no descansa"
+              ],
+              [
+                "Wide push-up",
+                "6–8 reps; descansa el resto"
+              ],
+              [
+                "Goblet squat",
+                "5–6 reps; sin carga si hay fatiga"
+              ]
+            ]
+          },
+          {
+            "label": "C · Tabata de cierre técnico",
+            "mode": "tabata",
+            "work": 20,
+            "rest": 10,
+            "rounds": 4,
+            "items": [
+              [
+                "Glute bridge",
+                "Sin pesa; ritmo controlado"
+              ],
+              [
+                "High plank",
+                "10–20 s; omite si molesta"
+              ]
+            ]
+          }
+        ],
+        "total": 40
+      }
+    ],
+    "weekend": [
+      {
+        "day": "Sábado",
+        "run": {
+          "kmMin": 2,
+          "kmMax": 3,
+          "minutes": 25,
+          "cue": "Trote cómodo o alterna 2 min de trote y 1 min caminando. Mantén un ritmo que permita conversar."
+        },
+        "home": {
+          "name": "Circuito suave de fuerza",
+          "rounds": 2,
+          "work": 30,
+          "rest": 30,
+          "items": [
+            [
+              "Goblet squat",
+              "5–6 repeticiones"
+            ],
+            [
+              "Single arm row",
+              "4 por lado, con control"
+            ],
+            [
+              "Glute bridge",
+              "6–8 repeticiones"
+            ],
+            [
+              "Suitcase hold",
+              "15 s por lado"
+            ]
+          ]
+        },
+        "combo": "10–15 min de caminata/trote + una ronda del circuito, solo si te sientes recuperado.",
+        "recovery": "Camina 15–25 min o descansa."
+      },
+      {
+        "day": "Domingo",
+        "run": {
+          "kmMin": 1.5,
+          "kmMax": 2,
+          "minutes": 20,
+          "cue": "Caminata rápida o trote muy suave, sin buscar velocidad."
+        },
+        "home": {
+          "name": "Activación ligera",
+          "rounds": 2,
+          "work": 30,
+          "rest": 30,
+          "items": [
+            [
+              "Glute bridge",
+              "6 repeticiones"
+            ],
+            [
+              "Goblet squat",
+              "4–5 repeticiones"
+            ],
+            [
+              "Suitcase hold",
+              "15 s por lado"
+            ]
+          ]
+        },
+        "combo": "No es necesario combinar hoy; reserva energía para el lunes.",
+        "recovery": "10–15 min de movilidad suave o descanso completo."
+      }
+    ]
+  }
+]

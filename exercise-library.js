@@ -1008,9 +1008,9 @@ window.KB_LIBRARY = {
       "grip": "sin pesa",
       "level": "intermedio",
       "periodMs": 6500,
-      "status": "draft",
-      "quality": "visual-review-pending",
-      "source": "Perfil específico con medición de distancia articular codo–rodilla; revisión visual pendiente",
+      "status": "active",
+      "quality": "user-reviewed",
+      "source": "Animación revisada por el usuario en V660; uso condicionado a tolerancia y valoración de molestias",
       "variantOf": "High plank",
       "coreRank": 3
     },
