@@ -993,7 +993,7 @@ window.KB_LIBRARY = {
       "es": "Abdominal bicicleta",
       "name": "Abdominal bicicleta",
       "eq": "Sin pesa",
-      "cue": "Alterna hombro y rodilla contrarios mientras extiendes la otra pierna. Detente si hay dolor.",
+      "cue": "Eleva los omóplatos, acerca hombro y codo hacia la rodilla contraria mientras extiendes la otra pierna. Manos detrás de la cabeza sin tirar del cuello; no fuerces el contacto. Mantén la pelvis estable. Detente si hay dolor.",
       "p": [
         "bicycle",
         0,
@@ -1010,7 +1010,7 @@ window.KB_LIBRARY = {
       "periodMs": 6500,
       "status": "draft",
       "quality": "visual-review-pending",
-      "source": "Animación articulada · revisión visual pendiente",
+      "source": "Perfil específico con medición de distancia articular codo–rodilla; revisión visual pendiente",
       "variantOf": "High plank",
       "coreRank": 3
     },

@@ -1,7 +1,7 @@
 <!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#101b1b"><title>Kettlebell Club · Anatomía 3D 1.2</title>
 <style>
 *{box-sizing:border-box}body{margin:0;background:#101b1b;color:#f2f7f4;font:16px/1.5 -apple-system,BlinkMacSystemFont,Arial,sans-serif}main{max-width:720px;margin:auto;padding:22px 16px 50px}a{color:#d9f29a}header{display:flex;justify-content:space-between;align-items:center;gap:12px}small,p{color:#a9bfba}h1{font-size:36px;letter-spacing:-.05em;margin:15px 0 4px}h2{font-size:19px;margin:12px 0}section{background:#1b2a29;border:1px solid #344643;border-radius:18px;padding:13px;margin:14px 0}.stage{position:relative;overflow:hidden;background:#e8efed;border-radius:14px;aspect-ratio:4/5;max-height:560px;touch-action:none}.stage canvas{display:block;width:100%;height:100%}.stage label{position:absolute;top:12px;left:12px;color:#425651;font-size:10px;font-weight:800;letter-spacing:.08em;pointer-events:none}.status{font-size:13px}.row{display:flex;gap:8px;margin:10px 0}.row>*{flex:1;min-width:0}button,select{border:1px solid #425651;border-radius:11px;background:#142220;color:#f2f7f4;min-height:44px;padding:8px;font:inherit}button:disabled,select:disabled,input:disabled{opacity:.45}.primary{background:#d9f29a;color:#142220;font-weight:800}input[type=range]{width:100%;accent-color:#d9f29a}label{font-size:13px;color:#a9bfba;display:block}select{display:block;width:100%}.legend{display:flex;flex-wrap:wrap;gap:12px;font-size:12px;color:#a9bfba}.dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:5px}.error{color:#ffbe96}.credit{font-size:12px;color:#a9bfba}
-body.preview,body.detail{background:#e8efed}body.preview main{padding:0;max-width:none;height:100vh}body.preview header,body.preview h1,body.preview h1+p,body.preview section:not(:first-of-type),body.preview section:first-of-type>*:not(.stage):not(.status),body.preview .stage label{display:none}body.preview section:first-of-type{padding:0;margin:0;border:0;border-radius:0;background:#e8efed;height:100vh}body.preview .stage{width:100%;height:100%;max-height:none;aspect-ratio:auto;border-radius:0}body.preview .status{position:absolute;bottom:0;left:0;right:0;margin:0;padding:4px;background:#e8efed;color:#425651;font-size:9px;text-align:center}body.preview .status.ready{display:none}body.detail{background:#101b1b}body.detail main{padding:0 3px 12px}body.detail header,body.detail h1,body.detail h1+p,body.detail section:not(:first-of-type){display:none}body.detail section:first-of-type{margin:0;padding:6px}body.detail .stage{max-height:45vh}body.detail .stage label{display:block}body:not(.preview):not(.detail) .stage{margin:12px auto;width:min(100%,448px)}body:not(.preview):not(.detail) .stage canvas{width:100%;height:100%}#gripChoice[hidden],[hidden]{display:none!important}</style>
+body.preview,body.detail{background:#e8efed}body.preview main{padding:0;max-width:none;height:100vh}body.preview header,body.preview h1,body.preview h1+p,body.preview section:not(:first-of-type),body.preview section:first-of-type>*:not(.stage):not(.status),body.preview .stage label{display:none}body.preview section:first-of-type{padding:0;margin:0;border:0;border-radius:0;background:#e8efed;height:100vh}body.preview .stage{width:100%;height:100%;max-height:none;aspect-ratio:auto;border-radius:0}body.preview .status{position:absolute;bottom:0;left:0;right:0;margin:0;padding:4px;background:#e8efed;color:#425651;font-size:9px;text-align:center}body.preview .status.ready{display:none}body.detail{background:#101b1b}body.detail main{padding:0 3px 12px}body.detail header,body.detail h1,body.detail h1+p,body.detail section:not(:first-of-type){display:none}body.detail section:first-of-type{margin:0;padding:6px}body.detail .stage{width:100%;height:clamp(210px,52vh,420px);max-height:none;aspect-ratio:auto;margin:8px auto 12px}body.detail .stage label{display:block}body:not(.preview):not(.detail) .stage{margin:12px auto;width:min(100%,448px)}body:not(.preview):not(.detail) .stage canvas{width:100%;height:100%}#gripChoice[hidden],[hidden]{display:none!important}</style>
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.169.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.169.0/examples/jsm/"}}</script></head>
 <body><main><header><strong style="font-size:12px;letter-spacing:.12em;color:#d9f29a">KETTLEBELL CLUB / ANATOMÍA 3D</strong><a href="./anatomia.html?v=56">Volver a rutina</a></header><h1>Deadlift</h1><p>2 pesas · prototipo con malla anatómica y esqueleto articulado</p>
 <section><label>Ejercicio · biblioteca completa<select id="pilot"><option value="Deadlift">Peso muerto</option><option value="Goblet squat">Sentadilla goblet</option><option value="Clean">Clean</option><option value="Russian swing">Swing ruso</option><option value="Push-up">Flexiones</option></select></label><label id="gripChoice" hidden>Tipo de agarre<select id="gripVariant"><option value="body">Bola · palmas envolventes</option><option value="horns">Laterales del asa</option></select></label><p id="gripInfo" class="status"></p><div class="stage" id="stage"><label>ANATOMÍA 3D · 1.2</label></div><p class="status" id="status" role="status">Preparando el visor 3D. La primera carga requiere conexión.</p>
@@ -1005,7 +1005,7 @@ window.KB_LIBRARY = {
       "es": "Abdominal bicicleta",
       "name": "Abdominal bicicleta",
       "eq": "Sin pesa",
-      "cue": "Alterna hombro y rodilla contrarios mientras extiendes la otra pierna. Detente si hay dolor.",
+      "cue": "Eleva los omóplatos, acerca hombro y codo hacia la rodilla contraria mientras extiendes la otra pierna. Manos detrás de la cabeza sin tirar del cuello; no fuerces el contacto. Mantén la pelvis estable. Detente si hay dolor.",
       "p": [
         "bicycle",
         0,
@@ -1022,7 +1022,7 @@ window.KB_LIBRARY = {
       "periodMs": 6500,
       "status": "draft",
       "quality": "visual-review-pending",
-      "source": "Animación articulada · revisión visual pendiente",
+      "source": "Perfil específico con medición de distancia articular codo–rodilla; revisión visual pendiente",
       "variantOf": "High plank",
       "coreRank": 3
     },
@@ -1201,7 +1201,7 @@ async function run(){
  const {movementProfile,PATTERNS,fitPlantedLegs,groundOffset,createAutoFrame}=await import('./prop-biomechanics.js?v=1');
  const {createRetargeter,solveLimb}=await import('./mocap-retarget.js?v=23');
  const stage=$('stage'), scene=new THREE.Scene(), renderer=new THREE.WebGLRenderer({antialias:true,alpha:true});
- renderer.setPixelRatio(Math.min(devicePixelRatio,embed==='engine'?1:embed==='preview'?1.25:2));renderer.setClearColor(0xe8efed,1);renderer.outputColorSpace=THREE.SRGBColorSpace;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.05;stage.prepend(renderer.domElement);
+ renderer.setPixelRatio(embed==='engine'?1:embed==='detail'?Math.min(2.5,Math.max(1.75,devicePixelRatio)):Math.min(devicePixelRatio,embed==='preview'?1.5:2));renderer.setClearColor(0xe8efed,1);renderer.outputColorSpace=THREE.SRGBColorSpace;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.05;stage.prepend(renderer.domElement);
  const camera=new THREE.OrthographicCamera(-1,1,1,-1,.01,20);
  scene.add(new THREE.HemisphereLight(0xffffff,0x84988e,1.45));const key=new THREE.DirectionalLight(0xfff7ee,2.65);key.position.set(3,5,4);scene.add(key);const rim=new THREE.DirectionalLight(0xcce0ff,1.15);rim.position.set(-3,2,-4);scene.add(rim);const fill=new THREE.DirectionalLight(0xffffff,.65);fill.position.set(-4,2,3);scene.add(fill);
  const ground=new THREE.Mesh(new THREE.CircleGeometry(.72,64),new THREE.MeshBasicMaterial({color:0xc6d4cf}));ground.rotation.x=-Math.PI/2;ground.position.y=.001;scene.add(ground);const shadowTexture=(()=>{const c=document.createElement('canvas');c.width=c.height=128;const ctx=c.getContext('2d');const g=ctx.createRadialGradient(64,64,4,64,64,62);g.addColorStop(0,'rgba(38,58,51,.25)');g.addColorStop(.55,'rgba(38,58,51,.12)');g.addColorStop(1,'rgba(38,58,51,0)');ctx.fillStyle=g;ctx.fillRect(0,0,128,128);return new THREE.CanvasTexture(c)})();const contactShadow=new THREE.Mesh(new THREE.PlaneGeometry(1.35,1.35),new THREE.MeshBasicMaterial({map:shadowTexture,transparent:true,depthWrite:false}));contactShadow.rotation.x=-Math.PI/2;contactShadow.position.y=.003;scene.add(contactShadow);
@@ -1240,7 +1240,7 @@ async function run(){
  const isMaster=kind.startsWith('master-');
  const compatibleDumbbell=['hold','row'].includes(kind)&&count>0;
  const propType=!embed&&compatibleDumbbell&&params.get('prop')==='dumbbell'?'dumbbell':'kettlebell';
- const bells={L:props.create(propType),R:props.create(propType)};let phase=0,playing=!matchMedia('(prefers-reduced-motion: reduce)').matches,angle=38,last=performance.now();
+ const bells={L:props.create(propType),R:props.create(propType)};let phase=0,playing=!matchMedia('(prefers-reduced-motion: reduce)').matches,angle=kind==='bicycle'?68:38,last=performance.now();
  const smooth=x=>{x=Math.max(0,Math.min(1,x));return x*x*(3-2*x)};
  const mix=(a,b,t)=>a+(b-a)*t;
  function sampleCurve(t,frames){const secant=i=>(frames[i+1][1]-frames[i][1])/(frames[i+1][0]-frames[i][0]);const slope=i=>{if(i===0||i===frames.length-1)return 0;const a=secant(i-1),b=secant(i);if(a*b<=0)return 0;const h0=frames[i][0]-frames[i-1][0],h1=frames[i+1][0]-frames[i][0],w1=2*h1+h0,w2=h1+2*h0;return (w1+w2)/(w1/a+w2/b)};for(let i=1;i<frames.length;i++)if(t<=frames[i][0]){const [x0,y0]=frames[i-1],[x1,y1]=frames[i],h=x1-x0,u=Math.max(0,Math.min(1,(t-x0)/h)),u2=u*u,u3=u2*u;return (2*u3-3*u2+1)*y0+(u3-2*u2+u)*h*slope(i-1)+(-2*u3+3*u2)*y1+(u3-u2)*h*slope(i)}return frames.at(-1)[1]}
@@ -1747,7 +1747,85 @@ function raiseMarchLeg(side,lift){
   const freeDir=v(0,1,0),freeLength=world(get('upperarm.'+higher)).distanceTo(world(get('forearm.'+higher)))+world(get('forearm.'+higher)).distanceTo(world(upperHand));armIK(higher,upperSh.clone().addScaledVector(freeDir,freeLength-.008),front);if(upperFinger)aim(upperHand,upperFinger,freeDir);alignGrip(higher,front);
   bells.L.visible=bells.R.visible=false;ground.scale.setScalar(1.85);contactShadow.scale.setScalar(1.75);ground.visible=true;contactShadow.visible=true;gltf.scene.updateMatrixWorld(true);skin.skeleton.update();
  }
+
+ // Bicycle crunch: independent movement profile with knee/elbow proximity
+ // measured on the actual skeleton, not on an illustration or fixed coordinates.
+ let bicycleReport=null;
+ function bicycleCrunchPose(t){
+  supportReport=null;
+  rest.forEach(({b,p,q})=>{b.position.copy(p);b.quaternion.copy(q)});gltf.scene.updateMatrixWorld(true);
+  const sides=['L','R'],mid=(a,b)=>world(get(a)).add(world(get(b))).multiplyScalar(.5);
+  const shoulders=()=>mid('upperarm.L','upperarm.R'),hips=()=>mid('thigh.L','thigh.R');
+  const rotate=(b,axis,angle)=>{setWorldQ(b,new THREE.Quaternion().setFromAxisAngle(axis,angle).multiply(wq(b)));gltf.scene.updateMatrixWorld(true)};
+  const axis0=shoulders().sub(hips()).normalize();
+  setWorldQ(pelvis,new THREE.Quaternion().setFromUnitVectors(axis0,v(0,0,-1)).multiply(wq(pelvis)));gltf.scene.updateMatrixWorld(true);
+  pelvis.position.add(v(0,.125,.12).sub(hips()).applyQuaternion(pelvis.parent.getWorldQuaternion(new THREE.Quaternion()).invert()));gltf.scene.updateMatrixWorld(true);
+  // Smooth alternating hip flexion; one leg nearly straight at each end.
+  const wave=Math.sin(2*Math.PI*t),l=.5+.5*wave,r=1-l;
+  const smoothPhase=x=>x*x*(3-2*x);
+  const weights={L:smoothPhase(l),R:smoothPhase(r)};
+  for(const s of sides){
+   const w=weights[s],thigh=get('thigh.'+s),shin=get('shin.'+s),foot=get('foot.'+s);
+   const hipAngle=.10+2.00*w,shinAngle=.075-.07*w;
+   aim(thigh,shin,v(0,Math.sin(hipAngle),Math.cos(hipAngle)));gltf.scene.updateMatrixWorld(true);
+   aim(shin,foot,v(0,Math.sin(shinAngle),Math.cos(shinAngle)));gltf.scene.updateMatrixWorld(true);
+   neutralCoreFoot(s,.08);gltf.scene.updateMatrixWorld(true);
+  }
+  // Identify the true common thoracic chain from the skeleton hierarchy.
+  const ancestry=b=>{const a=[];for(;b&&b!==pelvis;b=b.parent)if(b.isBone)a.push(b);return a};
+  const rightAnc=new Set(ancestry(get('upperarm.R')));
+  const common=ancestry(get('upperarm.L')).filter(b=>rightAnc.has(b)).reverse();
+  const named=common.filter(b=>/spine|chest|thorax|lumbar|thoracic/i.test(b.name));
+  const chain=named.length?named:common;
+  if(!chain.length)throw Error('Cadena torácica no encontrada para Bicycle crunch');
+  const resetUpper=()=>{
+   for(const {b,q} of rest)if(chain.includes(b)||/upperarm|forearm|hand|thumb|index|middle|ring|pinky|clavicle|shoulder|neck|head/i.test(b.name))b.quaternion.copy(q);
+   gltf.scene.updateMatrixWorld(true);
+  };
+  const headBone=[...bones.values()].find(b=>/^head$/i.test(b.name))||[...bones.values()].find(b=>/head/i.test(b.name));
+  const activeKnee=wave>=0?'L':'R',activeElbow=activeKnee==='L'?'R':'L';
+  const strength=Math.abs(wave);
+  function candidate(pitch,twist){
+   resetUpper();
+   // Distribute flexion and axial rotation toward the upper spine, keeping pelvis planted.
+   const n=chain.length,den=n*(n+1)/2;
+   for(let i=0;i<n;i++){
+    const w=(i+1)/den;
+    rotate(chain[i],v(1,0,0),pitch*w);
+    rotate(chain[i],shoulders().sub(hips()).normalize(),twist*w);
+   }
+   const center=shoulders(),long=center.clone().sub(hips()).normalize();
+   const across=world(get('upperarm.L')).sub(world(get('upperarm.R'))).normalize();
+   const front=new THREE.Vector3().crossVectors(across,long).normalize();if(front.y<0)front.negate();
+   const head=headBone?world(headBone):center.clone().addScaledVector(long,.20);
+   for(const s of sides){
+    const sign=s==='L'?1:-1,op=s==='L'?'R':'L',sh=world(get('upperarm.'+s)),hand=get('hand.'+s),finger=digit(s,'middle','01');
+    // Each hand has a separate target beside the back of the skull; no hand crosses the face.
+    const wrist=head.clone().addScaledVector(across,sign*.105).addScaledVector(front,-.035).addScaledVector(long,.015);
+    const open=across.clone().multiplyScalar(sign).addScaledVector(front,.14);
+    const knee=world(get('shin.'+op)),toward=knee.clone().sub(sh).normalize();
+    // Guide the opposite elbow toward the active knee without moving the hand off the head.
+    const pole=open.lerp(toward,.80*weights[op]).normalize();
+    armIK(s,wrist,pole);
+    if(finger)aim(hand,finger,long.clone().addScaledVector(across,-sign*.45).normalize());
+    alignGrip(s,across.clone().multiplyScalar(-sign));gltf.scene.updateMatrixWorld(true);
+   }
+   const distance=world(get('forearm.'+activeElbow)).distanceTo(world(get('shin.'+activeKnee)));
+   return Number.isFinite(distance)?distance:Infinity;
+  }
+  // Compare bounded thoracic rotations against the opposite-knee target; no stretching bones.
+  const pitch=.65+.22*strength,rotation=.70*strength;
+  const candidates=[{p:pitch,q:rotation},{p:pitch,q:-rotation}];
+  if(strength>.45)candidates.push({p:pitch+.13*strength,q:rotation*1.13},{p:pitch+.13*strength,q:-rotation*1.13});
+  let best=candidates[0],score=Infinity;
+  for(const a of candidates){const d=candidate(a.p,a.q),s=d+.025*Math.max(0,a.p-pitch);if(s<score){score=s;best=a}}
+  const distance=candidate(best.p,best.q);
+  bicycleReport={side:activeElbow+'–'+activeKnee,cm:distance*100,pitch:best.p*180/Math.PI,twist:best.q*180/Math.PI};
+  bells.L.visible=bells.R.visible=false;ground.scale.setScalar(1.65);contactShadow.scale.setScalar(1.45);
+  ground.visible=true;contactShadow.visible=true;gltf.scene.updateMatrixWorld(true);skin.skeleton.update();
+ }
 function poseBase(t){
+ if(kind==='bicycle')return bicycleCrunchPose(t);
  if(kind==='sidePlank')return sidePlankPose();
  if(newCoreKinds.includes(kind))return libraryCorePose(t,kind);
  if(coreKinds.includes(kind))return corePose(t,kind);
@@ -2007,9 +2085,9 @@ function posePattern(t,kind,marching,variant){
  };
  function resize(){const w=stage.clientWidth,h=stage.clientHeight;renderer.setSize(w,h,false);const aspect=w/Math.max(h,1),floorView=['bridge','floor','push','master-burpee',...coreKinds,...newCoreKinds].includes(kind),half=floorView?Math.max(.82,1.20/Math.max(aspect,.1)):Math.max(isMaster?1.22:1.04,(kind==='lateral'?.88:isMaster?.84:.66)/Math.max(aspect,.1));camera.left=-half*aspect;camera.right=half*aspect;camera.top=half;camera.bottom=-half;camera.updateProjectionMatrix()}
  
- function render(){const a=angle*Math.PI/180;if(masterRig){camera.position.set(3.5*Math.sin(a),kind==='master-burpee'?1.65:1.2,3.5*Math.cos(a));camera.lookAt(0,.85,0);if($('autoFrame').checked)autoCamera.fit();renderer.render(scene,camera);return}const floorView=['bridge','floor','push'].includes(poseKind())||coreKinds.includes(kind)||newCoreKinds.includes(kind);camera.position.set(3.5*Math.sin(a),floorView?1.8:1.0,3.5*Math.cos(a));camera.lookAt(0,floorView?.30:.85,poseKind()==='push'?-.08:0);if($('autoFrame').checked)autoCamera.fit();renderer.render(scene,camera)}
+ function render(){const a=angle*Math.PI/180;if(masterRig){camera.position.set(3.5*Math.sin(a),kind==='master-burpee'?1.65:1.2,3.5*Math.cos(a));camera.lookAt(0,.85,0);if($('autoFrame').checked)autoCamera.fit();renderer.render(scene,camera);return}const floorView=['bridge','floor','push'].includes(poseKind())||coreKinds.includes(kind)||newCoreKinds.includes(kind);camera.position.set(3.5*Math.sin(a),floorView?(kind==='bicycle'?2.3:1.8):1.0,3.5*Math.cos(a));camera.lookAt(0,floorView?.30:.85,poseKind()==='push'?-.08:0);if($('autoFrame').checked)autoCamera.fit();renderer.render(scene,camera)}
  let lastSnapshot=-Infinity;function snapshot(now){if(embed!=='preview'||parent===window||now-lastSnapshot<1800)return;lastSnapshot=now;try{const c=document.createElement('canvas');c.width=240;c.height=Math.max(1,Math.round(240*renderer.domElement.height/renderer.domElement.width));c.getContext('2d').drawImage(renderer.domElement,0,0,c.width,c.height);parent.postMessage({type:'kb-preview',image:c.toDataURL('image/webp',.78)},location.origin)}catch{}}
- let lastMetrics=0;function updateMetrics(now){if(embed||scanRunning||now-lastMetrics<250)return;lastMetrics=now;$('bioMetrics').textContent=supportReport?'Patrón: '+supportReport.family+' · diferencia de tobillos respecto a objetivos '+(supportReport.ankleError*100).toFixed(1)+' cm · ajuste pelvis '+(supportReport.rootShift*100).toFixed(1)+' cm':isMaster?'Movimiento maestro 2.3 sin modificaciones':bioEnabled()?'Patrón especializado conservado · '+(kind==='push'?'ajuste de muñecas activo':'sin ajuste de apoyos adicional'):'Comparación: biomecánica 1.1';if(masterRig){$('propMetrics').textContent=masterFrame?.phase?'Fase: '+masterFrame.phase+' · error IK aproximado '+(masterFrame.ikError*100).toFixed(1)+' cm':'Motor maestro 2.3 · captura real adaptada';return}const groups=objectGroups();if(!groups.length){$('propMetrics').textContent='Sin instrumento';return}report=contactLab.inspect(groups,kind);const cm=x=>x===null?'N/D':(x*100).toFixed(1)+' cm';const alerts=[...new Set(report.hits.filter(h=>!h.intended).map(h=>h.label))];$('propMetrics').textContent='Separación máxima mano–objetivo: '+cm(report.maxGap)+' · altura inferior: '+cm(report.ground)+' · '+(alerts.length?'Revisar proximidad: '+alerts.join(', '):'Sin alertas en proxies evaluados')+' · no es validación biomecánica.'}
+ let lastMetrics=0;function updateMetrics(now){if(embed||scanRunning||now-lastMetrics<250)return;lastMetrics=now;$('bioMetrics').textContent=kind==='bicycle'&&bicycleReport?'Distancia articular codo–rodilla: '+bicycleReport.cm.toFixed(1)+' cm · '+bicycleReport.side+' · no equivale a contacto de superficies':supportReport?'Patrón: '+supportReport.family+' · diferencia de tobillos respecto a objetivos '+(supportReport.ankleError*100).toFixed(1)+' cm · ajuste pelvis '+(supportReport.rootShift*100).toFixed(1)+' cm':isMaster?'Movimiento maestro 2.3 sin modificaciones':bioEnabled()?'Patrón especializado conservado · '+(kind==='push'?'ajuste de muñecas activo':'sin ajuste de apoyos adicional'):'Comparación: biomecánica 1.1';if(masterRig){$('propMetrics').textContent=masterFrame?.phase?'Fase: '+masterFrame.phase+' · error IK aproximado '+(masterFrame.ikError*100).toFixed(1)+' cm':'Motor maestro 2.3 · captura real adaptada';return}const groups=objectGroups();if(!groups.length){$('propMetrics').textContent='Sin instrumento';return}report=contactLab.inspect(groups,kind);const cm=x=>x===null?'N/D':(x*100).toFixed(1)+' cm';const alerts=[...new Set(report.hits.filter(h=>!h.intended).map(h=>h.label))];$('propMetrics').textContent='Separación máxima mano–objetivo: '+cm(report.maxGap)+' · altura inferior: '+cm(report.ground)+' · '+(alerts.length?'Revisar proximidad: '+alerts.join(', '):'Sin alertas en proxies evaluados')+' · no es validación biomecánica.'}
  function frame(now){const dt=Math.max(0,Math.min(.10,(now-last)/1000));last=now;if(playing){phase=(phase+dt*Number($('speed').value)/(exercise.periodMs/1000))%1;$('phase').value=Math.round(phase*1000);pose(phase)}render();updateMetrics(now);snapshot(now);requestAnimationFrame(frame)}
  if(embed==='engine'){
   stage.style.cssText='width:220px;height:260px;max-height:none;aspect-ratio:auto';renderer.setPixelRatio(1);renderer.setSize(220,260,false);
@@ -2024,7 +2102,7 @@ function posePattern(t,kind,marching,variant){
  document.querySelectorAll('button,select,input').forEach(e=>e.disabled=false);updateGripControl();
  $('play').textContent=playing?'Pausar':'Reproducir';$('play').onclick=()=>{playing=!playing;$('play').textContent=playing?'Pausar':'Reproducir'};$('reset').onclick=()=>{phase=0;pose(0);$('phase').value=0};$('zoom').oninput=()=>{camera.zoom=$('autoFrame').checked?Math.min(1,Number($('zoom').value)):Number($('zoom').value);camera.updateProjectionMatrix()};
  $('phase').oninput=()=>{playing=false;$('play').textContent='Reproducir';phase=Number($('phase').value)/1000;pose(phase)};
- $('angle').oninput=()=>angle=Number($('angle').value);document.querySelectorAll('[data-angle]').forEach(b=>b.onclick=()=>{$('angle').value=b.dataset.angle;angle=Number(b.dataset.angle)});
+ $('angle').value=angle;$('angle').oninput=()=>angle=Number($('angle').value);document.querySelectorAll('[data-angle]').forEach(b=>b.onclick=()=>{$('angle').value=b.dataset.angle;angle=Number(b.dataset.angle)});
  let drag=null;stage.addEventListener('pointerdown',e=>{drag=e.clientX;stage.setPointerCapture(e.pointerId)});stage.addEventListener('pointermove',e=>{if(drag===null)return;angle=((angle+(e.clientX-drag)*.65+540)%360)-180;drag=e.clientX;$('angle').value=angle});stage.addEventListener('pointerup',()=>drag=null);stage.addEventListener('pointercancel',()=>drag=null);
  if(kind==='press'){const controls=document.createElement('div');controls.className='row';controls.style.flexWrap='wrap';for(const [label,t] of [['Inicio',0],['Clean / rack',.32],['Estabilización',.43],['Press vertical',.69],['Retorno al rack',.86]]){const btn=document.createElement('button');btn.textContent=label;btn.style.flex='1 1 120px';btn.onclick=()=>{playing=false;phase=t;$('phase').value=Math.round(t*1000);pose(t);$('play').textContent='Reproducir';render()};controls.append(btn)}stage.after(controls)}
  if(kind==='push'){const controls=document.createElement('div');controls.className='row';for(const [label,t] of [['Extensión',0],['Descenso',.25],['Posición inferior',.5]]){const btn=document.createElement('button');btn.textContent=label;btn.onclick=()=>{playing=false;phase=t;$('phase').value=Math.round(t*1000);pose(t);$('play').textContent='Reproducir';render()};controls.append(btn)}stage.after(controls)}
