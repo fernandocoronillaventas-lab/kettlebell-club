@@ -1118,7 +1118,7 @@ window.KB_LIBRARY = {
       "es": "Abdominal corto con pesa",
       "name": "Abdominal corto con pesa",
       "eq": "1 pesa ligera",
-      "cue": "Sujeta una pesa ligera al pecho, eleva omóplatos y baja lentamente. No uses 45 lb si no controlas la carga. Detente si hay dolor.",
+      "cue": "Boca arriba con pies apoyados y rodillas flexionadas. Sujeta una pesa ligera por ambos cuernos cerca del esternón. Eleva los omóplatos acercando costillas a pelvis sin levantar la zona lumbar ni tirar del cuello; baja despacio.",
       "p": [
         "kbCrunch",
         1,
@@ -1130,12 +1130,12 @@ window.KB_LIBRARY = {
       "coreLibrary": true,
       "coreEquipment": 1,
       "coreLevel": "intermedio",
-      "grip": "Ambas manos por los cuernos",
+      "grip": "Dos manos por los cuernos del asa",
       "level": "intermedio",
       "periodMs": 4500,
       "status": "draft",
       "quality": "visual-review-pending",
-      "source": "Animación articulada · revisión visual pendiente",
+      "source": "Perfil específico con objetivos de agarre bilateral y pies fijos; revisión visual pendiente",
       "variantOf": "High plank",
       "coreRank": 5
     },
@@ -1143,7 +1143,7 @@ window.KB_LIBRARY = {
       "es": "Giro ruso con pesa",
       "name": "Giro ruso con pesa",
       "eq": "1 pesa ligera",
-      "cue": "Sentado, sujeta carga ligera cerca del pecho y gira el tórax sin forzar. No uses 45 lb si no controlas la carga. Detente si hay dolor.",
+      "cue": "Sentado con pies apoyados, inclina el tronco ligeramente hacia atrás. Sostén una pesa ligera con las dos manos cerca del pecho. Rota el tórax de forma controlada a cada lado, con pelvis estable y sin forzar la zona lumbar.",
       "p": [
         "kbRussian",
         1,
@@ -1155,12 +1155,12 @@ window.KB_LIBRARY = {
       "coreLibrary": true,
       "coreEquipment": 1,
       "coreLevel": "intermedio",
-      "grip": "Ambas manos por los cuernos",
+      "grip": "Dos manos por los cuernos del asa",
       "level": "intermedio",
-      "periodMs": 4500,
+      "periodMs": 6000,
       "status": "draft",
       "quality": "visual-review-pending",
-      "source": "Animación articulada · revisión visual pendiente",
+      "source": "Perfil específico con objetivos de agarre bilateral y pies fijos; revisión visual pendiente",
       "variantOf": "High plank",
       "coreRank": 8
     }

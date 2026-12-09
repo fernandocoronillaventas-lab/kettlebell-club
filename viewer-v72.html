@@ -1130,7 +1130,7 @@ window.KB_LIBRARY = {
       "es": "Abdominal corto con pesa",
       "name": "Abdominal corto con pesa",
       "eq": "1 pesa ligera",
-      "cue": "Sujeta una pesa ligera al pecho, eleva omóplatos y baja lentamente. No uses 45 lb si no controlas la carga. Detente si hay dolor.",
+      "cue": "Boca arriba con pies apoyados y rodillas flexionadas. Sujeta una pesa ligera por ambos cuernos cerca del esternón. Eleva los omóplatos acercando costillas a pelvis sin levantar la zona lumbar ni tirar del cuello; baja despacio.",
       "p": [
         "kbCrunch",
         1,
@@ -1142,12 +1142,12 @@ window.KB_LIBRARY = {
       "coreLibrary": true,
       "coreEquipment": 1,
       "coreLevel": "intermedio",
-      "grip": "Ambas manos por los cuernos",
+      "grip": "Dos manos por los cuernos del asa",
       "level": "intermedio",
       "periodMs": 4500,
       "status": "draft",
       "quality": "visual-review-pending",
-      "source": "Animación articulada · revisión visual pendiente",
+      "source": "Perfil específico con objetivos de agarre bilateral y pies fijos; revisión visual pendiente",
       "variantOf": "High plank",
       "coreRank": 5
     },
@@ -1155,7 +1155,7 @@ window.KB_LIBRARY = {
       "es": "Giro ruso con pesa",
       "name": "Giro ruso con pesa",
       "eq": "1 pesa ligera",
-      "cue": "Sentado, sujeta carga ligera cerca del pecho y gira el tórax sin forzar. No uses 45 lb si no controlas la carga. Detente si hay dolor.",
+      "cue": "Sentado con pies apoyados, inclina el tronco ligeramente hacia atrás. Sostén una pesa ligera con las dos manos cerca del pecho. Rota el tórax de forma controlada a cada lado, con pelvis estable y sin forzar la zona lumbar.",
       "p": [
         "kbRussian",
         1,
@@ -1167,12 +1167,12 @@ window.KB_LIBRARY = {
       "coreLibrary": true,
       "coreEquipment": 1,
       "coreLevel": "intermedio",
-      "grip": "Ambas manos por los cuernos",
+      "grip": "Dos manos por los cuernos del asa",
       "level": "intermedio",
-      "periodMs": 4500,
+      "periodMs": 6000,
       "status": "draft",
       "quality": "visual-review-pending",
-      "source": "Animación articulada · revisión visual pendiente",
+      "source": "Perfil específico con objetivos de agarre bilateral y pies fijos; revisión visual pendiente",
       "variantOf": "High plank",
       "coreRank": 8
     }
@@ -1240,7 +1240,7 @@ async function run(){
  const isMaster=kind.startsWith('master-');
  const compatibleDumbbell=['hold','row'].includes(kind)&&count>0;
  const propType=!embed&&compatibleDumbbell&&params.get('prop')==='dumbbell'?'dumbbell':'kettlebell';
- const bells={L:props.create(propType),R:props.create(propType)};let phase=0,playing=!matchMedia('(prefers-reduced-motion: reduce)').matches,angle=kind==='bicycle'?68:38,last=performance.now();
+ const bells={L:props.create(propType),R:props.create(propType)};let phase=0,playing=!matchMedia('(prefers-reduced-motion: reduce)').matches,angle=kind==='bicycle'?68:kind==='kbCrunch'?75:kind==='kbRussian'?35:38,last=performance.now();
  const smooth=x=>{x=Math.max(0,Math.min(1,x));return x*x*(3-2*x)};
  const mix=(a,b,t)=>a+(b-a)*t;
  function sampleCurve(t,frames){const secant=i=>(frames[i+1][1]-frames[i][1])/(frames[i+1][0]-frames[i][0]);const slope=i=>{if(i===0||i===frames.length-1)return 0;const a=secant(i-1),b=secant(i);if(a*b<=0)return 0;const h0=frames[i][0]-frames[i-1][0],h1=frames[i+1][0]-frames[i][0],w1=2*h1+h0,w2=h1+2*h0;return (w1+w2)/(w1/a+w2/b)};for(let i=1;i<frames.length;i++)if(t<=frames[i][0]){const [x0,y0]=frames[i-1],[x1,y1]=frames[i],h=x1-x0,u=Math.max(0,Math.min(1,(t-x0)/h)),u2=u*u,u3=u2*u;return (2*u3-3*u2+1)*y0+(u3-2*u2+u)*h*slope(i-1)+(-2*u3+3*u2)*y1+(u3-u2)*h*slope(i)}return frames.at(-1)[1]}
@@ -1824,7 +1824,81 @@ function raiseMarchLeg(side,lift){
   bells.L.visible=bells.R.visible=false;ground.scale.setScalar(1.65);contactShadow.scale.setScalar(1.45);
   ground.visible=true;contactShadow.visible=true;gltf.scene.updateMatrixWorld(true);skin.skeleton.update();
  }
+
+ // Weighted abdominal exercises have independent support and trunk trajectories.
+ // All distances are expressed in the model's original world units (metres).
+ let weightedCoreReport=null;
+ function weightedCorePose(t,k){
+  supportReport=null;
+  rest.forEach(({b,p,q})=>{b.position.copy(p);b.quaternion.copy(q)});gltf.scene.updateMatrixWorld(true);
+  const twistMode=k==='kbRussian',sides=['L','R'];
+  const mid=(a,b)=>world(get(a)).add(world(get(b))).multiplyScalar(.5);
+  const shoulders=()=>mid('upperarm.L','upperarm.R'),hips=()=>mid('thigh.L','thigh.R');
+  const rotate=(b,axis,a)=>{setWorldQ(b,new THREE.Quaternion().setFromAxisAngle(axis,a).multiply(wq(b)));gltf.scene.updateMatrixWorld(true)};
+  const shift=d=>{pelvis.position.add(d.clone().applyQuaternion(pelvis.parent.getWorldQuaternion(new THREE.Quaternion()).invert()));gltf.scene.updateMatrixWorld(true)};
+  // Keep the crunch sacrum low; Russian twist starts seated on the pelvis.
+  const tilt=twistMode?.73:0;
+  const baseline=v(0,Math.sin(tilt),-Math.cos(tilt));
+  setWorldQ(pelvis,new THREE.Quaternion().setFromUnitVectors(shoulders().sub(hips()).normalize(),baseline).multiply(wq(pelvis)));
+  gltf.scene.updateMatrixWorld(true);shift(v(0,twistMode?.122:.125,.08).sub(hips()));
+  const rootHip=hips().clone();
+  // Fixed, symmetric ankle targets with each foot's own original orientation.
+  // Feet stay planted for every frame, rather than following the animated ribcage.
+  const targets={};
+  for(const s of sides){
+   const hip=world(get('thigh.'+s)),sign=s==='L'?1:-1;
+   const target=v(hip.x+sign*.025,feet[s].pos.y,rootHip.z+Math.min(.48,(feet[s].l1+feet[s].l2)*.65));
+   targets[s]=target.clone();leg(s,target,v(0,1,0),feet[s].q.clone());gltf.scene.updateMatrixWorld(true);
+  }
+  // Use common shoulder ancestors instead of assuming one particular spine name.
+  const ancestors=b=>{const a=[];for(;b&&b!==pelvis;b=b.parent)if(b.isBone)a.push(b);return a};
+  const other=new Set(ancestors(get('upperarm.R')));
+  const common=ancestors(get('upperarm.L')).filter(b=>other.has(b)).reverse();
+  const named=common.filter(b=>/spine|chest|thorax|lumbar|thoracic/i.test(b.name));
+  const chain=named.length?named:common;
+  if(!chain.length)throw Error('Cadena del torso no disponible');
+  const flex=twistMode?.34:.64*sampleCurve(t,[[0,0],[.12,0],[.44,1],[.57,1],[.88,0],[1,0]]);
+  const yaw=twistMode?.78*sampleCurve(t,[[0,0],[.23,1],[.28,1],[.50,0],[.73,-1],[.78,-1],[1,0]]):0;
+  const denom=chain.length*(chain.length+1)/2;
+  for(let i=0;i<chain.length;i++){
+   const w=(i+1)/denom;rotate(chain[i],v(1,0,0),flex*w);
+   if(twistMode)rotate(chain[i],shoulders().sub(hips()).normalize(),yaw*w);
+  }
+  const center=shoulders(),long=center.clone().sub(hips()).normalize();
+  const across=world(get('upperarm.L')).sub(world(get('upperarm.R'))).normalize();
+  const up=long.clone().addScaledVector(across,-long.dot(across)).normalize();
+  const front=new THREE.Vector3().crossVectors(across,up).normalize();
+  const chestFront=front.clone();if(chestFront.y<0)chestFront.negate();
+  // Actual handle geometry: origin at handle crown, ball centre 12.5 cm below it.
+  // Handle and two wrists share a torso-local frame; the bell follows the chest.
+  const bell=bells.R;
+  bell.quaternion.setFromRotationMatrix(new THREE.Matrix4().makeBasis(across,up,front));
+  bell.position.copy(center).addScaledVector(up,-.09).addScaledVector(chestFront,twistMode?.255:.225);
+  bell.updateMatrixWorld(true);
+  const gaps=[];
+  for(const s of sides){
+   const sign=s==='L'?1:-1,hand=get('hand.'+s),finger=digit(s,'middle','01');
+   const horn=v(sign*.070,-.040,0).applyQuaternion(bell.quaternion).add(bell.position);
+   const normal=across.clone().multiplyScalar(-sign);
+   const direction=up.clone().addScaledVector(chestFront,.16).addScaledVector(across,-sign*.12).normalize();
+   let wrist=horn.clone().addScaledVector(direction,-.072).addScaledVector(normal,-.020);
+   const pole=across.clone().multiplyScalar(sign*.75).addScaledVector(up,-.72).addScaledVector(chestFront,.08).normalize();
+   // Converge both wrists to their respective handle sides, not the same grip point.
+   for(let i=0;i<5;i++){
+    armIK(s,wrist,pole);
+    if(finger)aim(hand,finger,direction);alignGrip(s,normal);gltf.scene.updateMatrixWorld(true);
+    const error=horn.clone().sub(grip(s));if(error.length()<.003)break;wrist.addScaledVector(error,.8);
+   }
+   closeHand(s,bell,true,'horns');gltf.scene.updateMatrixWorld(true);
+   gaps.push(grip(s).distanceTo(horn));
+  }
+  const footError=Math.max(...sides.map(s=>world(get('foot.'+s)).distanceTo(targets[s])));
+  weightedCoreReport={gripCm:Math.max(...gaps)*100,footCm:footError*100,flexDeg:flex*180/Math.PI,twistDeg:yaw*180/Math.PI};
+  bells.L.visible=false;bells.R.visible=true;ground.scale.setScalar(1.65);contactShadow.scale.setScalar(1.45);
+  ground.visible=true;contactShadow.visible=true;gltf.scene.updateMatrixWorld(true);skin.skeleton.update();
+ }
 function poseBase(t){
+ if(kind==='kbCrunch'||kind==='kbRussian')return weightedCorePose(t,kind);
  if(kind==='bicycle')return bicycleCrunchPose(t);
  if(kind==='sidePlank')return sidePlankPose();
  if(newCoreKinds.includes(kind))return libraryCorePose(t,kind);
@@ -2039,7 +2113,7 @@ function posePattern(t,kind,marching,variant){
  const canRefine=()=>['hinge','rdl','hold','row','swing','sumo','goblet'].includes(kind)&&['single','two','horns'].includes(gripType());
  const objectGroups=()=>{
   if(isMaster||count===0||kind==='push')return [];
-  const shared=count===1&&['goblet','swing','reverse','lateral','sumo','bridge','halo','twist','pullover','tricepsExt','curlShared'].includes(poseKind()),style=gripType();
+  const shared=count===1&&['goblet','swing','reverse','lateral','sumo','bridge','halo','twist','pullover','tricepsExt','curlShared','kbCrunch','kbRussian'].includes(poseKind()),style=gripType();
   return shared?[{obj:bells.R,sides:['L','R'],style}]:Object.entries(bells).filter(([,b])=>b.visible).map(([side,obj])=>({obj,sides:[side],style}));
  };
  let report=null,scanRunning=false;
@@ -2087,12 +2161,12 @@ function posePattern(t,kind,marching,variant){
  
  function render(){const a=angle*Math.PI/180;if(masterRig){camera.position.set(3.5*Math.sin(a),kind==='master-burpee'?1.65:1.2,3.5*Math.cos(a));camera.lookAt(0,.85,0);if($('autoFrame').checked)autoCamera.fit();renderer.render(scene,camera);return}const floorView=['bridge','floor','push'].includes(poseKind())||coreKinds.includes(kind)||newCoreKinds.includes(kind);camera.position.set(3.5*Math.sin(a),floorView?(kind==='bicycle'?2.3:1.8):1.0,3.5*Math.cos(a));camera.lookAt(0,floorView?.30:.85,poseKind()==='push'?-.08:0);if($('autoFrame').checked)autoCamera.fit();renderer.render(scene,camera)}
  let lastSnapshot=-Infinity;function snapshot(now){if(embed!=='preview'||parent===window||now-lastSnapshot<1800)return;lastSnapshot=now;try{const c=document.createElement('canvas');c.width=240;c.height=Math.max(1,Math.round(240*renderer.domElement.height/renderer.domElement.width));c.getContext('2d').drawImage(renderer.domElement,0,0,c.width,c.height);parent.postMessage({type:'kb-preview',image:c.toDataURL('image/webp',.78)},location.origin)}catch{}}
- let lastMetrics=0;function updateMetrics(now){if(embed||scanRunning||now-lastMetrics<250)return;lastMetrics=now;$('bioMetrics').textContent=kind==='bicycle'&&bicycleReport?'Distancia articular codo–rodilla: '+bicycleReport.cm.toFixed(1)+' cm · '+bicycleReport.side+' · no equivale a contacto de superficies':supportReport?'Patrón: '+supportReport.family+' · diferencia de tobillos respecto a objetivos '+(supportReport.ankleError*100).toFixed(1)+' cm · ajuste pelvis '+(supportReport.rootShift*100).toFixed(1)+' cm':isMaster?'Movimiento maestro 2.3 sin modificaciones':bioEnabled()?'Patrón especializado conservado · '+(kind==='push'?'ajuste de muñecas activo':'sin ajuste de apoyos adicional'):'Comparación: biomecánica 1.1';if(masterRig){$('propMetrics').textContent=masterFrame?.phase?'Fase: '+masterFrame.phase+' · error IK aproximado '+(masterFrame.ikError*100).toFixed(1)+' cm':'Motor maestro 2.3 · captura real adaptada';return}const groups=objectGroups();if(!groups.length){$('propMetrics').textContent='Sin instrumento';return}report=contactLab.inspect(groups,kind);const cm=x=>x===null?'N/D':(x*100).toFixed(1)+' cm';const alerts=[...new Set(report.hits.filter(h=>!h.intended).map(h=>h.label))];$('propMetrics').textContent='Separación máxima mano–objetivo: '+cm(report.maxGap)+' · altura inferior: '+cm(report.ground)+' · '+(alerts.length?'Revisar proximidad: '+alerts.join(', '):'Sin alertas en proxies evaluados')+' · no es validación biomecánica.'}
+ let lastMetrics=0;function updateMetrics(now){if(embed||scanRunning||now-lastMetrics<250)return;lastMetrics=now;$('bioMetrics').textContent=['kbCrunch','kbRussian'].includes(kind)&&weightedCoreReport?'Ajuste de agarre (aprox.): '+weightedCoreReport.gripCm.toFixed(1)+' cm · desviación de tobillos: '+weightedCoreReport.footCm.toFixed(1)+' cm':kind==='bicycle'&&bicycleReport?'Distancia articular codo–rodilla: '+bicycleReport.cm.toFixed(1)+' cm · '+bicycleReport.side+' · no equivale a contacto de superficies':supportReport?'Patrón: '+supportReport.family+' · diferencia de tobillos respecto a objetivos '+(supportReport.ankleError*100).toFixed(1)+' cm · ajuste pelvis '+(supportReport.rootShift*100).toFixed(1)+' cm':isMaster?'Movimiento maestro 2.3 sin modificaciones':bioEnabled()?'Patrón especializado conservado · '+(kind==='push'?'ajuste de muñecas activo':'sin ajuste de apoyos adicional'):'Comparación: biomecánica 1.1';if(masterRig){$('propMetrics').textContent=masterFrame?.phase?'Fase: '+masterFrame.phase+' · error IK aproximado '+(masterFrame.ikError*100).toFixed(1)+' cm':'Motor maestro 2.3 · captura real adaptada';return}const groups=objectGroups();if(!groups.length){$('propMetrics').textContent='Sin instrumento';return}report=contactLab.inspect(groups,kind);const cm=x=>x===null?'N/D':(x*100).toFixed(1)+' cm';const alerts=[...new Set(report.hits.filter(h=>!h.intended).map(h=>h.label))];$('propMetrics').textContent='Separación máxima mano–objetivo: '+cm(report.maxGap)+' · altura inferior: '+cm(report.ground)+' · '+(alerts.length?'Revisar proximidad: '+alerts.join(', '):'Sin alertas en proxies evaluados')+' · no es validación biomecánica.'}
  function frame(now){const dt=Math.max(0,Math.min(.10,(now-last)/1000));last=now;if(playing){phase=(phase+dt*Number($('speed').value)/(exercise.periodMs/1000))%1;$('phase').value=Math.round(phase*1000);pose(phase)}render();updateMetrics(now);snapshot(now);requestAnimationFrame(frame)}
  if(embed==='engine'){
   stage.style.cssText='width:220px;height:260px;max-height:none;aspect-ratio:auto';renderer.setPixelRatio(1);renderer.setSize(220,260,false);
   let loadedKind='';const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
-  function selectEngine(name){if(loadedKind===name)return;loadedKind=name;[kind,count,mainGroups,assistGroups]=catalog[name].p;primary=new Set(mainGroups.split(' '));secondary=new Set(assistGroups.split(' '));angle=['hinge','rdl','bst','swing','singleSwing','row','gorilla','clean','press'].includes(kind)?62:['bridge','floor','push',...coreKinds,...newCoreKinds].includes(kind)?65:kind==='lateral'?15:38;paintColors();resize()}
+  function selectEngine(name){if(loadedKind===name)return;loadedKind=name;[kind,count,mainGroups,assistGroups]=catalog[name].p;primary=new Set(mainGroups.split(' '));secondary=new Set(assistGroups.split(' '));angle=kind==='kbCrunch'?75:kind==='kbRussian'?35:['hinge','rdl','bst','swing','singleSwing','row','gorilla','clean','press'].includes(kind)?62:['bridge','floor','push',...coreKinds,...newCoreKinds].includes(kind)?65:kind==='lateral'?15:38;paintColors();resize()}
   window.kbRenderPreview=function(name,now,width=440){if(!Object.hasOwn(catalog,name)||catalog[name].previewMode==='text'||catalog[name].p[0].startsWith('master-')||!['active','draft'].includes(catalog[name].status))return false;selectEngine(name);const scale=Math.max(1,Math.min(896/220,width/220));const w=Math.round(220*scale),ht=Math.round(260*scale);if(renderer.domElement.width!==w||renderer.domElement.height!==ht)renderer.setSize(w,ht,false);const period=catalog[name].periodMs;pose(reduce?0:(now%period)/period);render();parent.kbPaintFrame(name,renderer.domElement);return true};
   // Smoke test first frame before announcing readiness.
   selectEngine('Deadlift');pose(0);render();
