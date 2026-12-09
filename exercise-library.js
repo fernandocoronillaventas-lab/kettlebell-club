@@ -1160,7 +1160,7 @@ window.KB_LIBRARY = {
       "periodMs": 7000,
       "status": "draft",
       "quality": "visual-review-pending",
-      "source": "Variante con toque de suelo: trayectoria del objeto y altura inferior calculadas; revisión visual pendiente",
+      "source": "Perfil específico con límite de alcance de codos de 132°, agarre bilateral y contacto de suelo condicionado al alcance; revisión visual pendiente",
       "variantOf": "High plank",
       "coreRank": 8
     }
