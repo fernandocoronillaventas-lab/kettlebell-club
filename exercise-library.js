@@ -1143,7 +1143,7 @@ window.KB_LIBRARY = {
       "es": "Giro ruso con pesa",
       "name": "Giro ruso con pesa",
       "eq": "1 pesa ligera",
-      "cue": "Sentado, pies apoyados y tronco ligeramente inclinado. Con una pesa ligera sostenida por ambas manos, rota el tórax y acerca la pesa al suelo a cada lado. Tócala suavemente solo si el rango es cómodo; no fuerces la espalda ni sueltes el asa.",
+      "cue": "Sentado, pies apoyados, codos semiflexionados y pesa cerca del cuerpo. Gira el tórax y acompaña con una ligera inclinación hacia el lado del giro. Acerca la pesa al suelo sin estirar los brazos por completo; toca suavemente solo si el rango es cómodo.",
       "p": [
         "kbRussian",
         1,
