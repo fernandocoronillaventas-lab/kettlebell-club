@@ -993,7 +993,7 @@ window.KB_LIBRARY = {
       "eq": "Sin pesa",
       "cue": "Eleva los omóplatos con rodillas flexionadas, sin tirar del cuello. Detente si hay dolor.",
       "p": [
-        "coreGuide",
+        "crunch",
         0,
         "abs",
         "glutes"
@@ -1005,11 +1005,11 @@ window.KB_LIBRARY = {
       "coreLevel": "básico",
       "grip": "sin pesa",
       "level": "básico",
-      "periodMs": 4000,
+      "periodMs": 4500,
       "status": "draft",
-      "previewMode": "text",
-      "quality": "3d-pending",
-      "source": "Guía técnica; animación 3D pendiente"
+      "quality": "visual-review-pending",
+      "source": "Animación articulada · revisión visual pendiente",
+      "variantOf": "High plank"
     },
     "Sit-up": {
       "es": "Abdominal completo",
@@ -1017,7 +1017,7 @@ window.KB_LIBRARY = {
       "eq": "Sin pesa",
       "cue": "Con pies apoyados, incorpora el tronco sin impulso y baja con control. Detente si hay dolor.",
       "p": [
-        "coreGuide",
+        "situp",
         0,
         "abs",
         "glutes"
@@ -1029,11 +1029,11 @@ window.KB_LIBRARY = {
       "coreLevel": "intermedio",
       "grip": "sin pesa",
       "level": "intermedio",
-      "periodMs": 4000,
+      "periodMs": 4500,
       "status": "draft",
-      "previewMode": "text",
-      "quality": "3d-pending",
-      "source": "Guía técnica; animación 3D pendiente"
+      "quality": "visual-review-pending",
+      "source": "Animación articulada · revisión visual pendiente",
+      "variantOf": "High plank"
     },
     "Reverse crunch": {
       "es": "Abdominal inverso",
@@ -1041,7 +1041,7 @@ window.KB_LIBRARY = {
       "eq": "Sin pesa",
       "cue": "Con rodillas flexionadas, enrolla la pelvis hacia las costillas sin balanceo. Detente si hay dolor.",
       "p": [
-        "coreGuide",
+        "reverseCrunch",
         0,
         "abs",
         "glutes"
@@ -1053,11 +1053,11 @@ window.KB_LIBRARY = {
       "coreLevel": "intermedio",
       "grip": "sin pesa",
       "level": "intermedio",
-      "periodMs": 4000,
+      "periodMs": 4500,
       "status": "draft",
-      "previewMode": "text",
-      "quality": "3d-pending",
-      "source": "Guía técnica; animación 3D pendiente"
+      "quality": "visual-review-pending",
+      "source": "Animación articulada · revisión visual pendiente",
+      "variantOf": "High plank"
     },
     "Toe touch crunch": {
       "es": "Abdominal tocando los pies",
@@ -1065,7 +1065,7 @@ window.KB_LIBRARY = {
       "eq": "Sin pesa",
       "cue": "Eleva piernas y alcanza los pies con un pequeño movimiento de hombros. Detente si hay dolor.",
       "p": [
-        "coreGuide",
+        "toeTouch",
         0,
         "abs",
         "glutes"
@@ -1077,11 +1077,11 @@ window.KB_LIBRARY = {
       "coreLevel": "intermedio",
       "grip": "sin pesa",
       "level": "intermedio",
-      "periodMs": 4000,
+      "periodMs": 4500,
       "status": "draft",
-      "previewMode": "text",
-      "quality": "3d-pending",
-      "source": "Guía técnica; animación 3D pendiente"
+      "quality": "visual-review-pending",
+      "source": "Animación articulada · revisión visual pendiente",
+      "variantOf": "High plank"
     },
     "Frog crunch": {
       "es": "Abdominal mariposa",
@@ -1089,7 +1089,7 @@ window.KB_LIBRARY = {
       "eq": "Sin pesa",
       "cue": "Junta plantas de los pies, abre rodillas cómodamente y eleva hombros. Detente si hay dolor.",
       "p": [
-        "coreGuide",
+        "frogCrunch",
         0,
         "abs",
         "glutes"
@@ -1101,11 +1101,11 @@ window.KB_LIBRARY = {
       "coreLevel": "básico",
       "grip": "sin pesa",
       "level": "básico",
-      "periodMs": 4000,
+      "periodMs": 4500,
       "status": "draft",
-      "previewMode": "text",
-      "quality": "3d-pending",
-      "source": "Guía técnica; animación 3D pendiente"
+      "quality": "visual-review-pending",
+      "source": "Animación articulada · revisión visual pendiente",
+      "variantOf": "High plank"
     },
     "Cross-body crunch": {
       "es": "Abdominal cruzado",
@@ -1113,7 +1113,7 @@ window.KB_LIBRARY = {
       "eq": "Sin pesa",
       "cue": "Acerca un hombro a la rodilla contraria sin tirar del cuello; alterna. Detente si hay dolor.",
       "p": [
-        "coreGuide",
+        "crossCrunch",
         0,
         "obliques abs",
         "glutes"
@@ -1125,11 +1125,11 @@ window.KB_LIBRARY = {
       "coreLevel": "intermedio",
       "grip": "sin pesa",
       "level": "intermedio",
-      "periodMs": 4000,
+      "periodMs": 4500,
       "status": "draft",
-      "previewMode": "text",
-      "quality": "3d-pending",
-      "source": "Guía técnica; animación 3D pendiente"
+      "quality": "visual-review-pending",
+      "source": "Animación articulada · revisión visual pendiente",
+      "variantOf": "High plank"
     },
     "Bicycle crunch": {
       "es": "Abdominal bicicleta",
@@ -1137,7 +1137,7 @@ window.KB_LIBRARY = {
       "eq": "Sin pesa",
       "cue": "Alterna hombro y rodilla contrarios mientras extiendes la otra pierna. Detente si hay dolor.",
       "p": [
-        "coreGuide",
+        "bicycle",
         0,
         "obliques abs",
         "glutes"
@@ -1149,11 +1149,11 @@ window.KB_LIBRARY = {
       "coreLevel": "intermedio",
       "grip": "sin pesa",
       "level": "intermedio",
-      "periodMs": 4000,
+      "periodMs": 6500,
       "status": "draft",
-      "previewMode": "text",
-      "quality": "3d-pending",
-      "source": "Guía técnica; animación 3D pendiente"
+      "quality": "visual-review-pending",
+      "source": "Animación articulada · revisión visual pendiente",
+      "variantOf": "High plank"
     },
     "V-up": {
       "es": "Abdominal en V",
@@ -1161,7 +1161,7 @@ window.KB_LIBRARY = {
       "eq": "Sin pesa",
       "cue": "Eleva simultáneamente tronco y piernas; regresa sin impulso. Detente si hay dolor.",
       "p": [
-        "coreGuide",
+        "vup",
         0,
         "abs",
         "glutes"
@@ -1173,11 +1173,11 @@ window.KB_LIBRARY = {
       "coreLevel": "avanzado",
       "grip": "sin pesa",
       "level": "avanzado",
-      "periodMs": 4000,
+      "periodMs": 4500,
       "status": "draft",
-      "previewMode": "text",
-      "quality": "3d-pending",
-      "source": "Guía técnica; animación 3D pendiente"
+      "quality": "visual-review-pending",
+      "source": "Animación articulada · revisión visual pendiente",
+      "variantOf": "High plank"
     },
     "Tuck-up": {
       "es": "Abdominal agrupado",
@@ -1185,7 +1185,7 @@ window.KB_LIBRARY = {
       "eq": "Sin pesa",
       "cue": "Acerca rodillas al pecho al elevar el torso; controla el regreso. Detente si hay dolor.",
       "p": [
-        "coreGuide",
+        "tuckup",
         0,
         "abs",
         "glutes"
@@ -1197,11 +1197,11 @@ window.KB_LIBRARY = {
       "coreLevel": "intermedio",
       "grip": "sin pesa",
       "level": "intermedio",
-      "periodMs": 4000,
+      "periodMs": 4500,
       "status": "draft",
-      "previewMode": "text",
-      "quality": "3d-pending",
-      "source": "Guía técnica; animación 3D pendiente"
+      "quality": "visual-review-pending",
+      "source": "Animación articulada · revisión visual pendiente",
+      "variantOf": "High plank"
     },
     "Jackknife sit-up": {
       "es": "Abdominal navaja",
@@ -1209,7 +1209,7 @@ window.KB_LIBRARY = {
       "eq": "Sin pesa",
       "cue": "Acerca tronco y piernas extendidas y controla el descenso. Detente si hay dolor.",
       "p": [
-        "coreGuide",
+        "jackknife",
         0,
         "abs",
         "glutes"
@@ -1221,11 +1221,11 @@ window.KB_LIBRARY = {
       "coreLevel": "avanzado",
       "grip": "sin pesa",
       "level": "avanzado",
-      "periodMs": 4000,
+      "periodMs": 4500,
       "status": "draft",
-      "previewMode": "text",
-      "quality": "3d-pending",
-      "source": "Guía técnica; animación 3D pendiente"
+      "quality": "visual-review-pending",
+      "source": "Animación articulada · revisión visual pendiente",
+      "variantOf": "High plank"
     },
     "Lying leg raise": {
       "es": "Elevación de piernas",
@@ -1233,7 +1233,7 @@ window.KB_LIBRARY = {
       "eq": "Sin pesa",
       "cue": "Eleva y baja ambas piernas sin perder el control de la pelvis. Detente si hay dolor.",
       "p": [
-        "coreGuide",
+        "legRaise",
         0,
         "abs",
         "glutes"
@@ -1245,11 +1245,11 @@ window.KB_LIBRARY = {
       "coreLevel": "intermedio",
       "grip": "sin pesa",
       "level": "intermedio",
-      "periodMs": 4000,
+      "periodMs": 4500,
       "status": "draft",
-      "previewMode": "text",
-      "quality": "3d-pending",
-      "source": "Guía técnica; animación 3D pendiente"
+      "quality": "visual-review-pending",
+      "source": "Animación articulada · revisión visual pendiente",
+      "variantOf": "High plank"
     },
     "Alternating leg raise": {
       "es": "Elevación alternada de piernas",
@@ -1257,7 +1257,7 @@ window.KB_LIBRARY = {
       "eq": "Sin pesa",
       "cue": "Eleva una pierna y baja la otra sin mover la pelvis. Detente si hay dolor.",
       "p": [
-        "coreGuide",
+        "altLeg",
         0,
         "abs",
         "glutes"
@@ -1269,11 +1269,11 @@ window.KB_LIBRARY = {
       "coreLevel": "intermedio",
       "grip": "sin pesa",
       "level": "intermedio",
-      "periodMs": 4000,
+      "periodMs": 6500,
       "status": "draft",
-      "previewMode": "text",
-      "quality": "3d-pending",
-      "source": "Guía técnica; animación 3D pendiente"
+      "quality": "visual-review-pending",
+      "source": "Animación articulada · revisión visual pendiente",
+      "variantOf": "High plank"
     },
     "Flutter kicks": {
       "es": "Patadas verticales",
@@ -1281,7 +1281,7 @@ window.KB_LIBRARY = {
       "eq": "Sin pesa",
       "cue": "Alterna pequeñas elevaciones de piernas; reduce el recorrido si arqueas la espalda. Detente si hay dolor.",
       "p": [
-        "coreGuide",
+        "flutter",
         0,
         "abs",
         "glutes"
@@ -1293,11 +1293,11 @@ window.KB_LIBRARY = {
       "coreLevel": "intermedio",
       "grip": "sin pesa",
       "level": "intermedio",
-      "periodMs": 4000,
+      "periodMs": 3000,
       "status": "draft",
-      "previewMode": "text",
-      "quality": "3d-pending",
-      "source": "Guía técnica; animación 3D pendiente"
+      "quality": "visual-review-pending",
+      "source": "Animación articulada · revisión visual pendiente",
+      "variantOf": "High plank"
     },
     "Scissor kicks": {
       "es": "Tijeras abdominales",
@@ -1305,7 +1305,7 @@ window.KB_LIBRARY = {
       "eq": "Sin pesa",
       "cue": "Cruza y separa las piernas de forma controlada con tronco estable. Detente si hay dolor.",
       "p": [
-        "coreGuide",
+        "scissor",
         0,
         "abs",
         "glutes"
@@ -1317,11 +1317,11 @@ window.KB_LIBRARY = {
       "coreLevel": "intermedio",
       "grip": "sin pesa",
       "level": "intermedio",
-      "periodMs": 4000,
+      "periodMs": 3000,
       "status": "draft",
-      "previewMode": "text",
-      "quality": "3d-pending",
-      "source": "Guía técnica; animación 3D pendiente"
+      "quality": "visual-review-pending",
+      "source": "Animación articulada · revisión visual pendiente",
+      "variantOf": "High plank"
     },
     "Seated knee tuck": {
       "es": "Encogimiento sentado de rodillas",
@@ -1329,7 +1329,7 @@ window.KB_LIBRARY = {
       "eq": "Sin pesa",
       "cue": "Sentado, acerca rodillas al pecho y extiende sin balanceo. Detente si hay dolor.",
       "p": [
-        "coreGuide",
+        "seatedTuck",
         0,
         "abs",
         "glutes"
@@ -1341,11 +1341,11 @@ window.KB_LIBRARY = {
       "coreLevel": "intermedio",
       "grip": "sin pesa",
       "level": "intermedio",
-      "periodMs": 4000,
+      "periodMs": 4500,
       "status": "draft",
-      "previewMode": "text",
-      "quality": "3d-pending",
-      "source": "Guía técnica; animación 3D pendiente"
+      "quality": "visual-review-pending",
+      "source": "Animación articulada · revisión visual pendiente",
+      "variantOf": "High plank"
     },
     "Hollow body hold": {
       "es": "Sostén abdominal hueco",
@@ -1353,7 +1353,7 @@ window.KB_LIBRARY = {
       "eq": "Sin pesa",
       "cue": "Boca arriba, eleva ligeramente hombros y piernas; mantén zona lumbar estable. Detente si hay dolor.",
       "p": [
-        "coreGuide",
+        "hollow",
         0,
         "abs",
         "glutes"
@@ -1365,11 +1365,11 @@ window.KB_LIBRARY = {
       "coreLevel": "intermedio",
       "grip": "sin pesa",
       "level": "intermedio",
-      "periodMs": 4000,
+      "periodMs": 4500,
       "status": "draft",
-      "previewMode": "text",
-      "quality": "3d-pending",
-      "source": "Guía técnica; animación 3D pendiente"
+      "quality": "visual-review-pending",
+      "source": "Animación articulada · revisión visual pendiente",
+      "variantOf": "High plank"
     },
     "Hollow body rock": {
       "es": "Balanceo abdominal hueco",
@@ -1377,7 +1377,7 @@ window.KB_LIBRARY = {
       "eq": "Sin pesa",
       "cue": "Mantén la postura hollow y balancea suavemente sin golpear el suelo. Detente si hay dolor.",
       "p": [
-        "coreGuide",
+        "hollowRock",
         0,
         "abs",
         "glutes"
@@ -1389,11 +1389,11 @@ window.KB_LIBRARY = {
       "coreLevel": "avanzado",
       "grip": "sin pesa",
       "level": "avanzado",
-      "periodMs": 4000,
+      "periodMs": 4500,
       "status": "draft",
-      "previewMode": "text",
-      "quality": "3d-pending",
-      "source": "Guía técnica; animación 3D pendiente"
+      "quality": "visual-review-pending",
+      "source": "Animación articulada · revisión visual pendiente",
+      "variantOf": "High plank"
     },
     "Supine toe taps": {
       "es": "Toques de punta boca arriba",
@@ -1401,7 +1401,7 @@ window.KB_LIBRARY = {
       "eq": "Sin pesa",
       "cue": "Con caderas y rodillas flexionadas, baja un pie hasta tocar el suelo; alterna. Detente si hay dolor.",
       "p": [
-        "coreGuide",
+        "toeTaps",
         0,
         "abs",
         "glutes"
@@ -1413,11 +1413,11 @@ window.KB_LIBRARY = {
       "coreLevel": "básico",
       "grip": "sin pesa",
       "level": "básico",
-      "periodMs": 4000,
+      "periodMs": 6500,
       "status": "draft",
-      "previewMode": "text",
-      "quality": "3d-pending",
-      "source": "Guía técnica; animación 3D pendiente"
+      "quality": "visual-review-pending",
+      "source": "Animación articulada · revisión visual pendiente",
+      "variantOf": "High plank"
     },
     "Windshield wipers": {
       "es": "Limpiaparabrisas abdominal",
@@ -1425,7 +1425,7 @@ window.KB_LIBRARY = {
       "eq": "Sin pesa",
       "cue": "Con hombros apoyados, mueve piernas juntas de lado a lado en rango cómodo. Detente si hay dolor.",
       "p": [
-        "coreGuide",
+        "wipers",
         0,
         "obliques abs",
         "glutes"
@@ -1437,11 +1437,11 @@ window.KB_LIBRARY = {
       "coreLevel": "avanzado",
       "grip": "sin pesa",
       "level": "avanzado",
-      "periodMs": 4000,
+      "periodMs": 4500,
       "status": "draft",
-      "previewMode": "text",
-      "quality": "3d-pending",
-      "source": "Guía técnica; animación 3D pendiente"
+      "quality": "visual-review-pending",
+      "source": "Animación articulada · revisión visual pendiente",
+      "variantOf": "High plank"
     },
     "Heel touches": {
       "es": "Toques de talón",
@@ -1449,7 +1449,7 @@ window.KB_LIBRARY = {
       "eq": "Sin pesa",
       "cue": "Con pies apoyados, acerca cada mano al talón correspondiente. Detente si hay dolor.",
       "p": [
-        "coreGuide",
+        "heelTouch",
         0,
         "obliques abs",
         "glutes"
@@ -1461,11 +1461,11 @@ window.KB_LIBRARY = {
       "coreLevel": "básico",
       "grip": "sin pesa",
       "level": "básico",
-      "periodMs": 4000,
+      "periodMs": 4500,
       "status": "draft",
-      "previewMode": "text",
-      "quality": "3d-pending",
-      "source": "Guía técnica; animación 3D pendiente"
+      "quality": "visual-review-pending",
+      "source": "Animación articulada · revisión visual pendiente",
+      "variantOf": "High plank"
     },
     "Russian twist": {
       "es": "Giro ruso sin peso",
@@ -1473,7 +1473,7 @@ window.KB_LIBRARY = {
       "eq": "Sin pesa",
       "cue": "Sentado con pies apoyados, gira el tórax sin forzar la espalda. Detente si hay dolor.",
       "p": [
-        "coreGuide",
+        "russianTwist",
         0,
         "obliques abs",
         "glutes"
@@ -1485,11 +1485,11 @@ window.KB_LIBRARY = {
       "coreLevel": "intermedio",
       "grip": "sin pesa",
       "level": "intermedio",
-      "periodMs": 4000,
+      "periodMs": 4500,
       "status": "draft",
-      "previewMode": "text",
-      "quality": "3d-pending",
-      "source": "Guía técnica; animación 3D pendiente"
+      "quality": "visual-review-pending",
+      "source": "Animación articulada · revisión visual pendiente",
+      "variantOf": "High plank"
     },
     "Side crunch": {
       "es": "Abdominal lateral",
@@ -1689,7 +1689,7 @@ window.KB_LIBRARY = {
       "eq": "Sin pesa",
       "cue": "Codos bajo hombros, puntas apoyadas, tronco alineado y respiración continua. Detente si hay dolor.",
       "p": [
-        "coreGuide",
+        "forearmPlank",
         0,
         "abs",
         "glutes"
@@ -1701,11 +1701,11 @@ window.KB_LIBRARY = {
       "coreLevel": "básico",
       "grip": "sin pesa",
       "level": "básico",
-      "periodMs": 4000,
+      "periodMs": 4500,
       "status": "draft",
-      "previewMode": "text",
-      "quality": "3d-pending",
-      "source": "Guía técnica; animación 3D pendiente"
+      "quality": "visual-review-pending",
+      "source": "Animación articulada · revisión visual pendiente",
+      "variantOf": "High plank"
     },
     "Plank shoulder taps": {
       "es": "Plancha con toque de hombros",
@@ -1713,7 +1713,7 @@ window.KB_LIBRARY = {
       "eq": "Sin pesa",
       "cue": "Toca el hombro contrario desde plancha alta sin girar pelvis. Detente si hay dolor.",
       "p": [
-        "coreGuide",
+        "shoulderTaps",
         0,
         "obliques abs",
         "glutes"
@@ -1725,11 +1725,11 @@ window.KB_LIBRARY = {
       "coreLevel": "intermedio",
       "grip": "sin pesa",
       "level": "intermedio",
-      "periodMs": 4000,
+      "periodMs": 6500,
       "status": "draft",
-      "previewMode": "text",
-      "quality": "3d-pending",
-      "source": "Guía técnica; animación 3D pendiente"
+      "quality": "visual-review-pending",
+      "source": "Animación articulada · revisión visual pendiente",
+      "variantOf": "High plank"
     },
     "Plank up-down": {
       "es": "Plancha de antebrazos a manos",
@@ -1737,7 +1737,7 @@ window.KB_LIBRARY = {
       "eq": "Sin pesa",
       "cue": "Alterna antebrazos y manos cambiando brazo líder sin balanceo. Detente si hay dolor.",
       "p": [
-        "coreGuide",
+        "upDown",
         0,
         "obliques abs",
         "glutes"
@@ -1749,11 +1749,11 @@ window.KB_LIBRARY = {
       "coreLevel": "intermedio",
       "grip": "sin pesa",
       "level": "intermedio",
-      "periodMs": 4000,
+      "periodMs": 6500,
       "status": "draft",
-      "previewMode": "text",
-      "quality": "3d-pending",
-      "source": "Guía técnica; animación 3D pendiente"
+      "quality": "visual-review-pending",
+      "source": "Animación articulada · revisión visual pendiente",
+      "variantOf": "High plank"
     },
     "Plank leg raise": {
       "es": "Plancha con elevación de pierna",
@@ -1761,7 +1761,7 @@ window.KB_LIBRARY = {
       "eq": "Sin pesa",
       "cue": "Eleva ligeramente una pierna extendida sin arquear la espalda. Detente si hay dolor.",
       "p": [
-        "coreGuide",
+        "plankLeg",
         0,
         "abs",
         "glutes"
@@ -1773,11 +1773,11 @@ window.KB_LIBRARY = {
       "coreLevel": "intermedio",
       "grip": "sin pesa",
       "level": "intermedio",
-      "periodMs": 4000,
+      "periodMs": 6500,
       "status": "draft",
-      "previewMode": "text",
-      "quality": "3d-pending",
-      "source": "Guía técnica; animación 3D pendiente"
+      "quality": "visual-review-pending",
+      "source": "Animación articulada · revisión visual pendiente",
+      "variantOf": "High plank"
     },
     "Bird dog crunch": {
       "es": "Bird dog con flexión",
@@ -1785,7 +1785,7 @@ window.KB_LIBRARY = {
       "eq": "Sin pesa",
       "cue": "Extiende brazo y pierna contrarios y acércalos bajo el torso. Detente si hay dolor.",
       "p": [
-        "coreGuide",
+        "birdCrunch",
         0,
         "obliques abs",
         "glutes"
@@ -1797,11 +1797,11 @@ window.KB_LIBRARY = {
       "coreLevel": "intermedio",
       "grip": "sin pesa",
       "level": "intermedio",
-      "periodMs": 4000,
+      "periodMs": 6500,
       "status": "draft",
-      "previewMode": "text",
-      "quality": "3d-pending",
-      "source": "Guía técnica; animación 3D pendiente"
+      "quality": "visual-review-pending",
+      "source": "Animación articulada · revisión visual pendiente",
+      "variantOf": "High plank"
     },
     "Bear plank": {
       "es": "Plancha de oso",
@@ -1809,7 +1809,7 @@ window.KB_LIBRARY = {
       "eq": "Sin pesa",
       "cue": "Desde cuatro apoyos eleva rodillas unos centímetros y conserva espalda estable. Detente si hay dolor.",
       "p": [
-        "coreGuide",
+        "bearPlank",
         0,
         "abs",
         "glutes"
@@ -1821,11 +1821,11 @@ window.KB_LIBRARY = {
       "coreLevel": "intermedio",
       "grip": "sin pesa",
       "level": "intermedio",
-      "periodMs": 4000,
+      "periodMs": 4500,
       "status": "draft",
-      "previewMode": "text",
-      "quality": "3d-pending",
-      "source": "Guía técnica; animación 3D pendiente"
+      "quality": "visual-review-pending",
+      "source": "Animación articulada · revisión visual pendiente",
+      "variantOf": "High plank"
     },
     "Mountain climber": {
       "es": "Escalador controlado",
@@ -1833,7 +1833,7 @@ window.KB_LIBRARY = {
       "eq": "Sin pesa",
       "cue": "Desde plancha alta acerca una rodilla al pecho y vuelve; alterna sin saltar. Detente si hay dolor.",
       "p": [
-        "coreGuide",
+        "mountain",
         0,
         "abs",
         "glutes"
@@ -1845,11 +1845,11 @@ window.KB_LIBRARY = {
       "coreLevel": "intermedio",
       "grip": "sin pesa",
       "level": "intermedio",
-      "periodMs": 4000,
+      "periodMs": 6500,
       "status": "draft",
-      "previewMode": "text",
-      "quality": "3d-pending",
-      "source": "Guía técnica; animación 3D pendiente"
+      "quality": "visual-review-pending",
+      "source": "Animación articulada · revisión visual pendiente",
+      "variantOf": "High plank"
     },
     "Cross-body mountain climber": {
       "es": "Escalador cruzado controlado",
@@ -1857,7 +1857,7 @@ window.KB_LIBRARY = {
       "eq": "Sin pesa",
       "cue": "Acerca rodilla al lado contrario del tronco y alterna sin saltar. Detente si hay dolor.",
       "p": [
-        "coreGuide",
+        "crossMountain",
         0,
         "obliques abs",
         "glutes"
@@ -1869,11 +1869,11 @@ window.KB_LIBRARY = {
       "coreLevel": "intermedio",
       "grip": "sin pesa",
       "level": "intermedio",
-      "periodMs": 4000,
+      "periodMs": 6500,
       "status": "draft",
-      "previewMode": "text",
-      "quality": "3d-pending",
-      "source": "Guía técnica; animación 3D pendiente"
+      "quality": "visual-review-pending",
+      "source": "Animación articulada · revisión visual pendiente",
+      "variantOf": "High plank"
     },
     "Kettlebell crunch": {
       "es": "Abdominal corto con pesa",
@@ -1881,7 +1881,7 @@ window.KB_LIBRARY = {
       "eq": "1 pesa ligera",
       "cue": "Sujeta una pesa ligera al pecho, eleva omóplatos y baja lentamente. No uses 45 lb si no controlas la carga. Detente si hay dolor.",
       "p": [
-        "coreGuide",
+        "kbCrunch",
         1,
         "abs",
         "glutes"
@@ -1893,11 +1893,11 @@ window.KB_LIBRARY = {
       "coreLevel": "intermedio",
       "grip": "según técnica",
       "level": "intermedio",
-      "periodMs": 4000,
+      "periodMs": 4500,
       "status": "draft",
-      "previewMode": "text",
-      "quality": "3d-pending",
-      "source": "Guía técnica; animación 3D pendiente"
+      "quality": "visual-review-pending",
+      "source": "Animación articulada · revisión visual pendiente",
+      "variantOf": "High plank"
     },
     "Kettlebell sit-up": {
       "es": "Abdominal completo con pesa",
@@ -1905,7 +1905,7 @@ window.KB_LIBRARY = {
       "eq": "1 pesa ligera",
       "cue": "Sujeta pesa ligera al pecho e incorpora tronco con control. No uses 45 lb si no controlas la carga. Detente si hay dolor.",
       "p": [
-        "coreGuide",
+        "kbSitup",
         1,
         "abs",
         "glutes"
@@ -1917,11 +1917,11 @@ window.KB_LIBRARY = {
       "coreLevel": "intermedio",
       "grip": "según técnica",
       "level": "intermedio",
-      "periodMs": 4000,
+      "periodMs": 4500,
       "status": "draft",
-      "previewMode": "text",
-      "quality": "3d-pending",
-      "source": "Guía técnica; animación 3D pendiente"
+      "quality": "visual-review-pending",
+      "source": "Animación articulada · revisión visual pendiente",
+      "variantOf": "High plank"
     },
     "Kettlebell sit-up & press": {
       "es": "Abdominal con press",
@@ -1929,7 +1929,7 @@ window.KB_LIBRARY = {
       "eq": "1 pesa ligera",
       "cue": "Incorpórate con pesa ligera al pecho, presiona arriba y baja la pesa antes de regresar. No uses 45 lb si no controlas la carga. Detente si hay dolor.",
       "p": [
-        "coreGuide",
+        "kbSitPress",
         1,
         "abs",
         "glutes"
@@ -1941,11 +1941,11 @@ window.KB_LIBRARY = {
       "coreLevel": "avanzado",
       "grip": "según técnica",
       "level": "avanzado",
-      "periodMs": 4000,
+      "periodMs": 4500,
       "status": "draft",
-      "previewMode": "text",
-      "quality": "3d-pending",
-      "source": "Guía técnica; animación 3D pendiente"
+      "quality": "visual-review-pending",
+      "source": "Animación articulada · revisión visual pendiente",
+      "variantOf": "High plank"
     },
     "Kettlebell Russian twist": {
       "es": "Giro ruso con pesa",
@@ -1953,7 +1953,7 @@ window.KB_LIBRARY = {
       "eq": "1 pesa ligera",
       "cue": "Sentado, sujeta carga ligera cerca del pecho y gira el tórax sin forzar. No uses 45 lb si no controlas la carga. Detente si hay dolor.",
       "p": [
-        "coreGuide",
+        "kbRussian",
         1,
         "obliques abs",
         "glutes"
@@ -1965,11 +1965,11 @@ window.KB_LIBRARY = {
       "coreLevel": "intermedio",
       "grip": "según técnica",
       "level": "intermedio",
-      "periodMs": 4000,
+      "periodMs": 4500,
       "status": "draft",
-      "previewMode": "text",
-      "quality": "3d-pending",
-      "source": "Guía técnica; animación 3D pendiente"
+      "quality": "visual-review-pending",
+      "source": "Animación articulada · revisión visual pendiente",
+      "variantOf": "High plank"
     },
     "Kettlebell toe touch": {
       "es": "Abdominal a los pies con pesa",
@@ -1977,7 +1977,7 @@ window.KB_LIBRARY = {
       "eq": "1 pesa ligera",
       "cue": "Con piernas elevadas, sujeta carga ligera con ambas manos y alcanza arriba. No uses 45 lb si no controlas la carga. Detente si hay dolor.",
       "p": [
-        "coreGuide",
+        "kbToe",
         1,
         "abs",
         "glutes"
@@ -1989,11 +1989,11 @@ window.KB_LIBRARY = {
       "coreLevel": "avanzado",
       "grip": "según técnica",
       "level": "avanzado",
-      "periodMs": 4000,
+      "periodMs": 4500,
       "status": "draft",
-      "previewMode": "text",
-      "quality": "3d-pending",
-      "source": "Guía técnica; animación 3D pendiente"
+      "quality": "visual-review-pending",
+      "source": "Animación articulada · revisión visual pendiente",
+      "variantOf": "High plank"
     },
     "Kettlebell dead bug": {
       "es": "Dead bug con pesa",
@@ -2001,7 +2001,7 @@ window.KB_LIBRARY = {
       "eq": "1 pesa ligera",
       "cue": "Boca arriba, sujeta una pesa ligera estable sobre pecho y alterna el descenso de piernas. No uses 45 lb si no controlas la carga. Detente si hay dolor.",
       "p": [
-        "coreGuide",
+        "kbDead",
         1,
         "abs",
         "glutes"
@@ -2013,11 +2013,11 @@ window.KB_LIBRARY = {
       "coreLevel": "intermedio",
       "grip": "según técnica",
       "level": "intermedio",
-      "periodMs": 4000,
+      "periodMs": 6500,
       "status": "draft",
-      "previewMode": "text",
-      "quality": "3d-pending",
-      "source": "Guía técnica; animación 3D pendiente"
+      "quality": "visual-review-pending",
+      "source": "Animación articulada · revisión visual pendiente",
+      "variantOf": "High plank"
     },
     "Kettlebell pullover": {
       "es": "Pullover acostado con pesa",
@@ -2025,7 +2025,7 @@ window.KB_LIBRARY = {
       "eq": "1 pesa ligera",
       "cue": "Boca arriba, lleva una pesa ligera detrás de la cabeza con ambas manos sin abrir costillas. No uses 45 lb si no controlas la carga. Detente si hay dolor.",
       "p": [
-        "coreGuide",
+        "kbPullover",
         1,
         "abs",
         "glutes"
@@ -2037,11 +2037,11 @@ window.KB_LIBRARY = {
       "coreLevel": "intermedio",
       "grip": "según técnica",
       "level": "intermedio",
-      "periodMs": 4000,
+      "periodMs": 4500,
       "status": "draft",
-      "previewMode": "text",
-      "quality": "3d-pending",
-      "source": "Guía técnica; animación 3D pendiente"
+      "quality": "visual-review-pending",
+      "source": "Animación articulada · revisión visual pendiente",
+      "variantOf": "High plank"
     },
     "Kettlebell hollow hold": {
       "es": "Hollow hold con pesa",
@@ -2049,7 +2049,7 @@ window.KB_LIBRARY = {
       "eq": "1 pesa ligera",
       "cue": "Mantén postura hollow con pesa muy ligera cerca del pecho y zona lumbar estable. No uses 45 lb si no controlas la carga. Detente si hay dolor.",
       "p": [
-        "coreGuide",
+        "kbHollow",
         1,
         "abs",
         "glutes"
@@ -2061,11 +2061,11 @@ window.KB_LIBRARY = {
       "coreLevel": "avanzado",
       "grip": "según técnica",
       "level": "avanzado",
-      "periodMs": 4000,
+      "periodMs": 4500,
       "status": "draft",
-      "previewMode": "text",
-      "quality": "3d-pending",
-      "source": "Guía técnica; animación 3D pendiente"
+      "quality": "visual-review-pending",
+      "source": "Animación articulada · revisión visual pendiente",
+      "variantOf": "High plank"
     },
     "Kettlebell side bend": {
       "es": "Flexión lateral con pesa",
