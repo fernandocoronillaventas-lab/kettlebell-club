@@ -1080,7 +1080,7 @@ window.KB_LIBRARY = {
       "es": "Plancha lateral",
       "name": "Plancha lateral",
       "eq": "Sin pesa",
-      "cue": "Apoya antebrazo bajo hombro y eleva cadera alineando cabeza, pelvis y piernas. Detente si hay dolor.",
+      "cue": "Antebrazo inferior apoyado y codo bajo hombro; piernas extendidas y pies alineados; brazo superior hacia arriba. Mantén la cadera elevada y respira.",
       "p": [
         "sidePlank",
         0,
@@ -1142,7 +1142,7 @@ window.KB_LIBRARY = {
       "coreLibrary": true,
       "coreEquipment": 1,
       "coreLevel": "intermedio",
-      "grip": "según técnica",
+      "grip": "Ambas manos por los cuernos",
       "level": "intermedio",
       "periodMs": 4500,
       "status": "draft",
@@ -1167,7 +1167,7 @@ window.KB_LIBRARY = {
       "coreLibrary": true,
       "coreEquipment": 1,
       "coreLevel": "intermedio",
-      "grip": "según técnica",
+      "grip": "Ambas manos por los cuernos",
       "level": "intermedio",
       "periodMs": 4500,
       "status": "draft",
@@ -1191,7 +1191,7 @@ for(const [id,es,seconds,main,assist] of [
 
 const params=new URLSearchParams(location.search);const embed=['engine','detail','preview'].includes(params.get('embed'))?params.get('embed'):null;if(embed==='preview'||embed==='detail')document.body.classList.add(embed);const allowDraft=params.get('review')==='1'&&(!embed||embed==='detail');const requested=embed==='engine'?'Deadlift':params.get('exercise')||'Deadlift';const selected=Object.hasOwn(catalog,requested)&&(catalog[requested].status==='active'||(allowDraft&&catalog[requested].previewMode!=='text'))?requested:'Deadlift';const exercise=Object.hasOwn(catalog,selected)?catalog[selected]:catalog.Deadlift;let [kind,count,mainGroups,assistGroups]=exercise.p;
 document.querySelector('h1').textContent=selected;document.querySelector('h1+p').textContent=exercise.eq+' · anatomía 3D interactiva';const tech=document.querySelectorAll('section')[1];tech.querySelectorAll('p')[0].textContent=exercise.cue;tech.querySelectorAll('p')[1].textContent='Rojo: grupos principales. Naranja: secundarios y estabilizadores. Orientación anatómica aproximada. Referencias técnicas: ACE y StrongFirst.';tech.querySelector('a')?.remove();
-$('pilot').replaceChildren(...Object.entries(catalog).filter(([,e])=>!e.libraryHidden&&(e.status==='active'||(allowDraft&&e.previewMode!=='text'))).map(([key,e])=>{const o=document.createElement('option');o.value=key;o.textContent=key+(e.status==='draft'?' · revisión':'');return o}));$('pilot').value=Object.hasOwn(catalog,selected)?selected:'Deadlift';$('pilot').onchange=()=>{const u=new URL(location.href);u.searchParams.set('exercise',$('pilot').value);u.searchParams.set('v','17');location.href=u.toString()};const marchKinds={marchHold:'hold',marchRack:'rack',marchGoblet:'goblet'};const pushKinds={pushWide:'push',pushClose:'push',plankHigh:'push'};const poseKind=()=>marchKinds[kind]||pushKinds[kind]||kind;const gobletFamily=count===1&&['goblet','reverse','lateral'].includes(poseKind());const gripSelect=$('gripVariant');$('gripChoice').hidden=!gobletFamily;gripSelect.value=params.get('grip')==='horns'?'horns':'body';const newKinds=['twist','halo','pullover','tricepsExt'];const gripType=()=>{const k=poseKind();return k==='curlShared'?'horns':newKinds.includes(k)?'horns':count===1&&['goblet','reverse','lateral'].includes(k)?gripSelect.value:k==='bridge'?'support':k==='push'?'none':count===1&&(k==='swing'||k==='sumo')?'two':k==='clean'||k==='press'||k==='rack'||k==='rackSquat'||k==='floor'?'rack':'single'};const gripNames={body:'Palmas alrededor de la bola',horns:'Manos en los laterales del asa',support:'Manos estabilizando la pesa sobre la pelvis',none:'Palmas apoyadas en el suelo',two:'Dos manos en la parte superior del asa',rack:'Agarre individual con transición o apoyo en antebrazo',single:'Una mano por asa'};const describeGrip=()=>$('gripInfo').textContent=count===0?'Sin pesa':'Agarre: '+gripNames[gripType()];describeGrip();gripSelect.onchange=()=>{describeGrip();const u=new URL(location.href);u.searchParams.set('grip',gripSelect.value);history.replaceState(null,'',u)};const reviewNotes={"Deadlift":"Variante de referencia: dos pesas entre los pies, base amplia, extensión completa y descenso al suelo; comprobar contacto inferior.","Double row":"Torso estable y codos hacia costillas; comprobar trayectoria y muñecas.","Goblet squat":"Carga al pecho; verificar contacto de palmas o cuernos y apoyo de talones.","Russian swing":"Impulso de cadera, brazos largos y pesa hasta pecho; comprobar trayectoria entre piernas.","Farmer hold":"Postura vertical, hombros relajados, muñecas neutras.","Romanian deadlift":"Bisagra con rodillas poco flexionadas; comprobar cercanía a piernas.","Front rack squat":"Rack constante; mano medial al codo, muñeca neutra y bola fuera del torso.","Reverse lunge":"Paso atrás y flexión controlada; comprobar rodilla posterior y estabilidad.","B-stance deadlift":"Pie posterior de apoyo ligero; comprobar distribución de postura y pelvis.","Glute bridge":"Escápulas y pies apoyados; carga estable sobre pelvis; comprobar contacto de manos.","Front rack hold":"Rack compacto, mano frente a clavícula y bola junto al antebrazo.","Single arm row":"Sin rotación excesiva del torso; comprobar codo y agarre unilateral.","Clean & press":"Referencia: carga abajo, extensión de cadera al rack, estabilización con brazo libre lateral, press vertical y retorno controlado; comprobar contacto y alineación.","Floor press":"Antebrazo vertical, brazo libre estable, codo baja al suelo; comprobar apoyo.","Gorilla row":"Base amplia, alternancia suave, torso estable; comprobar apoyo de pesas.","Push-up":"Palmas en suelo, cuerpo alineado, codos diagonales; comprobar dedos y pies.","Single arm swing":"Referencia: pesa entre las piernas durante la bisagra, impulso de cadera y brazo extendido al frente a altura de pecho; validar trayectoria.","Clean":"Pesa entre las piernas, extensión de cadera, recepción sobre antebrazo en rack y retorno controlado sin press.","Suitcase hold":"Carga lateral, pelvis nivelada y tronco vertical.","Sumo deadlift":"Base amplia, rodillas hacia puntas y carga centrada.","Lateral lunge":"Descenso de cadera hacia pierna activa, rodilla cercana a 90 grados como objetivo visual, pierna contraria casi extendida y ambos pies apoyados."};const review=document.createElement('p');review.className='status';review.textContent='Criterio técnico de revisión: '+(reviewNotes[selected]||exercise.cue)+' · Validación visual pendiente.';$('gripInfo').after(review);const status=$('status');
+$('pilot').replaceChildren(...Object.entries(catalog).filter(([,e])=>!e.libraryHidden&&(e.status==='active'||(allowDraft&&e.previewMode!=='text'))).map(([key,e])=>{const o=document.createElement('option');o.value=key;o.textContent=key+(e.status==='draft'?' · revisión':'');return o}));$('pilot').value=Object.hasOwn(catalog,selected)?selected:'Deadlift';$('pilot').onchange=()=>{const u=new URL(location.href);u.searchParams.set('exercise',$('pilot').value);u.searchParams.set('v','17');location.href=u.toString()};const marchKinds={marchHold:'hold',marchRack:'rack',marchGoblet:'goblet'};const pushKinds={pushWide:'push',pushClose:'push',plankHigh:'push'};const poseKind=()=>marchKinds[kind]||pushKinds[kind]||kind;const gobletFamily=count===1&&['goblet','reverse','lateral'].includes(poseKind());const gripSelect=$('gripVariant');$('gripChoice').hidden=!gobletFamily;gripSelect.value=params.get('grip')==='horns'?'horns':'body';const newKinds=['twist','halo','pullover','tricepsExt'];const gripType=()=>{const k=poseKind();return k==='curlShared'||k==='kbCrunch'||k==='kbRussian'?'horns':newKinds.includes(k)?'horns':count===1&&['goblet','reverse','lateral'].includes(k)?gripSelect.value:k==='bridge'?'support':k==='push'?'none':count===1&&(k==='swing'||k==='sumo')?'two':k==='clean'||k==='press'||k==='rack'||k==='rackSquat'||k==='floor'?'rack':'single'};const gripNames={body:'Palmas alrededor de la bola',horns:'Manos en los laterales del asa',support:'Manos estabilizando la pesa sobre la pelvis',none:'Palmas apoyadas en el suelo',two:'Dos manos en la parte superior del asa',rack:'Agarre individual con transición o apoyo en antebrazo',single:'Una mano por asa'};const describeGrip=()=>$('gripInfo').textContent=count===0?'Sin pesa':'Agarre: '+gripNames[gripType()];describeGrip();gripSelect.onchange=()=>{describeGrip();const u=new URL(location.href);u.searchParams.set('grip',gripSelect.value);history.replaceState(null,'',u)};const reviewNotes={"Deadlift":"Variante de referencia: dos pesas entre los pies, base amplia, extensión completa y descenso al suelo; comprobar contacto inferior.","Double row":"Torso estable y codos hacia costillas; comprobar trayectoria y muñecas.","Goblet squat":"Carga al pecho; verificar contacto de palmas o cuernos y apoyo de talones.","Russian swing":"Impulso de cadera, brazos largos y pesa hasta pecho; comprobar trayectoria entre piernas.","Farmer hold":"Postura vertical, hombros relajados, muñecas neutras.","Romanian deadlift":"Bisagra con rodillas poco flexionadas; comprobar cercanía a piernas.","Front rack squat":"Rack constante; mano medial al codo, muñeca neutra y bola fuera del torso.","Reverse lunge":"Paso atrás y flexión controlada; comprobar rodilla posterior y estabilidad.","B-stance deadlift":"Pie posterior de apoyo ligero; comprobar distribución de postura y pelvis.","Glute bridge":"Escápulas y pies apoyados; carga estable sobre pelvis; comprobar contacto de manos.","Front rack hold":"Rack compacto, mano frente a clavícula y bola junto al antebrazo.","Single arm row":"Sin rotación excesiva del torso; comprobar codo y agarre unilateral.","Clean & press":"Referencia: carga abajo, extensión de cadera al rack, estabilización con brazo libre lateral, press vertical y retorno controlado; comprobar contacto y alineación.","Floor press":"Antebrazo vertical, brazo libre estable, codo baja al suelo; comprobar apoyo.","Gorilla row":"Base amplia, alternancia suave, torso estable; comprobar apoyo de pesas.","Push-up":"Palmas en suelo, cuerpo alineado, codos diagonales; comprobar dedos y pies.","Single arm swing":"Referencia: pesa entre las piernas durante la bisagra, impulso de cadera y brazo extendido al frente a altura de pecho; validar trayectoria.","Clean":"Pesa entre las piernas, extensión de cadera, recepción sobre antebrazo en rack y retorno controlado sin press.","Suitcase hold":"Carga lateral, pelvis nivelada y tronco vertical.","Sumo deadlift":"Base amplia, rodillas hacia puntas y carga centrada.","Lateral lunge":"Descenso de cadera hacia pierna activa, rodilla cercana a 90 grados como objetivo visual, pierna contraria casi extendida y ambos pies apoyados."};const review=document.createElement('p');review.className='status';review.textContent='Criterio técnico de revisión: '+(reviewNotes[selected]||exercise.cue)+' · Validación visual pendiente.';$('gripInfo').after(review);const status=$('status');
 const source='https://cdn.jsdelivr.net/gh/heatsy-app/heatsy-body-model@6cf6a0ae7c63bcffca1137ddcec14a31b7254a6d/';
 async function run(){
  const THREE=await import('three');
@@ -1227,7 +1227,12 @@ async function run(){
  const bones=new Map(skin.skeleton.bones.map(b=>[b.name.replace(/_/g,'_'),b]));function get(name){const b=bones.get(name)||bones.get(name.replace('.',''));if(!b)throw Error('Hueso ausente: '+name);return b}
  const rest=skin.skeleton.bones.map(b=>({b,p:b.position.clone(),q:b.quaternion.clone()}));gltf.scene.updateMatrixWorld(true);
  const v=(x,y,z)=>new THREE.Vector3(x,y,z),world=b=>b.getWorldPosition(new THREE.Vector3()),wq=b=>b.getWorldQuaternion(new THREE.Quaternion()),pelvis=get('pelvis'),p0=pelvis.position.clone(),pWorld=world(pelvis),feet={};
- for(const side of ['L','R']){const f=get('foot.'+side),t=get('thigh.'+side),k=get('shin.'+side);feet[side]={pos:world(f),q:wq(f),thigh:world(t),l1:world(t).distanceTo(world(k)),l2:world(k).distanceTo(world(f))}}
+ for(const side of ['L','R']){const f=get('foot.'+side),t=get('thigh.'+side),k=get('shin.'+side);feet[side]={pos:world(f),q:wq(f),thigh:world(t),l1:world(t).distanceTo(world(k)),l2:world(k).distanceTo(world(f)),down:world(f).sub(world(k)).normalize()}}
+ function neutralCoreFoot(s,plantar=0){
+  const shin=get('shin.'+s),foot=get('foot.'+s),d=world(foot).sub(world(shin)).normalize(),base=feet[s].down;
+  const angle=Math.atan2(-d.z,-d.y)-Math.atan2(-base.z,-base.y);
+  setWorldQ(foot,new THREE.Quaternion().setFromAxisAngle(v(1,0,0),angle+plantar).multiply(feet[s].q));
+ }
  function setWorldQ(b,q){const parent=b.parent.getWorldQuaternion(new THREE.Quaternion());b.quaternion.copy(parent.invert().multiply(q));b.updateWorldMatrix(true,false)}
  function aim(b,child,direction){const now=world(child).sub(world(b)).normalize(),d=direction.clone().normalize();const delta=new THREE.Quaternion().setFromUnitVectors(now,d);setWorldQ(b,delta.multiply(wq(b)))}
  const props=createPropSystem({THREE,scene,v,world,wq,get,bones,setWorldQ,aim,getKind:()=>kind});
@@ -1558,7 +1563,7 @@ function raiseMarchLeg(side,lift){
     const a=legLift*Math.PI*.43;
     const upper=v(0,Math.cos(a),Math.sin(a)),lower=v(0,Math.sin(a)*.20,1).normalize();
     aim(thigh,shin,upper);gltf.scene.updateMatrixWorld(true);
-    aim(shin,foot,lower);setWorldQ(foot,new THREE.Quaternion().setFromAxisAngle(v(1,0,0),-a).multiply(feet[s].q));
+    aim(shin,foot,lower);neutralCoreFoot(s,.08);
    }else if(bird){
     const a=legLift*Math.PI/2;
     aim(thigh,shin,v(0,-Math.cos(a),-Math.sin(a)));gltf.scene.updateMatrixWorld(true);
@@ -1571,7 +1576,7 @@ function raiseMarchLeg(side,lift){
    const shoulder=world(get('upperarm.'+s)),hand=get('hand.'+s),mid=digit(s,'middle','01'),reach=armLength(s)-.012;
    let target,handDir,palm;
    if(supine){
-    const a=armLift*Math.PI*.43;
+    const a=armLift*Math.PI*.46;
     handDir=v(0,Math.cos(a),-Math.sin(a));target=shoulder.clone().addScaledVector(handDir,reach);palm=v(-sign,0,0);
    }else if(bird){
     const a=armLift*Math.PI/2;
@@ -1612,36 +1617,38 @@ function raiseMarchLeg(side,lift){
   const armLen=s=>world(get('upperarm.'+s)).distanceTo(world(get('forearm.'+s)))+world(get('forearm.'+s)).distanceTo(world(get('hand.'+s)));
   const u=(1-Math.cos(2*Math.PI*t))/2, wave=Math.sin(2*Math.PI*t), left=Math.max(0,wave)**2,right=Math.max(0,-wave)**2;
   const setHand=(s,target,dir,normal,pole=v(s==='L'?.2:-.2,0,1))=>{armIK(s,target,pole);const h=get('hand.'+s),m=digit(s,'middle','01');if(m)aim(h,m,dir);alignGrip(s,normal);gltf.scene.updateMatrixWorld(true)};
-  const setLeg=(s,a,b,footPitch=0)=>{const th=get('thigh.'+s),sh=get('shin.'+s),fo=get('foot.'+s);aim(th,sh,a);gltf.scene.updateMatrixWorld(true);aim(sh,fo,b);setWorldQ(fo,qAxis(1,0,0,footPitch).multiply(feet[s].q));gltf.scene.updateMatrixWorld(true)};
+  const setLeg=(s,a,b,footPitch=0)=>{const th=get('thigh.'+s),sh=get('shin.'+s),fo=get('foot.'+s);aim(th,sh,a);gltf.scene.updateMatrixWorld(true);aim(sh,fo,b);neutralCoreFoot(s,.06);gltf.scene.updateMatrixWorld(true)};
   const spineBones=()=>{let b=get('upperarm.L').parent;const chain=[];while(b&&b!==pelvis){if(b.isBone&&/spine|chest|thorax/i.test(b.name))chain.unshift(b);b=b.parent}return chain};
-  function flexTrunk(pitch,roll=0,twist=0){const chain=spineBones();if(!chain.length){turn(pelvis,qAxis(1,0,0,pitch));return;}for(const b of chain){if(pitch)turn(b,qAxis(1,0,0,pitch/chain.length));if(roll)turn(b,qAxis(0,0,1,roll/chain.length));if(twist)turn(b,qAxis(0,1,0,twist/chain.length));}}
+  function flexTrunk(pitch,roll=0,twist=0){const chain=spineBones();if(!chain.length)return;for(const b of chain){if(pitch)turn(b,qAxis(1,0,0,pitch/chain.length));if(roll)turn(b,qAxis(0,0,1,roll/chain.length));if(twist){const axis=shoulders().sub(hips()).normalize();turn(b,new THREE.Quaternion().setFromAxisAngle(axis,twist/chain.length));}}}
   const weighted=k.startsWith('kb');
   if(supineCore.has(k)){
    orient(shoulders().sub(hips()),v(0,0,-1));shift(v(0,.125,.12).sub(hips()));
    let pitch=0,roll=0,twist=0,hipRoll=0;
    if(['crunch','kbCrunch','frogCrunch','crossCrunch','heelTouch','toeTouch','kbToe'].includes(k))pitch=.45*u;
    if(['situp','kbSitup','kbSitPress'].includes(k))pitch=1.2*u;
-   if(k==='crossCrunch'||k==='bicycle') {pitch=.38+.18*Math.abs(wave);twist=.30*wave;}
+   if(k==='crossCrunch'||k==='bicycle') {pitch=.53+.13*Math.abs(wave);twist=-.47*wave;}
    if(k==='heelTouch'){pitch=.23;roll=.23*wave;}
-   if(k==='reverseCrunch'){hipRoll=.30*u;turn(pelvis,qAxis(1,0,0,-hipRoll));shift(v(0,.125+.035*u,.12).sub(hips()));}
+   const shoulderAnchor=shoulders();if(k==='reverseCrunch'){hipRoll=.32*u;turn(pelvis,qAxis(1,0,0,-hipRoll));pitch=hipRoll;}
    if(['vup','jackknife','tuckup'].includes(k))pitch=.95*u;
    if(k==='seatedTuck'){pitch=.72+.20*u;}
-   if(['hollow','hollowRock','kbHollow'].includes(k))pitch=.26;
+   if(['hollow','hollowRock','kbHollow'].includes(k))pitch=.44;
    if(k==='hollowRock'){turn(pelvis,qAxis(1,0,0,.12*wave));shift(v(0,.13,.12).sub(hips()));}
-   if(k==='russianTwist'||k==='kbRussian'){pitch=.87;twist=.55*wave;}
+   if(k==='russianTwist'||k==='kbRussian'){pitch=1.03;twist=.52*wave;}
+   if(k==='kbCrunch')pitch=.57*u;
    flexTrunk(pitch,roll,twist);
+   if(k==='reverseCrunch')shift(shoulderAnchor.sub(shoulders()));
    for(const s of sides){
     const sign=s==='L'?1:-1,alt=s==='L'?left:right;
     let upper=v(0,.68,.73),lower=v(0,-.78,.62),footAngle=0;
     if(k==='frogCrunch'){upper=v(sign*.66,.40,.60);lower=v(-sign*.62,-.43,.65);}
-    if(k==='reverseCrunch'){upper=v(0,Math.cos(.55*u),-Math.sin(.55*u));lower=v(0,.18,1);}
+    if(k==='reverseCrunch'){const a=.33*u;upper=v(0,Math.cos(a),-Math.sin(a));lower=v(0,Math.sin(a),Math.cos(a));}
     if(['toeTouch','kbToe'].includes(k)){upper=v(0,1,0);lower=v(0,1,0);footAngle=-Math.PI/2;}
     if(['legRaise','altLeg','flutter','scissor','vup','jackknife','hollow','hollowRock','kbHollow'].includes(k)){
      let a=k==='legRaise'||k==='vup'||k==='jackknife'?.10+1.40*u:k==='altLeg'?.10+1.35*alt:k==='flutter'?.24+.16*sign*wave:k==='scissor'?.23:.20;
      let dx=k==='scissor'?sign*.27*Math.cos(2*Math.PI*t):0;upper=v(dx,Math.sin(a),Math.cos(a));lower=upper.clone();footAngle=-a;
     }
     if(k==='tuckup'||k==='seatedTuck'){upper=v(0,.22+.75*u,1-.65*u);lower=v(0,-.85*u,1-.35*u);}
-    if(k==='bicycle'){upper=v(0,.10+.90*alt,1-.85*alt);lower=v(0,-.85*alt,1-.60*alt);}
+    if(k==='bicycle'){const a=.19+1.48*alt,b=.19-.43*alt;upper=v(0,Math.sin(a),Math.cos(a));lower=v(0,Math.sin(b),Math.cos(b));}
     if(k==='toeTaps'){upper=v(0,1-.48*alt,.72*alt);lower=v(0,-.82*alt,1-.25*alt);}
     if(k==='kbDead'){upper=v(0,1-.88*alt,.93*alt);lower=v(0,.15*alt,1);}
     if(k==='wipers'){upper=v(.65*wave,.76,0);lower=upper.clone();}
@@ -1652,15 +1659,15 @@ function raiseMarchLeg(side,lift){
    if(['crunch','situp','kbCrunch','kbSitup','kbSitPress','heelTouch','crossCrunch','russianTwist','kbRussian'].includes(k)){
     for(const s of sides){const h=world(get('thigh.'+s));leg(s,v(h.x,feet[s].pos.y,h.z+.52),v(0,1,0),feet[s].q);}
    }
-   const center=shoulders(),targets={};
+   const center=shoulders(),targets={};const torsoAxis=center.clone().sub(hips()).normalize(),chestRight=world(get('upperarm.L')).sub(world(get('upperarm.R'))).normalize(),chestFront=new THREE.Vector3().crossVectors(chestRight,torsoAxis).normalize();if(chestFront.y<0)chestFront.negate();
    for(const s of sides){
     const sign=s==='L'?1:-1,sh=world(get('upperarm.'+s)),reach=armLen(s)-.012,alt=s==='L'?right:left;
     let dir=v(0,.20,1).normalize(),target=sh.clone().addScaledVector(dir,reach*.85),normal=v(-sign,0,0);
-    if(['crunch','situp','crossCrunch','bicycle'].includes(k)){target=sh.clone().add(v(-sign*.055,.16,-.17));dir=v(0,0,-1);}
+    if(['crunch','situp','crossCrunch','bicycle'].includes(k)){target=center.clone().addScaledVector(torsoAxis,.20).addScaledVector(chestRight,sign*.105).addScaledVector(chestFront,-.025);dir=torsoAxis.clone();normal=chestRight.clone().multiplyScalar(-sign);}
     if(k==='toeTouch'){dir=v(0,.92,.4).normalize();target=sh.clone().addScaledVector(dir,reach);}
-    if(['legRaise','altLeg','flutter','scissor','reverseCrunch','toeTaps','wipers'].includes(k)){dir=v(sign*.18,-.12,1).normalize();target=sh.clone().addScaledVector(dir,reach);}
+    if(['legRaise','altLeg','flutter','scissor','reverseCrunch','toeTaps','wipers'].includes(k)){target=v(sh.x+sign*.065,.048,sh.z+.40);dir=v(0,0,1);normal=v(0,-1,0);}
     if(k==='heelTouch'){target=sh.clone().add(v(sign*.10,-.07,.48));dir=v(0,0,1);}
-    if(['hollow','hollowRock'].includes(k)){dir=v(0,.13,-1).normalize();target=sh.clone().addScaledVector(dir,reach);}
+    if(['hollow','hollowRock'].includes(k)){dir=torsoAxis.clone().add(v(0,.09,0)).normalize();target=sh.clone().addScaledVector(dir,reach);normal=chestFront.clone().negate();}
     if(k==='frogCrunch'){target=sh.clone().add(v(-sign*.025,.12,.28));}
     if(k==='russianTwist'){target=center.clone().add(v(sign*.075+.24*wave,.05,.29));dir=v(-sign*.2,0,1).normalize();}
     if(weighted){
@@ -1671,7 +1678,18 @@ function raiseMarchLeg(side,lift){
     targets[s]=target;
     setHand(s,target,dir,normal,v(sign*.8,0,.1));
    }
-   if(weighted){orientBell(bells.R,grip('L').add(grip('R')).multiplyScalar(.5),grip('L').sub(grip('R')));for(const s of sides)closeHand(s,bells.R,true,'horns');}
+   if(weighted){
+    const bell=bells.R,axis=chestRight.clone(),up=torsoAxis.clone().addScaledVector(axis,-torsoAxis.dot(axis)).normalize(),front=new THREE.Vector3().crossVectors(axis,up).normalize();
+    bell.quaternion.setFromRotationMatrix(new THREE.Matrix4().makeBasis(axis,up,front));
+    bell.position.copy(center).addScaledVector(torsoAxis,-.04).addScaledVector(chestFront,.24);
+    for(const s of sides){
+     const sign=s==='L'?1:-1,anchor=v(sign*.070,-.042,0).applyQuaternion(bell.quaternion).add(bell.position);
+     const normal=axis.clone().multiplyScalar(-sign),dir=up.clone();
+     let target=anchor.clone().addScaledVector(dir,-.072).addScaledVector(normal,-.015);
+     for(let i=0;i<4;i++){setHand(s,target,dir,normal,axis.clone().multiplyScalar(sign).addScaledVector(torsoAxis,-.3));const delta=anchor.clone().sub(grip(s));if(delta.length()<.004)break;target.add(delta.multiplyScalar(.78));}
+     closeHand(s,bell,true,'horns');
+    }
+   }
   }else{
    const bear=k==='bearPlank'||k==='birdCrunch',fore=k==='forearmPlank',up=k==='upDown';
    const upperLength=world(get('upperarm.R')).distanceTo(world(get('forearm.R'))),foreLength=world(get('forearm.R')).distanceTo(world(get('hand.R')));
@@ -1684,12 +1702,16 @@ function raiseMarchLeg(side,lift){
     else if(k==='birdCrunch'){const ext=Math.max(0,alt);setLeg(s,v(0,-Math.cos(ext*Math.PI/2),-Math.sin(ext*Math.PI/2)),v(0,0,-1),Math.PI/2);}
     else if(k==='mountain'||k==='crossMountain'){const a=alt;const ankle=v(h.x-(k==='crossMountain'?sign*.28*a:0),.12+.14*a,-.70+.75*a);leg(s,ankle,v(0,-1,1),qAxis(1,0,0,Math.PI/2).multiply(feet[s].q));}
     else if(k==='plankLeg'){const th=get('thigh.'+s),foot=get('foot.'+s);const ankle=world(foot);ankle.y+=.25*alt;leg(s,ankle,v(0,-1,0),qAxis(1,0,0,Math.PI/2).multiply(feet[s].q));}
-    else setWorldQ(get('foot.'+s),qAxis(1,0,0,Math.PI/2).multiply(feet[s].q));
+    else setWorldQ(get('foot.'+s),qAxis(1,0,0,fore?1.30:Math.PI/2).multiply(feet[s].q));
     const sh=world(get('upperarm.'+s));let target=v(sh.x,.045,sh.z),dir=v(0,0,1),normal=v(0,-1,0),pole=v(sign*.2,0,-1);
     if(fore||up){const f=fore?1:u;target.z+=foreLength*f;pole=v(0,-1,0);}
     if(k==='shoulderTaps'){target.lerp(world(get('upperarm.'+(s==='L'?'R':'L'))).add(v(0,-.03,.025)),other);normal=v(0,-1,0);}
     if(k==='birdCrunch'){const a=other*Math.PI/2;target=sh.clone().addScaledVector(v(0,-Math.cos(a),Math.sin(a)),armLen(s)-.015);if(other<.001)target.y=.045;}
-    setHand(s,target,dir,normal,pole);
+    if(fore){
+     const arm=get('upperarm.'+s),el=get('forearm.'+s),tw=get('forearm_twist.'+s),hand=get('hand.'+s),finger=digit(s,'middle','01');
+     aim(arm,el,v(0,-1,0));gltf.scene.updateMatrixWorld(true);
+     aim(el,tw,v(0,0,1));aim(tw,hand,v(0,0,1));if(finger)aim(hand,finger,v(0,0,1));alignGrip(s,v(0,-1,0));gltf.scene.updateMatrixWorld(true);
+    }else setHand(s,target,dir,normal,pole);
    }
   }
   bells.L.visible=false;bells.R.visible=weighted;ground.scale.setScalar(1.85);contactShadow.scale.setScalar(1.75);ground.visible=true;contactShadow.visible=true;gltf.scene.updateMatrixWorld(true);skin.skeleton.update();
@@ -1713,17 +1735,16 @@ function raiseMarchLeg(side,lift){
   // Bring lower ankle to floor level and use forearm length as the support target.
   const loFoot=()=>world(get('foot.'+lower)),loSh=()=>world(get('upperarm.'+lower));
   move(v(0,.065,-.70).sub(loFoot()));
-  const goalY=upperLength+.045,angle=Math.asin(Math.max(-.8,Math.min(.8,(goalY-loSh().y)/Math.max(.15,len))));
-  if(Math.abs(angle)>.002){turn(v(1,0,0),-angle);move(v(0,.065,-.70).sub(loFoot()));}
+  const goalY=upperLength+.045;for(let i=0;i<5;i++){const a=Math.asin(Math.max(-.5,Math.min(.5,(goalY-loSh().y)/Math.max(.15,len))));if(Math.abs(a)<.002)break;turn(v(1,0,0),-a);move(v(0,.065,-.70).sub(loFoot()));}
   // Bring the upper ankle close to the lower one so feet are stacked.
-  const highAnkle=loFoot().clone().add(v(0,.10,.025));
-  leg(higher,highAnkle,v(0,0,-1),wq(get('foot.'+lower)));
+  // Preserve both straight legs and their original side-specific foot rotations.
+  // Feet remain in their original side-specific orientations after the body roll.
   gltf.scene.updateMatrixWorld(true);
-  const s=loSh(),front=v(lower==='L'?-1:1,0,0),el=get('forearm.'+lower),arm=get('upperarm.'+lower),tw=get('forearm_twist.'+lower),hand=get('hand.'+lower);
+  const s=loSh(),front=new THREE.Vector3().crossVectors(world(get('upperarm.L')).sub(world(get('upperarm.R'))).normalize(),shoulder().sub(ankle()).normalize()).normalize(),el=get('forearm.'+lower),arm=get('upperarm.'+lower),tw=get('forearm_twist.'+lower),hand=get('hand.'+lower);
   aim(arm,el,v(0,-1,0));gltf.scene.updateMatrixWorld(true);
   aim(el,tw,front);aim(tw,hand,front);const finger=digit(lower,'middle','01');if(finger)aim(hand,finger,front);alignGrip(lower,v(0,-1,0));
   const upperSh=world(get('upperarm.'+higher)),hip=world(get('thigh.'+higher)),upperHand=get('hand.'+higher),upperFinger=digit(higher,'middle','01');
-  armIK(higher,hip.clone().add(v(0,.06,.09)),v(0,0,1));if(upperFinger)aim(upperHand,upperFinger,hip.clone().sub(upperSh).normalize());alignGrip(higher,v(0,-1,0));
+  const freeDir=v(0,1,0),freeLength=world(get('upperarm.'+higher)).distanceTo(world(get('forearm.'+higher)))+world(get('forearm.'+higher)).distanceTo(world(upperHand));armIK(higher,upperSh.clone().addScaledVector(freeDir,freeLength-.008),front);if(upperFinger)aim(upperHand,upperFinger,freeDir);alignGrip(higher,front);
   bells.L.visible=bells.R.visible=false;ground.scale.setScalar(1.85);contactShadow.scale.setScalar(1.75);ground.visible=true;contactShadow.visible=true;gltf.scene.updateMatrixWorld(true);skin.skeleton.update();
  }
 function poseBase(t){
