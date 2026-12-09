@@ -1222,7 +1222,16 @@ async function run(){
  const groupBy=new Map(dict.muscles.map(m=>[m.id,m.group]));let primary=new Set(mainGroups.split(' '));let secondary=new Set(assistGroups.split(' '));const colors=new Float32Array(geo.getAttribute('position').count*3);
  const bodyTone=new THREE.Color(0xbd927a);const neutral=new THREE.Color(0xaeb8ba),red=new THREE.Color(0xd83c38),orange=new THREE.Color(0xe88a32);
  const colorCache=new Map();
- function paintColors(){const cacheKey=kind+'|'+mainGroups+'|'+assistGroups;if(colorCache.has(cacheKey)){const attr=colorCache.get(cacheKey);colorCache.delete(cacheKey);colorCache.set(cacheKey,attr);geo.setAttribute('color',attr);return}const data=new Float32Array(colors.length);const palette=dict.parts.map(p=>{const group=groupBy.get(p.muscle);return primary.has(group)?red:secondary.has(group)||(assistGroups.includes('upper_back')&&p.muscle==='trapezius')||(kind==='hinge'&&p.muscle==='trapezius')?orange:bodyTone});for(let i=0;i<pid.count;i++){const id=pid.getX(i),c=id?palette[Math.floor((id-1)/2)]||bodyTone:bodyTone;data[i*3]=c.r;data[i*3+1]=c.g;data[i*3+2]=c.b}const attr=new THREE.BufferAttribute(data,3);colorCache.set(cacheKey,attr);if(colorCache.size>6)colorCache.delete(colorCache.keys().next().value);geo.setAttribute('color',attr)}
+ function curlMuscleColor(part,side,kind){
+  if(!part)return bodyTone;
+  const muscle=part.muscle,group=groupBy.get(muscle);
+  const working=kind!=='curlSingle'||side===1;
+  if(working&&['biceps_brachii','brachialis','brachioradialis'].includes(muscle))return red;
+  if(working&&(group==='forearms'||group==='hands'))return orange;
+  if(group==='abs')return orange;
+  return bodyTone;
+ }
+ function paintColors(){const cacheKey=kind+'|'+mainGroups+'|'+assistGroups;if(colorCache.has(cacheKey)){const attr=colorCache.get(cacheKey);colorCache.delete(cacheKey);colorCache.set(cacheKey,attr);geo.setAttribute('color',attr);return}const data=new Float32Array(colors.length);const isCurl=['curlShared','curlSingle','curlDouble'].includes(kind);const palette=dict.parts.map(p=>{const group=groupBy.get(p.muscle);return primary.has(group)?red:secondary.has(group)||(assistGroups.includes('upper_back')&&p.muscle==='trapezius')||(kind==='hinge'&&p.muscle==='trapezius')?orange:bodyTone});for(let i=0;i<pid.count;i++){const id=pid.getX(i),partIndex=Math.floor((id-1)/2),c=id?(isCurl?curlMuscleColor(dict.parts[partIndex],(id-1)%2,kind):palette[partIndex]||bodyTone):bodyTone;data[i*3]=c.r;data[i*3+1]=c.g;data[i*3+2]=c.b}const attr=new THREE.BufferAttribute(data,3);colorCache.set(cacheKey,attr);if(colorCache.size>6)colorCache.delete(colorCache.keys().next().value);geo.setAttribute('color',attr)}
  paintColors();skin.material=new THREE.MeshStandardMaterial({vertexColors:true,roughness:.82,metalness:0,side:THREE.DoubleSide});
  const bones=new Map(skin.skeleton.bones.map(b=>[b.name.replace(/_/g,'_'),b]));function get(name){const b=bones.get(name)||bones.get(name.replace('.',''));if(!b)throw Error('Hueso ausente: '+name);return b}
  const rest=skin.skeleton.bones.map(b=>({b,p:b.position.clone(),q:b.quaternion.clone()}));gltf.scene.updateMatrixWorld(true);
@@ -2395,7 +2404,7 @@ function posePattern(t,kind,marching,variant){
   window.kbRenderPreview=function(name,now,width=440){if(!Object.hasOwn(catalog,name)||catalog[name].previewMode==='text'||catalog[name].p[0].startsWith('master-')||!['active','draft'].includes(catalog[name].status))return false;selectEngine(name);const scale=Math.max(1,Math.min(896/220,width/220));const w=Math.round(220*scale),ht=Math.round(260*scale);if(renderer.domElement.width!==w||renderer.domElement.height!==ht)renderer.setSize(w,ht,false);const period=catalog[name].periodMs;const motionPhase=reduce?(kind==='kbRussian'?.25:kind==='kbCrunch'?.5:0):(now%period)/period;pose(motionPhase);render();parent.kbPaintFrame(name,renderer.domElement);return true};
   // Smoke test first frame before announcing readiness.
   selectEngine('Deadlift');pose(0);render();
-  parent.postMessage({type:'kb-engine-ready',version:'1.2',revision:'667'},location.origin);return;
+  parent.postMessage({type:'kb-engine-ready',version:'1.2',revision:'668'},location.origin);return;
  }
  resize();new ResizeObserver(resize).observe(stage);pose(0);render();snapshot(performance.now());if(embed==='detail')parent.postMessage({type:'kb-detail-ready',version:'1.2'},location.origin);
  document.querySelectorAll('button,select,input').forEach(e=>e.disabled=false);updateGripControl();
