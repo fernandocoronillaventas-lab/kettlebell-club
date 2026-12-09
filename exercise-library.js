@@ -21,7 +21,10 @@ window.KB_LIBRARY = {
       "status": "active",
       "quality": "visual-review-pending",
       "url": "https://tapstart.app/exercises/deadlift/",
-      "source": "Tapstart · variante con una pesa"
+      "source": "Tapstart · variante con una pesa",
+      "libraryGroup": "Piernas y glúteos",
+      "trainingPattern": "Bisagra de cadera",
+      "trainingFocus": "Fuerza de cadena posterior y extensión de rodillas; controla la bajada."
     },
     "Double row": {
       "es": "Remo doble",
@@ -41,7 +44,10 @@ window.KB_LIBRARY = {
       "status": "active",
       "quality": "visual-review-pending",
       "url": "https://ymove.app/resources/kettlebell-exercises",
-      "source": "Your Move · Double Kettlebell Row"
+      "source": "Your Move · Double Kettlebell Row",
+      "libraryGroup": "Espalda",
+      "trainingPattern": "Tirón horizontal",
+      "trainingFocus": "Fuerza e hipertrofia de dorsales y espalda alta; bíceps secundarios."
     },
     "Goblet squat": {
       "es": "Sentadilla goblet",
@@ -61,7 +67,10 @@ window.KB_LIBRARY = {
       "status": "active",
       "quality": "visual-review-pending",
       "url": "https://tapstart.app/exercises/goblet-squat/",
-      "source": "Tapstart · Goblet squat"
+      "source": "Tapstart · Goblet squat",
+      "libraryGroup": "Piernas y glúteos",
+      "trainingPattern": "Sentadilla",
+      "trainingFocus": "Fuerza de cuádriceps y glúteos con carga anterior."
     },
     "Russian swing": {
       "es": "Balanceo ruso",
@@ -81,7 +90,10 @@ window.KB_LIBRARY = {
       "status": "active",
       "quality": "visual-review-pending",
       "url": "https://www.youtube.com/watch?v=yHxcTn1UeAc",
-      "source": "StrongFirst · Swing Basics"
+      "source": "StrongFirst · Swing Basics",
+      "libraryGroup": "Potencia y cuerpo completo",
+      "trainingPattern": "Bisagra explosiva",
+      "trainingFocus": "Potencia posterior y acondicionamiento; requiere técnica."
     },
     "Farmer hold": {
       "es": "Sostén bilateral",
@@ -99,7 +111,10 @@ window.KB_LIBRARY = {
       "level": "básico",
       "periodMs": 3600,
       "status": "active",
-      "quality": "visual-review-pending"
+      "quality": "visual-review-pending",
+      "libraryGroup": "Agarre y estabilidad",
+      "trainingPattern": "Sostén estático",
+      "trainingFocus": "Resistencia de agarre y estabilización bajo carga."
     },
     "Romanian deadlift": {
       "es": "Peso muerto rumano",
@@ -119,7 +134,10 @@ window.KB_LIBRARY = {
       "status": "active",
       "quality": "visual-review-pending",
       "url": "https://tapstart.app/exercises/romanian-deadlift/",
-      "source": "Tapstart · Peso muerto rumano"
+      "source": "Tapstart · Peso muerto rumano",
+      "libraryGroup": "Piernas y glúteos",
+      "trainingPattern": "Bisagra de cadera",
+      "trainingFocus": "Hipertrofia de isquiotibiales y glúteos mediante descenso controlado."
     },
     "Front rack squat": {
       "es": "Sentadilla en rack",
@@ -139,7 +157,10 @@ window.KB_LIBRARY = {
       "status": "active",
       "quality": "visual-review-pending",
       "url": "https://tapstart.app/exercises/front-squat/",
-      "source": "Tapstart · Front squat"
+      "source": "Tapstart · Front squat",
+      "libraryGroup": "Piernas y glúteos",
+      "trainingPattern": "Sentadilla en rack",
+      "trainingFocus": "Fuerza de piernas y estabilidad del tronco bajo carga."
     },
     "Reverse lunge": {
       "es": "Zancada hacia atrás",
@@ -159,7 +180,10 @@ window.KB_LIBRARY = {
       "status": "active",
       "quality": "visual-review-pending",
       "url": "https://tapstart.app/exercises/reverse-lunge/",
-      "source": "Tapstart · Zancada hacia atrás"
+      "source": "Tapstart · Zancada hacia atrás",
+      "libraryGroup": "Piernas y glúteos",
+      "trainingPattern": "Zancada unilateral",
+      "trainingFocus": "Fuerza unilateral y control de cadera y rodilla."
     },
     "B-stance deadlift": {
       "es": "Peso muerto con apoyo",
@@ -179,7 +203,10 @@ window.KB_LIBRARY = {
       "status": "active",
       "quality": "visual-review-pending",
       "url": "https://tapstart.app/exercises/romanian-deadlift/",
-      "source": "Tapstart · Bisagra rumana (variante base, no B-stance)"
+      "source": "Tapstart · Bisagra rumana (variante base, no B-stance)",
+      "libraryGroup": "Piernas y glúteos",
+      "trainingPattern": "Bisagra unilateral asistida",
+      "trainingFocus": "Carga asimétrica de glúteos e isquiotibiales, equilibrio."
     },
     "Glute bridge": {
       "es": "Puente de glúteos",
@@ -199,7 +226,10 @@ window.KB_LIBRARY = {
       "status": "active",
       "quality": "visual-review-pending",
       "url": "https://tapstart.app/exercises/glute-bridge/",
-      "source": "Tapstart · Puente de glúteos"
+      "source": "Tapstart · Puente de glúteos",
+      "libraryGroup": "Piernas y glúteos",
+      "trainingPattern": "Extensión de cadera",
+      "trainingFocus": "Fuerza localizada de glúteos; activación específica opcional, no calentamiento universal."
     },
     "Front rack hold": {
       "es": "Sostén en rack",
@@ -217,7 +247,10 @@ window.KB_LIBRARY = {
       "level": "intermedio",
       "periodMs": 3600,
       "status": "active",
-      "quality": "visual-review-pending"
+      "quality": "visual-review-pending",
+      "libraryGroup": "Agarre y estabilidad",
+      "trainingPattern": "Sostén en rack",
+      "trainingFocus": "Resistencia postural y estabilidad del tronco y hombros."
     },
     "Single arm row": {
       "es": "Remo unilateral",
@@ -237,7 +270,10 @@ window.KB_LIBRARY = {
       "status": "active",
       "quality": "visual-review-pending",
       "url": "https://tapstart.app/exercises/row/",
-      "source": "Tapstart · Remo unilateral"
+      "source": "Tapstart · Remo unilateral",
+      "libraryGroup": "Espalda",
+      "trainingPattern": "Tirón horizontal",
+      "trainingFocus": "Fuerza e hipertrofia de dorsales y espalda alta; bíceps secundarios."
     },
     "Clean & press": {
       "es": "Cargada y press",
@@ -257,7 +293,10 @@ window.KB_LIBRARY = {
       "status": "active",
       "quality": "visual-review-pending",
       "url": "https://www.acefitness.org/resources/everyone/exercise-library/383/clean-and-press/",
-      "source": "ACE Fitness · Clean and press"
+      "source": "ACE Fitness · Clean and press",
+      "libraryGroup": "Hombros",
+      "trainingPattern": "Cargada y empuje vertical",
+      "trainingFocus": "Potencia de cadera y fuerza de hombros y tríceps."
     },
     "Floor press": {
       "es": "Press de suelo",
@@ -277,7 +316,10 @@ window.KB_LIBRARY = {
       "status": "active",
       "quality": "visual-review-pending",
       "url": "https://tapstart.app/exercises/floor-press/",
-      "source": "Tapstart · Floor press"
+      "source": "Tapstart · Floor press",
+      "libraryGroup": "Pecho",
+      "trainingPattern": "Empuje horizontal",
+      "trainingFocus": "Fuerza e hipertrofia de pectoral y tríceps."
     },
     "Gorilla row": {
       "es": "Remo alterno",
@@ -297,7 +339,10 @@ window.KB_LIBRARY = {
       "status": "active",
       "quality": "visual-review-pending",
       "url": "https://tapstart.app/exercises/gorilla-row/",
-      "source": "Tapstart · Gorilla row"
+      "source": "Tapstart · Gorilla row",
+      "libraryGroup": "Espalda",
+      "trainingPattern": "Tirón alternado",
+      "trainingFocus": "Espalda y control del tronco en apoyo asimétrico."
     },
     "Push-up": {
       "es": "Flexión de pecho",
@@ -315,7 +360,10 @@ window.KB_LIBRARY = {
       "level": "intermedio",
       "periodMs": 3600,
       "status": "active",
-      "quality": "visual-review-pending"
+      "quality": "visual-review-pending",
+      "libraryGroup": "Pecho",
+      "trainingPattern": "Empuje horizontal",
+      "trainingFocus": "Fuerza de pecho y tríceps; se puede escalar con rodillas."
     },
     "Single arm swing": {
       "es": "Balanceo unilateral",
@@ -335,7 +383,10 @@ window.KB_LIBRARY = {
       "status": "active",
       "quality": "visual-review-pending",
       "url": "https://www.youtube.com/watch?v=Kuxabrl16DM&t=270s",
-      "source": "SET FOR SET · One arm swing (4:30)"
+      "source": "SET FOR SET · One arm swing (4:30)",
+      "libraryGroup": "Potencia y cuerpo completo",
+      "trainingPattern": "Bisagra explosiva",
+      "trainingFocus": "Potencia posterior y control del tronco; requiere técnica."
     },
     "Clean": {
       "es": "Cargada",
@@ -355,7 +406,10 @@ window.KB_LIBRARY = {
       "status": "active",
       "quality": "visual-review-pending",
       "url": "https://smartworkout.app/es/biblioteca-ejercicios/piernas/clean-con-kettlebell",
-      "source": "SmartWorkout · Cargada"
+      "source": "SmartWorkout · Cargada",
+      "libraryGroup": "Potencia y cuerpo completo",
+      "trainingPattern": "Cargada",
+      "trainingFocus": "Potencia de cadera y coordinación de la recepción en rack."
     },
     "Suitcase hold": {
       "es": "Sostén unilateral",
@@ -378,7 +432,10 @@ window.KB_LIBRARY = {
       "coreLibrary": true,
       "coreEquipment": 1,
       "coreLevel": "básico",
-      "coreRank": 9
+      "coreRank": 9,
+      "libraryGroup": "Abdomen y core",
+      "trainingPattern": "Antiflexión lateral",
+      "trainingFocus": "Estabilidad lateral del tronco y agarre unilateral, sin caminar."
     },
     "Sumo deadlift": {
       "es": "Peso muerto sumo",
@@ -398,7 +455,10 @@ window.KB_LIBRARY = {
       "status": "active",
       "quality": "visual-review-pending",
       "url": "https://tapstart.app/exercises/sumo-deadlift/",
-      "source": "Tapstart · Sumo deadlift"
+      "source": "Tapstart · Sumo deadlift",
+      "libraryGroup": "Piernas y glúteos",
+      "trainingPattern": "Peso muerto de base amplia",
+      "trainingFocus": "Extensión de cadera y rodilla; énfasis en glúteos y aductores."
     },
     "Lateral lunge": {
       "es": "Zancada lateral",
@@ -418,7 +478,10 @@ window.KB_LIBRARY = {
       "status": "active",
       "quality": "visual-review-pending",
       "url": "https://tapstart.app/exercises/lateral-lunge/",
-      "source": "Tapstart · Zancada lateral"
+      "source": "Tapstart · Zancada lateral",
+      "libraryGroup": "Piernas y glúteos",
+      "trainingPattern": "Zancada lateral",
+      "trainingFocus": "Fuerza en plano frontal y control de aductores."
     },
     "Standing Twist": {
       "es": "Giro de tronco de pie",
@@ -438,7 +501,10 @@ window.KB_LIBRARY = {
       "status": "active",
       "quality": "user-visual-approved",
       "source": "Video de referencia aportado por Fernando: Kettlebell Gladiator Exercises; adaptación controlada",
-      "libraryHidden": true
+      "libraryHidden": true,
+      "libraryGroup": "Abdomen y core",
+      "trainingPattern": "Rotación controlada",
+      "trainingFocus": "Oblicuos y coordinación torácica."
     },
     "Kettlebell Halo": {
       "es": "Halo con kettlebell",
@@ -457,7 +523,10 @@ window.KB_LIBRARY = {
       "periodMs": 6000,
       "status": "draft",
       "quality": "visual-review-pending",
-      "source": "Video de referencia aportado por Fernando: Kettlebell Gladiator Exercises; adaptación controlada"
+      "source": "Video de referencia aportado por Fernando: Kettlebell Gladiator Exercises; adaptación controlada",
+      "libraryGroup": "Movilidad",
+      "trainingPattern": "Movilidad de hombros",
+      "trainingFocus": "Control de cintura escapular con carga ligera."
     },
     "Standing Pullover": {
       "es": "Pullover de pie",
@@ -476,7 +545,10 @@ window.KB_LIBRARY = {
       "periodMs": 4800,
       "status": "active",
       "quality": "user-visual-approved",
-      "source": "Video de referencia aportado por Fernando: Kettlebell Gladiator Exercises; adaptación controlada"
+      "source": "Video de referencia aportado por Fernando: Kettlebell Gladiator Exercises; adaptación controlada",
+      "libraryGroup": "Espalda",
+      "trainingPattern": "Extensión de hombro",
+      "trainingFocus": "Dorsal y control del hombro; requiere carga ligera y rango tolerado."
     },
     "Overhead Triceps Extension": {
       "es": "Extensión de tríceps sobre cabeza",
@@ -495,7 +567,10 @@ window.KB_LIBRARY = {
       "periodMs": 4800,
       "status": "active",
       "quality": "user-visual-approved",
-      "source": "Video de referencia aportado por Fernando: Kettlebell Gladiator Exercises; adaptación controlada"
+      "source": "Video de referencia aportado por Fernando: Kettlebell Gladiator Exercises; adaptación controlada",
+      "libraryGroup": "Brazos",
+      "trainingPattern": "Extensión de codo",
+      "trainingFocus": "Tríceps; requiere carga manejable."
     },
     "Double front rack squat": {
       "es": "Sentadilla con dos pesas en rack",
@@ -515,7 +590,10 @@ window.KB_LIBRARY = {
       "status": "active",
       "quality": "user-visual-approved",
       "source": "Variante bilateral experimental del patrón Front rack squat",
-      "variantOf": "Front rack squat"
+      "variantOf": "Front rack squat",
+      "libraryGroup": "Piernas y glúteos",
+      "trainingPattern": "Sentadilla en rack",
+      "trainingFocus": "Fuerza de piernas y estabilidad del tronco bajo carga."
     },
     "Double front rack hold": {
       "es": "Sostén bilateral en rack",
@@ -535,7 +613,10 @@ window.KB_LIBRARY = {
       "status": "active",
       "quality": "user-visual-approved",
       "source": "Variante bilateral experimental del patrón Front rack hold",
-      "variantOf": "Front rack hold"
+      "variantOf": "Front rack hold",
+      "libraryGroup": "Agarre y estabilidad",
+      "trainingPattern": "Sostén en rack",
+      "trainingFocus": "Resistencia postural y estabilidad del tronco y hombros."
     },
     "Double kettlebell swing": {
       "es": "Balanceo con dos pesas",
@@ -555,7 +636,10 @@ window.KB_LIBRARY = {
       "status": "active",
       "quality": "user-visual-approved",
       "source": "Variante bilateral experimental del patrón Single arm swing",
-      "variantOf": "Single arm swing"
+      "variantOf": "Single arm swing",
+      "libraryGroup": "Potencia y cuerpo completo",
+      "trainingPattern": "Bisagra explosiva",
+      "trainingFocus": "Potencia posterior y control del tronco; requiere técnica."
     },
     "Double clean": {
       "es": "Cargada doble",
@@ -575,7 +659,10 @@ window.KB_LIBRARY = {
       "status": "active",
       "quality": "user-visual-approved",
       "source": "Variante bilateral experimental del patrón Clean",
-      "variantOf": "Clean"
+      "variantOf": "Clean",
+      "libraryGroup": "Potencia y cuerpo completo",
+      "trainingPattern": "Cargada",
+      "trainingFocus": "Potencia de cadera y coordinación de la recepción en rack."
     },
     "Double clean & press": {
       "es": "Cargada y press doble",
@@ -595,7 +682,10 @@ window.KB_LIBRARY = {
       "status": "active",
       "quality": "user-visual-approved",
       "source": "Variante bilateral experimental del patrón Clean & press",
-      "variantOf": "Clean & press"
+      "variantOf": "Clean & press",
+      "libraryGroup": "Hombros",
+      "trainingPattern": "Cargada y empuje vertical",
+      "trainingFocus": "Potencia de cadera y fuerza de hombros y tríceps."
     },
     "Double floor press": {
       "es": "Press de suelo doble",
@@ -615,7 +705,10 @@ window.KB_LIBRARY = {
       "status": "active",
       "quality": "user-visual-approved",
       "source": "Variante bilateral experimental del patrón Floor press",
-      "variantOf": "Floor press"
+      "variantOf": "Floor press",
+      "libraryGroup": "Pecho",
+      "trainingPattern": "Empuje horizontal",
+      "trainingFocus": "Fuerza e hipertrofia de pectoral y tríceps."
     },
     "Double B-stance deadlift": {
       "es": "Peso muerto con apoyo y dos pesas",
@@ -635,7 +728,10 @@ window.KB_LIBRARY = {
       "status": "active",
       "quality": "user-visual-approved",
       "source": "Variante bilateral experimental del patrón B-stance deadlift",
-      "variantOf": "B-stance deadlift"
+      "variantOf": "B-stance deadlift",
+      "libraryGroup": "Piernas y glúteos",
+      "trainingPattern": "Bisagra unilateral asistida",
+      "trainingFocus": "Carga asimétrica de glúteos e isquiotibiales, equilibrio."
     },
     "Double reverse lunge": {
       "es": "Zancada hacia atrás con dos pesas",
@@ -655,7 +751,10 @@ window.KB_LIBRARY = {
       "status": "active",
       "quality": "user-visual-approved",
       "source": "Variante bilateral experimental del patrón Reverse lunge",
-      "variantOf": "Reverse lunge"
+      "variantOf": "Reverse lunge",
+      "libraryGroup": "Piernas y glúteos",
+      "trainingPattern": "Zancada unilateral",
+      "trainingFocus": "Fuerza unilateral y control de cadera y rodilla."
     },
     "Double lateral lunge": {
       "es": "Zancada lateral con dos pesas",
@@ -675,7 +774,10 @@ window.KB_LIBRARY = {
       "status": "active",
       "quality": "user-visual-approved",
       "source": "Variante bilateral experimental del patrón Lateral lunge",
-      "variantOf": "Lateral lunge"
+      "variantOf": "Lateral lunge",
+      "libraryGroup": "Piernas y glúteos",
+      "trainingPattern": "Zancada lateral",
+      "trainingFocus": "Fuerza en plano frontal y control de aductores."
     },
     "Double sumo deadlift": {
       "es": "Peso muerto sumo con dos pesas",
@@ -695,7 +797,10 @@ window.KB_LIBRARY = {
       "status": "active",
       "quality": "user-visual-approved",
       "source": "Variante bilateral experimental del patrón Sumo deadlift",
-      "variantOf": "Sumo deadlift"
+      "variantOf": "Sumo deadlift",
+      "libraryGroup": "Piernas y glúteos",
+      "trainingPattern": "Peso muerto de base amplia",
+      "trainingFocus": "Extensión de cadera y rodilla; énfasis en glúteos y aductores."
     },
     "Suitcase march": {
       "es": "Marcha estática unilateral",
@@ -715,7 +820,10 @@ window.KB_LIBRARY = {
       "status": "active",
       "quality": "visual-review-pending",
       "source": "Marcha estacionaria controlada; adaptación del patrón Suitcase hold",
-      "variantOf": "Suitcase hold"
+      "variantOf": "Suitcase hold",
+      "libraryGroup": "Agarre y estabilidad",
+      "trainingPattern": "Marcha cargada",
+      "trainingFocus": "Equilibrio dinámico y agarre; no programar en espacio silencioso."
     },
     "Farmer march": {
       "es": "Marcha estática con dos pesas",
@@ -735,7 +843,10 @@ window.KB_LIBRARY = {
       "status": "active",
       "quality": "visual-review-pending",
       "source": "Marcha estacionaria controlada; adaptación del patrón Farmer hold",
-      "variantOf": "Farmer hold"
+      "variantOf": "Farmer hold",
+      "libraryGroup": "Agarre y estabilidad",
+      "trainingPattern": "Marcha cargada",
+      "trainingFocus": "Equilibrio dinámico y agarre; no programar en espacio silencioso."
     },
     "Goblet march": {
       "es": "Marcha estática con pesa al pecho",
@@ -755,7 +866,10 @@ window.KB_LIBRARY = {
       "status": "active",
       "quality": "visual-review-pending",
       "source": "Marcha estacionaria controlada; adaptación del patrón Goblet squat",
-      "variantOf": "Goblet squat"
+      "variantOf": "Goblet squat",
+      "libraryGroup": "Agarre y estabilidad",
+      "trainingPattern": "Marcha cargada",
+      "trainingFocus": "Equilibrio dinámico; no programar en espacio silencioso."
     },
     "Front rack march": {
       "es": "Marcha estática en rack unilateral",
@@ -775,7 +889,10 @@ window.KB_LIBRARY = {
       "status": "active",
       "quality": "visual-review-pending",
       "source": "Marcha estacionaria controlada; adaptación del patrón Front rack hold",
-      "variantOf": "Front rack hold"
+      "variantOf": "Front rack hold",
+      "libraryGroup": "Agarre y estabilidad",
+      "trainingPattern": "Marcha cargada",
+      "trainingFocus": "Estabilidad dinámica; no programar en espacio silencioso."
     },
     "Double front rack march": {
       "es": "Marcha estática en rack bilateral",
@@ -795,7 +912,10 @@ window.KB_LIBRARY = {
       "status": "active",
       "quality": "visual-review-pending",
       "source": "Marcha estacionaria controlada; adaptación del patrón Double front rack hold",
-      "variantOf": "Double front rack hold"
+      "variantOf": "Double front rack hold",
+      "libraryGroup": "Agarre y estabilidad",
+      "trainingPattern": "Marcha cargada",
+      "trainingFocus": "Estabilidad dinámica; no programar en espacio silencioso."
     },
     "High plank": {
       "es": "Plancha alta",
@@ -816,7 +936,10 @@ window.KB_LIBRARY = {
       "variantOf": "Push-up",
       "quality": "visual-review-pending",
       "source": "Postura isométrica derivada del modelo de flexión",
-      "libraryHidden": true
+      "libraryHidden": true,
+      "libraryGroup": "Abdomen y core",
+      "trainingPattern": "Antiextensión",
+      "trainingFocus": "Estabilidad isométrica del tronco."
     },
     "Dead bug": {
       "es": "Dead bug alternado",
@@ -841,7 +964,10 @@ window.KB_LIBRARY = {
       "coreLibrary": true,
       "coreEquipment": 0,
       "coreLevel": "básico",
-      "coreRank": 6
+      "coreRank": 6,
+      "libraryGroup": "Abdomen y core",
+      "trainingPattern": "Antiextensión y coordinación",
+      "trainingFocus": "Control de pelvis y columna con extremidades alternas."
     },
     "Bird dog": {
       "es": "Bird dog alternado",
@@ -862,7 +988,10 @@ window.KB_LIBRARY = {
       "quality": "visual-review-pending",
       "source": "Animación articulada de core",
       "variantOf": "Push-up",
-      "libraryHidden": true
+      "libraryHidden": true,
+      "libraryGroup": "Abdomen y core",
+      "trainingPattern": "Antirrotación",
+      "trainingFocus": "Control del tronco en cuadrupedia y coordinación contralateral."
     },
     "Wide push-up": {
       "es": "Lagartija con manos amplias",
@@ -882,7 +1011,10 @@ window.KB_LIBRARY = {
       "status": "active",
       "quality": "visual-review-pending",
       "source": "Variante nueva para revisión anatómica",
-      "variantOf": "Push-up"
+      "variantOf": "Push-up",
+      "libraryGroup": "Pecho",
+      "trainingPattern": "Empuje horizontal amplio",
+      "trainingFocus": "Trabajo de pecho con rango cómodo; no forzar hombros."
     },
     "Close-grip push-up": {
       "es": "Lagartija de agarre cerrado",
@@ -902,7 +1034,10 @@ window.KB_LIBRARY = {
       "status": "active",
       "quality": "visual-review-pending",
       "source": "Variante nueva para revisión anatómica",
-      "variantOf": "Push-up"
+      "variantOf": "Push-up",
+      "libraryGroup": "Brazos",
+      "trainingPattern": "Empuje horizontal cerrado",
+      "trainingFocus": "Énfasis relativo en tríceps, además de pecho."
     },
     "Two-hand kettlebell curl": {
       "es": "Curl de bíceps con ambas manos",
@@ -922,7 +1057,10 @@ window.KB_LIBRARY = {
       "status": "active",
       "quality": "visual-review-pending",
       "source": "Variante nueva para revisión anatómica",
-      "variantOf": "Standing Pullover"
+      "variantOf": "Standing Pullover",
+      "libraryGroup": "Brazos",
+      "trainingPattern": "Flexión de codo",
+      "trainingFocus": "Bíceps y flexores del codo; usar carga que permita ejecución estricta."
     },
     "Single arm kettlebell curl": {
       "es": "Curl unilateral de bíceps",
@@ -942,7 +1080,10 @@ window.KB_LIBRARY = {
       "status": "draft",
       "quality": "visual-review-pending",
       "source": "Variante nueva para revisión anatómica",
-      "variantOf": "Single arm row"
+      "variantOf": "Single arm row",
+      "libraryGroup": "Brazos",
+      "trainingPattern": "Flexión de codo unilateral",
+      "trainingFocus": "Bíceps y control unilateral."
     },
     "Double kettlebell curl": {
       "es": "Curl bilateral de bíceps",
@@ -962,7 +1103,10 @@ window.KB_LIBRARY = {
       "status": "draft",
       "quality": "visual-review-pending",
       "source": "Variante nueva para revisión anatómica",
-      "variantOf": "Double row"
+      "variantOf": "Double row",
+      "libraryGroup": "Brazos",
+      "trainingPattern": "Flexión de codo bilateral",
+      "trainingFocus": "Bíceps de ambos brazos con control."
     },
     "Reverse crunch": {
       "es": "Abdominal inverso",
@@ -987,7 +1131,10 @@ window.KB_LIBRARY = {
       "quality": "visual-review-pending",
       "source": "Animación articulada · revisión visual pendiente",
       "variantOf": "High plank",
-      "coreRank": 1
+      "coreRank": 1,
+      "libraryGroup": "Abdomen y core",
+      "trainingPattern": "Flexión de tronco y pelvis",
+      "trainingFocus": "Control abdominal con retroversión pélvica."
     },
     "Bicycle crunch": {
       "es": "Abdominal bicicleta",
@@ -1012,7 +1159,10 @@ window.KB_LIBRARY = {
       "quality": "user-reviewed",
       "source": "Animación revisada por el usuario en V660; uso condicionado a tolerancia y valoración de molestias",
       "variantOf": "High plank",
-      "coreRank": 3
+      "coreRank": 3,
+      "libraryGroup": "Abdomen y core",
+      "trainingPattern": "Flexión y rotación",
+      "trainingFocus": "Oblicuos y recto abdominal con alternancia."
     },
     "Lying leg raise": {
       "es": "Elevación de piernas",
@@ -1037,7 +1187,10 @@ window.KB_LIBRARY = {
       "quality": "visual-review-pending",
       "source": "Animación articulada · revisión visual pendiente",
       "variantOf": "High plank",
-      "coreRank": 7
+      "coreRank": 7,
+      "libraryGroup": "Abdomen y core",
+      "trainingPattern": "Control de pelvis",
+      "trainingFocus": "Flexores de cadera y abdomen estabilizador; evitar arqueo lumbar."
     },
     "Hollow body hold": {
       "es": "Sostén abdominal hueco",
@@ -1062,7 +1215,10 @@ window.KB_LIBRARY = {
       "quality": "visual-review-pending",
       "source": "Animación articulada · revisión visual pendiente",
       "variantOf": "High plank",
-      "coreRank": 10
+      "coreRank": 10,
+      "libraryGroup": "Abdomen y core",
+      "trainingPattern": "Antiextensión",
+      "trainingFocus": "Resistencia isométrica del tronco."
     },
     "Side plank": {
       "es": "Plancha lateral",
@@ -1087,7 +1243,10 @@ window.KB_LIBRARY = {
       "quality": "visual-review-pending",
       "source": "Postura lateral articulada · revisión visual pendiente",
       "coreRank": 4,
-      "variantOf": "High plank"
+      "variantOf": "High plank",
+      "libraryGroup": "Abdomen y core",
+      "trainingPattern": "Antiflexión lateral",
+      "trainingFocus": "Oblicuos y estabilidad lateral."
     },
     "Forearm plank": {
       "es": "Plancha sobre antebrazos",
@@ -1112,7 +1271,10 @@ window.KB_LIBRARY = {
       "quality": "visual-review-pending",
       "source": "Animación articulada · revisión visual pendiente",
       "variantOf": "High plank",
-      "coreRank": 2
+      "coreRank": 2,
+      "libraryGroup": "Abdomen y core",
+      "trainingPattern": "Antiextensión",
+      "trainingFocus": "Estabilidad isométrica en antebrazos."
     },
     "Kettlebell crunch": {
       "es": "Abdominal corto con pesa",
@@ -1137,7 +1299,10 @@ window.KB_LIBRARY = {
       "quality": "visual-review-pending",
       "source": "Perfil específico con objetivos de agarre bilateral y pies fijos; revisión visual pendiente",
       "variantOf": "High plank",
-      "coreRank": 5
+      "coreRank": 5,
+      "libraryGroup": "Abdomen y core",
+      "trainingPattern": "Flexión de tronco con carga",
+      "trainingFocus": "Recto abdominal; carga ligera y técnica."
     },
     "Kettlebell Russian twist": {
       "es": "Giro ruso con pesa",
@@ -1162,7 +1327,10 @@ window.KB_LIBRARY = {
       "quality": "visual-review-pending",
       "source": "Agarre articulado fijo de V666; postura sentada más erguida y compensación cervical, revisión visual pendiente",
       "variantOf": "High plank",
-      "coreRank": 8
+      "coreRank": 8,
+      "libraryGroup": "Abdomen y core",
+      "trainingPattern": "Rotación con carga",
+      "trainingFocus": "Oblicuos; carga ligera y control, sin forzar."
     },
     "Bodyweight squat": {
       "es": "Sentadilla sin peso",
@@ -1179,11 +1347,14 @@ window.KB_LIBRARY = {
       "grip": "sin pesa",
       "level": "básico",
       "periodMs": 3600,
-      "status": "draft",
-      "quality": "visual-review-pending",
+      "status": "active",
+      "quality": "user-reviewed",
       "url": "https://www.acefitness.org/resources/everyone/exercise-library/",
       "source": "ACE · Bodyweight Squat; adaptación del patrón de sentadilla existente",
-      "variantOf": "Goblet squat"
+      "variantOf": "Goblet squat",
+      "libraryGroup": "Piernas y glúteos",
+      "trainingPattern": "Sentadilla sin peso",
+      "trainingFocus": "Activación dinámica y práctica de la mecánica de sentadilla."
     },
     "Alternating reverse lunge": {
       "es": "Zancada atrás alternada sin peso",
@@ -1200,11 +1371,14 @@ window.KB_LIBRARY = {
       "grip": "sin pesa",
       "level": "básico",
       "periodMs": 7200,
-      "status": "draft",
-      "quality": "visual-review-pending",
+      "status": "active",
+      "quality": "user-reviewed",
       "url": "https://www.acefitness.org/resources/everyone/exercise-library/319/reverse-lunge/",
       "source": "Perfil alternado de zancada sin peso; brazos libres con rotaciones nativas de codo, antebrazo y mano, revisión visual pendiente",
-      "variantOf": "Reverse lunge"
+      "variantOf": "Reverse lunge",
+      "libraryGroup": "Piernas y glúteos",
+      "trainingPattern": "Zancada alternada",
+      "trainingFocus": "Activación dinámica, equilibrio y control unilateral."
     },
     "Crunch": {
       "es": "Abdominal corto sin peso",
@@ -1225,12 +1399,15 @@ window.KB_LIBRARY = {
       "grip": "sin pesa",
       "level": "básico",
       "periodMs": 4500,
-      "status": "draft",
-      "quality": "visual-review-pending",
+      "status": "active",
+      "quality": "user-reviewed",
       "source": "ACE · Crunch; adaptación sin carga del perfil KB",
       "variantOf": "Kettlebell crunch",
       "coreRank": 11,
-      "url": "https://www.acefitness.org/resources/everyone/exercise-library/52/crunch/"
+      "url": "https://www.acefitness.org/resources/everyone/exercise-library/52/crunch/",
+      "libraryGroup": "Abdomen y core",
+      "trainingPattern": "Flexión de tronco",
+      "trainingFocus": "Recto abdominal, elevación controlada de omóplatos."
     },
     "Russian twist": {
       "es": "Giro ruso sin peso",
@@ -1251,12 +1428,15 @@ window.KB_LIBRARY = {
       "grip": "sin pesa",
       "level": "básico",
       "periodMs": 7000,
-      "status": "draft",
-      "quality": "visual-review-pending",
+      "status": "active",
+      "quality": "user-reviewed",
       "source": "NASM · Russian Twist; adaptación sin carga del perfil KB",
       "variantOf": "Kettlebell Russian twist",
       "coreRank": 12,
-      "url": "https://www.nasm.org/resource-center/exercise-library/russian-twist"
+      "url": "https://www.nasm.org/resource-center/exercise-library/russian-twist",
+      "libraryGroup": "Abdomen y core",
+      "trainingPattern": "Rotación controlada",
+      "trainingFocus": "Oblicuos y coordinación torácica; no forzar amplitud."
     },
     "Kettlebell alternating reverse lunge": {
       "es": "Zancada atrás alternada con una pesa",
@@ -1273,11 +1453,14 @@ window.KB_LIBRARY = {
       "grip": "goblet",
       "level": "intermedio",
       "periodMs": 7200,
-      "status": "draft",
-      "quality": "visual-review-pending",
+      "status": "active",
+      "quality": "user-reviewed",
       "url": "https://tapstart.app/exercises/reverse-lunge/",
       "source": "Variante alternada del patrón de zancada ya existente; agarre original conservado",
-      "variantOf": "Reverse lunge"
+      "variantOf": "Reverse lunge",
+      "libraryGroup": "Piernas y glúteos",
+      "trainingPattern": "Zancada alternada",
+      "trainingFocus": "Fuerza unilateral, equilibrio y resistencia muscular con carga."
     },
     "Double kettlebell alternating reverse lunge": {
       "es": "Zancada atrás alternada con dos pesas",
@@ -1294,10 +1477,13 @@ window.KB_LIBRARY = {
       "grip": "lateral",
       "level": "avanzado",
       "periodMs": 7200,
-      "status": "draft",
-      "quality": "visual-review-pending",
+      "status": "active",
+      "quality": "user-reviewed",
       "source": "Variante alternada del patrón de zancada ya existente; agarre original conservado",
-      "variantOf": "Double reverse lunge"
+      "variantOf": "Double reverse lunge",
+      "libraryGroup": "Piernas y glúteos",
+      "trainingPattern": "Zancada alternada",
+      "trainingFocus": "Fuerza unilateral, equilibrio y resistencia muscular con carga."
     }
   }
 };
