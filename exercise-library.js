@@ -1163,6 +1163,100 @@ window.KB_LIBRARY = {
       "source": "Agarre articulado fijo de V666; postura sentada más erguida y compensación cervical, revisión visual pendiente",
       "variantOf": "High plank",
       "coreRank": 8
+    },
+    "Bodyweight squat": {
+      "es": "Sentadilla sin peso",
+      "name": "Sentadilla sin peso",
+      "eq": "Sin pesa",
+      "cue": "Pies firmes, baja la cadera con rodillas siguiendo los dedos. Eleva los brazos al frente al descender, vuelve a estar de pie con control.",
+      "p": [
+        "bodySquat",
+        0,
+        "quads glutes",
+        "abs adductors upper_back"
+      ],
+      "category": "sentadilla",
+      "grip": "sin pesa",
+      "level": "básico",
+      "periodMs": 3600,
+      "status": "draft",
+      "quality": "visual-review-pending",
+      "url": "https://www.acefitness.org/resources/everyone/exercise-library/",
+      "source": "ACE · Bodyweight Squat; adaptación del patrón de sentadilla existente",
+      "variantOf": "Goblet squat"
+    },
+    "Alternating reverse lunge": {
+      "es": "Zancada atrás alternada sin peso",
+      "name": "Zancada atrás alternada sin peso",
+      "eq": "Sin pesa",
+      "cue": "Da un paso atrás, baja con control y vuelve a juntar los pies. Repite con la otra pierna. Mantén el talón delantero apoyado y no golpees la rodilla.",
+      "p": [
+        "altReverse",
+        0,
+        "quads glutes",
+        "hamstrings abs adductors"
+      ],
+      "category": "zancada",
+      "grip": "sin pesa",
+      "level": "básico",
+      "periodMs": 7200,
+      "status": "draft",
+      "quality": "visual-review-pending",
+      "url": "https://www.acefitness.org/resources/everyone/exercise-library/319/reverse-lunge/",
+      "source": "ACE · Reverse Lunge; alternancia bilateral sin carga",
+      "variantOf": "Reverse lunge"
+    },
+    "Crunch": {
+      "es": "Abdominal corto sin peso",
+      "name": "Abdominal corto sin peso",
+      "eq": "Sin pesa",
+      "cue": "Boca arriba, pies apoyados y rodillas flexionadas. Brazos cruzados sobre el pecho; eleva los omóplatos sin tirar del cuello ni despegar la zona lumbar. Baja despacio.",
+      "p": [
+        "crunch",
+        0,
+        "abs",
+        "glutes"
+      ],
+      "category": "core",
+      "coreGroup": "flexión",
+      "coreLibrary": true,
+      "coreEquipment": 0,
+      "coreLevel": "básico",
+      "grip": "sin pesa",
+      "level": "básico",
+      "periodMs": 4500,
+      "status": "draft",
+      "quality": "visual-review-pending",
+      "source": "ACE · Crunch; adaptación sin carga del perfil KB",
+      "variantOf": "Kettlebell crunch",
+      "coreRank": 11,
+      "url": "https://www.acefitness.org/resources/everyone/exercise-library/52/crunch/"
+    },
+    "Russian twist": {
+      "es": "Giro ruso sin peso",
+      "name": "Giro ruso sin peso",
+      "eq": "Sin pesa",
+      "cue": "Sentado, pies apoyados, tronco ligeramente reclinado y manos próximas entre sí delante del pecho. Gira el tórax a ambos lados con codos flexionados; no fuerces el contacto con el suelo.",
+      "p": [
+        "russianTwist",
+        0,
+        "obliques abs",
+        "glutes"
+      ],
+      "category": "core",
+      "coreGroup": "rotación",
+      "coreLibrary": true,
+      "coreEquipment": 0,
+      "coreLevel": "básico",
+      "grip": "sin pesa",
+      "level": "básico",
+      "periodMs": 7000,
+      "status": "draft",
+      "quality": "visual-review-pending",
+      "source": "NASM · Russian Twist; adaptación sin carga del perfil KB",
+      "variantOf": "Kettlebell Russian twist",
+      "coreRank": 12,
+      "url": "https://www.nasm.org/resource-center/exercise-library/russian-twist"
     }
   }
 };
