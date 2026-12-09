@@ -1203,7 +1203,7 @@ window.KB_LIBRARY = {
       "status": "draft",
       "quality": "visual-review-pending",
       "url": "https://www.acefitness.org/resources/everyone/exercise-library/319/reverse-lunge/",
-      "source": "ACE · Reverse Lunge; alternancia bilateral sin carga",
+      "source": "Perfil alternado de zancada sin peso; brazos libres con rotaciones nativas de codo, antebrazo y mano, revisión visual pendiente",
       "variantOf": "Reverse lunge"
     },
     "Crunch": {
@@ -1257,6 +1257,47 @@ window.KB_LIBRARY = {
       "variantOf": "Kettlebell Russian twist",
       "coreRank": 12,
       "url": "https://www.nasm.org/resource-center/exercise-library/russian-twist"
+    },
+    "Kettlebell alternating reverse lunge": {
+      "es": "Zancada atrás alternada con una pesa",
+      "name": "Zancada atrás alternada con una pesa",
+      "eq": "1 pesa",
+      "cue": "Sujeta una pesa al pecho con ambas manos. Paso atrás con una pierna, vuelve a la posición inicial y repite con la otra. Talón delantero apoyado; no golpees la rodilla ni pierdas estabilidad.",
+      "p": [
+        "altReverse",
+        1,
+        "quads glutes",
+        "hamstrings abs adductors"
+      ],
+      "category": "zancada",
+      "grip": "goblet",
+      "level": "intermedio",
+      "periodMs": 7200,
+      "status": "draft",
+      "quality": "visual-review-pending",
+      "url": "https://tapstart.app/exercises/reverse-lunge/",
+      "source": "Variante alternada del patrón de zancada ya existente; agarre original conservado",
+      "variantOf": "Reverse lunge"
+    },
+    "Double kettlebell alternating reverse lunge": {
+      "es": "Zancada atrás alternada con dos pesas",
+      "name": "Zancada atrás alternada con dos pesas",
+      "eq": "2 pesas · carga ajustable",
+      "cue": "Sostén una pesa por mano a los lados, sin rozar las piernas. Alterna la pierna que retrocede después de volver de pie. Usa dos pesas solo si controlas la carga y mantienes la estabilidad.",
+      "p": [
+        "altReverse",
+        2,
+        "quads glutes",
+        "hamstrings abs adductors"
+      ],
+      "category": "zancada",
+      "grip": "lateral",
+      "level": "avanzado",
+      "periodMs": 7200,
+      "status": "draft",
+      "quality": "visual-review-pending",
+      "source": "Variante alternada del patrón de zancada ya existente; agarre original conservado",
+      "variantOf": "Double reverse lunge"
     }
   }
 };
