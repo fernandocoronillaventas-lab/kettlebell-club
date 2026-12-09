@@ -1160,7 +1160,7 @@ window.KB_LIBRARY = {
       "periodMs": 7000,
       "status": "draft",
       "quality": "visual-review-pending",
-      "source": "Perfil específico con límite de alcance de codos de 132°, agarre bilateral y contacto de suelo condicionado al alcance; revisión visual pendiente",
+      "source": "Perfil con anclajes bilaterales de asa, muñecas alineadas al antebrazo, rotación del antebrazo y alcance compartido; revisión visual pendiente",
       "variantOf": "High plank",
       "coreRank": 8
     }

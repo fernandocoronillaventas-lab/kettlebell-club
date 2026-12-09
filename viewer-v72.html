@@ -1172,7 +1172,7 @@ window.KB_LIBRARY = {
       "periodMs": 7000,
       "status": "draft",
       "quality": "visual-review-pending",
-      "source": "Perfil específico con límite de alcance de codos de 132°, agarre bilateral y contacto de suelo condicionado al alcance; revisión visual pendiente",
+      "source": "Perfil con anclajes bilaterales de asa, muñecas alineadas al antebrazo, rotación del antebrazo y alcance compartido; revisión visual pendiente",
       "variantOf": "High plank",
       "coreRank": 8
     }
@@ -2022,7 +2022,7 @@ function raiseMarchLeg(side,lift){
    const offset=grip(s).sub(world(hand)),hornLocal=v(sg*.070,-.040,0).applyQuaternion(bell.quaternion);
    // Given a bell centre C, the wrist target is C + hornLocal - offset.
    const wristOffset=hornLocal.sub(offset),sphereCenter=sh.clone().sub(wristOffset);
-   armData[s]={hand,finger,sh,l1,l2,maxReach,normal,direction,wristOffset,sphereCenter};
+   armData[s]={hand,finger,sh,l1,l2,maxReach,normal,direction,wristOffset,sphereCenter,hornLocal:hornLocal.clone()};
   }
   const neutral=center.clone().addScaledVector(up,-.20).addScaledVector(front,.19);
   neutral.y=Math.max(floorY,neutral.y);
@@ -2055,22 +2055,81 @@ function raiseMarchLeg(side,lift){
     target.y=Math.max(floorY,target.y);
    }
   }
-  bell.position.copy(target);bell.updateMatrixWorld(true);
-  const gaps=[],angles=[];
-  for(const s of sides){
-   const a=armData[s],sg=s==='L'?1:-1;
-   const pole=across.clone().multiplyScalar(sg*.55).addScaledVector(up,-.80).addScaledVector(front,.15).normalize();
-   const wrist=target.clone().add(a.wristOffset),delta=wrist.clone().sub(a.sh);
-   // Hard cap, not a soft penalty: the animation cannot request a straight elbow.
-   if(delta.length()>a.maxReach)wrist.copy(a.sh).add(delta.setLength(a.maxReach));
-   armIK(s,wrist,pole);
-   if(a.finger)aim(a.hand,a.finger,a.direction);alignGrip(s,a.normal);gltf.scene.updateMatrixWorld(true);
-   closeHand(s,bell,true,'horns');gltf.scene.updateMatrixWorld(true);
-   const horn=v(sg*.070,-.040,0).applyQuaternion(bell.quaternion).add(target);
-   gaps.push(grip(s).distanceTo(horn));
-   const elbow=world(get('forearm.'+s));angles.push(a.sh.clone().sub(elbow).angleTo(world(a.hand).sub(elbow))*180/Math.PI);
+  // Shared rigid handle anchors. Solve hand contact and wrist alignment together.
+  // The hand's longitudinal axis follows the forearm; no independent forced wrist bend.
+  const wristAngles=[],gaps=[],angles=[];
+  function setBell(p){bell.position.copy(p);bell.updateMatrixWorld(true)}
+  function solveNeutralGrip(s,iterations){
+   const a=armData[s],sg=s==='L'?1:-1,el=get('forearm.'+s),tw=get('forearm_twist.'+s);
+   const pole=across.clone().multiplyScalar(sg*.48).addScaledVector(up,-.88).addScaledVector(front,.16).normalize();
+   const horn=target.clone().add(a.hornLocal);
+   let wrist=horn.clone().sub(grip(s).sub(world(a.hand)));
+   for(let i=0;i<iterations;i++){
+    const delta=wrist.clone().sub(a.sh);
+    if(delta.length()>a.maxReach)wrist.copy(a.sh).add(delta.setLength(a.maxReach));
+    armIK(s,wrist,pole);gltf.scene.updateMatrixWorld(true);
+    const fore=world(a.hand).sub(world(el)).normalize();
+    if(a.finger)aim(a.hand,a.finger,fore);
+    alignGrip(s,a.normal);gltf.scene.updateMatrixWorld(true);
+    // Align forearm roll with the hand, preserving its length and wrist position.
+    const desired=wq(a.hand),bind=rest.find(x=>x.b===a.hand);
+    if(bind&&a.hand.parent===tw){
+     const expected=wq(tw).multiply(bind.q);
+     const deltaQ=desired.clone().multiply(expected.invert()).normalize();
+     const projection=deltaQ.x*fore.x+deltaQ.y*fore.y+deltaQ.z*fore.z;
+     let roll=2*Math.atan2(projection,deltaQ.w);
+     roll=Math.atan2(Math.sin(roll),Math.cos(roll));
+     roll=Math.max(-Math.PI*.40,Math.min(Math.PI*.40,roll));
+     setWorldQ(tw,new THREE.Quaternion().setFromAxisAngle(fore,roll).multiply(wq(tw)));
+     gltf.scene.updateMatrixWorld(true);
+     setWorldQ(a.hand,desired);gltf.scene.updateMatrixWorld(true);
+    }
+    const error=horn.clone().sub(grip(s));
+    if(error.length()<.0015)break;
+    wrist.copy(world(a.hand)).addScaledVector(error,.70);
+   }
+   const offset=grip(s).sub(world(a.hand));
+   a.wristOffset=a.hornLocal.clone().sub(offset);
+   a.sphereCenter=a.sh.clone().sub(a.wristOffset);
+   return horn.clone().sub(grip(s));
   }
-  weightedCoreReport={gripCm:Math.max(...gaps)*100,footCm:Math.max(...sides.map(s=>world(get('foot.'+s)).distanceTo(footTargets[s])))*100,flexDeg:0,twistDeg:1.04*wave*180/Math.PI,floorCm:box.setFromObject(bell).min.y*100,elbowDeg:Math.max(...angles)};
+  // Reconcile the two reachable wrist volumes using their measured, neutral-hand offsets.
+  // Move the common bell, never detach one hand simply to force a floor touch.
+  setBell(target);
+  for(let outer=0;outer<6;outer++){
+   const errors=sides.map(s=>solveNeutralGrip(s,5));
+   if(Math.max(...errors.map(e=>e.length()))<.003)break;
+   const old=target.clone();
+   // Reuse floor-aware search with the updated offsets.
+   let next=atHeight(goalY);
+   if(!next)for(let y=goalY+.005;y<=Math.max(goalY+.30,neutral.y+.10);y+=.005){next=atHeight(y);if(next)break}
+   if(next){target.copy(next)}
+   else{
+    for(let i=0;i<24;i++)for(const s of sides){
+     const a=armData[s],d=target.clone().sub(a.sphereCenter),len=d.length();
+     if(len>a.maxReach)target.copy(a.sphereCenter).addScaledVector(d,a.maxReach/len);
+     target.y=Math.max(floorY,target.y);
+    }
+   }
+   if(old.distanceTo(target)<.0005){
+    const average=errors[0].clone().add(errors[1]).multiplyScalar(.5);
+    target.addScaledVector(average,-.65);target.y=Math.max(floorY,target.y);
+   }
+   setBell(target);
+  }
+  setBell(target);
+  for(const s of sides){
+   const a=armData[s],el=get('forearm.'+s);
+   solveNeutralGrip(s,12);
+   closeHand(s,bell,true,'horns');gltf.scene.updateMatrixWorld(true);
+   const horn=target.clone().add(a.hornLocal);
+   gaps.push(grip(s).distanceTo(horn));
+   const fore=world(a.hand).sub(world(el)).normalize(),long=handFrame(s).long;
+   wristAngles.push(fore.angleTo(long)*180/Math.PI);
+   const elbow=world(el);
+   angles.push(a.sh.clone().sub(elbow).angleTo(world(a.hand).sub(elbow))*180/Math.PI);
+  }
+  weightedCoreReport={gripCm:Math.max(...gaps)*100,footCm:Math.max(...sides.map(s=>world(get('foot.'+s)).distanceTo(footTargets[s])))*100,flexDeg:0,twistDeg:1.04*wave*180/Math.PI,floorCm:box.setFromObject(bell).min.y*100,elbowDeg:Math.max(...angles),wristDeg:Math.max(...wristAngles)};
   bells.L.visible=false;bells.R.visible=true;ground.scale.setScalar(1.65);contactShadow.scale.setScalar(1.45);
   ground.visible=true;contactShadow.visible=true;gltf.scene.updateMatrixWorld(true);skin.skeleton.update();
  }
@@ -2339,7 +2398,7 @@ function posePattern(t,kind,marching,variant){
  
  function render(){const a=angle*Math.PI/180;if(masterRig){camera.position.set(3.5*Math.sin(a),kind==='master-burpee'?1.65:1.2,3.5*Math.cos(a));camera.lookAt(0,.85,0);if($('autoFrame').checked)autoCamera.fit();renderer.render(scene,camera);return}const floorView=['bridge','floor','push'].includes(poseKind())||coreKinds.includes(kind)||newCoreKinds.includes(kind);camera.position.set(3.5*Math.sin(a),floorView?(kind==='bicycle'?2.3:1.8):1.0,3.5*Math.cos(a));camera.lookAt(0,floorView?.30:.85,poseKind()==='push'?-.08:0);if($('autoFrame').checked)autoCamera.fit();renderer.render(scene,camera)}
  let lastSnapshot=-Infinity;function snapshot(now){if(embed!=='preview'||parent===window||now-lastSnapshot<1800)return;lastSnapshot=now;try{const c=document.createElement('canvas');c.width=240;c.height=Math.max(1,Math.round(240*renderer.domElement.height/renderer.domElement.width));c.getContext('2d').drawImage(renderer.domElement,0,0,c.width,c.height);parent.postMessage({type:'kb-preview',image:c.toDataURL('image/webp',.78)},location.origin)}catch{}}
- let lastMetrics=0;function updateMetrics(now){if(embed||scanRunning||now-lastMetrics<250)return;lastMetrics=now;$('bioMetrics').textContent=['kbCrunch','kbRussian'].includes(kind)&&weightedCoreReport?'Ajuste de agarre (aprox.): '+weightedCoreReport.gripCm.toFixed(1)+' cm · desviación de tobillos: '+weightedCoreReport.footCm.toFixed(1)+' cm'+(kind==='kbRussian'?' · distancia al piso: '+weightedCoreReport.floorCm.toFixed(1)+' cm · ángulo máximo de codo: '+weightedCoreReport.elbowDeg.toFixed(0)+'°':''):kind==='bicycle'&&bicycleReport?'Distancia articular codo–rodilla: '+bicycleReport.cm.toFixed(1)+' cm · '+bicycleReport.side+' · no equivale a contacto de superficies':supportReport?'Patrón: '+supportReport.family+' · diferencia de tobillos respecto a objetivos '+(supportReport.ankleError*100).toFixed(1)+' cm · ajuste pelvis '+(supportReport.rootShift*100).toFixed(1)+' cm':isMaster?'Movimiento maestro 2.3 sin modificaciones':bioEnabled()?'Patrón especializado conservado · '+(kind==='push'?'ajuste de muñecas activo':'sin ajuste de apoyos adicional'):'Comparación: biomecánica 1.1';if(masterRig){$('propMetrics').textContent=masterFrame?.phase?'Fase: '+masterFrame.phase+' · error IK aproximado '+(masterFrame.ikError*100).toFixed(1)+' cm':'Motor maestro 2.3 · captura real adaptada';return}const groups=objectGroups();if(!groups.length){$('propMetrics').textContent='Sin instrumento';return}report=contactLab.inspect(groups,kind);const cm=x=>x===null?'N/D':(x*100).toFixed(1)+' cm';const alerts=[...new Set(report.hits.filter(h=>!h.intended).map(h=>h.label))];$('propMetrics').textContent='Separación máxima mano–objetivo: '+cm(report.maxGap)+' · altura inferior: '+cm(report.ground)+' · '+(alerts.length?'Revisar proximidad: '+alerts.join(', '):'Sin alertas en proxies evaluados')+' · no es validación biomecánica.'}
+ let lastMetrics=0;function updateMetrics(now){if(embed||scanRunning||now-lastMetrics<250)return;lastMetrics=now;$('bioMetrics').textContent=['kbCrunch','kbRussian'].includes(kind)&&weightedCoreReport?'Ajuste de agarre (aprox.): '+weightedCoreReport.gripCm.toFixed(1)+' cm · desviación de tobillos: '+weightedCoreReport.footCm.toFixed(1)+' cm'+(kind==='kbRussian'?' · distancia al piso: '+weightedCoreReport.floorCm.toFixed(1)+' cm · ángulo máximo de codo: '+weightedCoreReport.elbowDeg.toFixed(0)+'°'+(Number.isFinite(weightedCoreReport.wristDeg)?' · desviación de muñeca: '+weightedCoreReport.wristDeg.toFixed(0)+'°':''):''):kind==='bicycle'&&bicycleReport?'Distancia articular codo–rodilla: '+bicycleReport.cm.toFixed(1)+' cm · '+bicycleReport.side+' · no equivale a contacto de superficies':supportReport?'Patrón: '+supportReport.family+' · diferencia de tobillos respecto a objetivos '+(supportReport.ankleError*100).toFixed(1)+' cm · ajuste pelvis '+(supportReport.rootShift*100).toFixed(1)+' cm':isMaster?'Movimiento maestro 2.3 sin modificaciones':bioEnabled()?'Patrón especializado conservado · '+(kind==='push'?'ajuste de muñecas activo':'sin ajuste de apoyos adicional'):'Comparación: biomecánica 1.1';if(masterRig){$('propMetrics').textContent=masterFrame?.phase?'Fase: '+masterFrame.phase+' · error IK aproximado '+(masterFrame.ikError*100).toFixed(1)+' cm':'Motor maestro 2.3 · captura real adaptada';return}const groups=objectGroups();if(!groups.length){$('propMetrics').textContent='Sin instrumento';return}report=contactLab.inspect(groups,kind);const cm=x=>x===null?'N/D':(x*100).toFixed(1)+' cm';const alerts=[...new Set(report.hits.filter(h=>!h.intended).map(h=>h.label))];$('propMetrics').textContent='Separación máxima mano–objetivo: '+cm(report.maxGap)+' · altura inferior: '+cm(report.ground)+' · '+(alerts.length?'Revisar proximidad: '+alerts.join(', '):'Sin alertas en proxies evaluados')+' · no es validación biomecánica.'}
  function frame(now){const dt=Math.max(0,Math.min(.10,(now-last)/1000));last=now;if(playing){phase=(phase+dt*Number($('speed').value)/(exercise.periodMs/1000))%1;$('phase').value=Math.round(phase*1000);pose(phase)}render();updateMetrics(now);snapshot(now);requestAnimationFrame(frame)}
  if(embed==='engine'){
   stage.style.cssText='width:220px;height:260px;max-height:none;aspect-ratio:auto';renderer.setPixelRatio(1);renderer.setSize(220,260,false);
@@ -2348,7 +2407,7 @@ function posePattern(t,kind,marching,variant){
   window.kbRenderPreview=function(name,now,width=440){if(!Object.hasOwn(catalog,name)||catalog[name].previewMode==='text'||catalog[name].p[0].startsWith('master-')||!['active','draft'].includes(catalog[name].status))return false;selectEngine(name);const scale=Math.max(1,Math.min(896/220,width/220));const w=Math.round(220*scale),ht=Math.round(260*scale);if(renderer.domElement.width!==w||renderer.domElement.height!==ht)renderer.setSize(w,ht,false);const period=catalog[name].periodMs;const motionPhase=reduce?(kind==='kbRussian'?.25:kind==='kbCrunch'?.5:0):(now%period)/period;pose(motionPhase);render();parent.kbPaintFrame(name,renderer.domElement);return true};
   // Smoke test first frame before announcing readiness.
   selectEngine('Deadlift');pose(0);render();
-  parent.postMessage({type:'kb-engine-ready',version:'1.2',revision:'664'},location.origin);return;
+  parent.postMessage({type:'kb-engine-ready',version:'1.2',revision:'665'},location.origin);return;
  }
  resize();new ResizeObserver(resize).observe(stage);pose(0);render();snapshot(performance.now());if(embed==='detail')parent.postMessage({type:'kb-detail-ready',version:'1.2'},location.origin);
  document.querySelectorAll('button,select,input').forEach(e=>e.disabled=false);updateGripControl();
