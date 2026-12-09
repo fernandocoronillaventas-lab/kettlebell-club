@@ -1,4 +1,5 @@
 /* Single source of truth for Kettlebell Club. Keep existing exercise keys stable. */
+/* Single source of truth for Kettlebell Club. Keep existing exercise keys stable. */
 window.KB_LIBRARY = {
   "schemaVersion": 1,
   "exercises": {
@@ -790,6 +791,66 @@ window.KB_LIBRARY = {
       "source": "Marcha estacionaria controlada; adaptación del patrón Double front rack hold",
       "variantOf": "Double front rack hold"
     },
+    "High plank": {
+      "es": "Plancha alta",
+      "name": "Plancha alta",
+      "eq": "Sin pesa",
+      "cue": "Manos debajo de hombros, piernas extendidas y abdomen firme. Respira sin hundir la cadera. Detente ante dolor.",
+      "p": [
+        "plankHigh",
+        0,
+        "abs obliques",
+        "shoulders triceps glutes"
+      ],
+      "category": "core",
+      "grip": "sin pesa",
+      "level": "intermedio",
+      "periodMs": 4000,
+      "status": "active",
+      "variantOf": "Push-up",
+      "quality": "visual-review-pending",
+      "source": "Postura isométrica derivada del modelo de flexión"
+    },
+    "Dead bug": {
+      "es": "Dead bug alternado",
+      "name": "Dead bug alternado",
+      "eq": "Sin pesa",
+      "cue": "Boca arriba, rodillas y caderas a 90 grados. Baja lentamente brazo y pierna contrarios sin arquear la espalda. Acorta el recorrido si hace falta. No continúes si hay dolor.",
+      "p": [
+        "deadBug",
+        0,
+        "abs",
+        "obliques"
+      ],
+      "category": "core",
+      "grip": "sin pesa",
+      "level": "intermedio",
+      "periodMs": 7000,
+      "status": "active",
+      "quality": "visual-review-pending",
+      "source": "Animación articulada de core",
+      "variantOf": "Push-up"
+    },
+    "Bird dog": {
+      "es": "Bird dog alternado",
+      "name": "Bird dog alternado",
+      "eq": "Sin pesa",
+      "cue": "En cuatro apoyos, extiende brazo y pierna contrarios sin girar la pelvis ni arquear la espalda. Pausa brevemente y alterna. No continúes si hay dolor.",
+      "p": [
+        "birdDog",
+        0,
+        "abs",
+        "glutes back"
+      ],
+      "category": "core",
+      "grip": "sin pesa",
+      "level": "intermedio",
+      "periodMs": 7000,
+      "status": "active",
+      "quality": "visual-review-pending",
+      "source": "Animación articulada de core",
+      "variantOf": "Push-up"
+    },
     "Wide push-up": {
       "es": "Lagartija con manos amplias",
       "name": "Lagartija con manos amplias",
@@ -805,7 +866,7 @@ window.KB_LIBRARY = {
       "grip": "sin pesa",
       "level": "intermedio",
       "periodMs": 4000,
-      "status": "draft",
+      "status": "active",
       "quality": "visual-review-pending",
       "source": "Variante nueva para revisión anatómica",
       "variantOf": "Push-up"
@@ -825,7 +886,7 @@ window.KB_LIBRARY = {
       "grip": "sin pesa",
       "level": "intermedio",
       "periodMs": 4000,
-      "status": "draft",
+      "status": "active",
       "quality": "visual-review-pending",
       "source": "Variante nueva para revisión anatómica",
       "variantOf": "Push-up"
@@ -845,7 +906,7 @@ window.KB_LIBRARY = {
       "grip": "cuernos",
       "level": "intermedio",
       "periodMs": 4000,
-      "status": "draft",
+      "status": "active",
       "quality": "visual-review-pending",
       "source": "Variante nueva para revisión anatómica",
       "variantOf": "Standing Pullover"
