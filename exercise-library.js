@@ -1160,7 +1160,7 @@ window.KB_LIBRARY = {
       "periodMs": 7000,
       "status": "draft",
       "quality": "visual-review-pending",
-      "source": "Perfil con anclajes bilaterales de asa, muñecas alineadas al antebrazo, rotación del antebrazo y alcance compartido; revisión visual pendiente",
+      "source": "Agarre bilateral calibrado con cierre articulado de los dedos reutilizado del motor; anclajes rígidos relativos a la pesa, trayectoria continua y revisión visual pendiente",
       "variantOf": "High plank",
       "coreRank": 8
     }
