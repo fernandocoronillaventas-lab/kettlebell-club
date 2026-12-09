@@ -789,6 +789,106 @@ window.KB_LIBRARY = {
       "quality": "visual-review-pending",
       "source": "Marcha estacionaria controlada; adaptación del patrón Double front rack hold",
       "variantOf": "Double front rack hold"
+    },
+    "Wide push-up": {
+      "es": "Lagartija con manos amplias",
+      "name": "Lagartija con manos amplias",
+      "eq": "Sin pesa",
+      "cue": "Manos ligeramente más abiertas que los hombros. Cuerpo alineado, codos en diagonal; no fuerces hombros.",
+      "p": [
+        "pushWide",
+        0,
+        "chest triceps shoulders",
+        "abs"
+      ],
+      "category": "empuje",
+      "grip": "sin pesa",
+      "level": "intermedio",
+      "periodMs": 4000,
+      "status": "draft",
+      "quality": "visual-review-pending",
+      "source": "Variante nueva para revisión anatómica",
+      "variantOf": "Push-up"
+    },
+    "Close-grip push-up": {
+      "es": "Lagartija de agarre cerrado",
+      "name": "Lagartija de agarre cerrado",
+      "eq": "Sin pesa",
+      "cue": "Manos algo más juntas que los hombros, codos cerca del cuerpo. Mantén el tronco firme; apoya rodillas si lo necesitas.",
+      "p": [
+        "pushClose",
+        0,
+        "triceps chest",
+        "shoulders abs"
+      ],
+      "category": "empuje",
+      "grip": "sin pesa",
+      "level": "intermedio",
+      "periodMs": 4000,
+      "status": "draft",
+      "quality": "visual-review-pending",
+      "source": "Variante nueva para revisión anatómica",
+      "variantOf": "Push-up"
+    },
+    "Two-hand kettlebell curl": {
+      "es": "Curl de bíceps con ambas manos",
+      "name": "Curl de bíceps con ambas manos",
+      "eq": "1 pesa ligera",
+      "cue": "Sujeta los laterales del asa con ambas manos. Codos junto al torso, flexiona sin balancearte ni arquear la espalda. Usa carga ligera. Si 45 lb no permite repeticiones estrictas, no lo hagas con esa carga.",
+      "p": [
+        "curlShared",
+        1,
+        "biceps",
+        "forearms hands abs"
+      ],
+      "category": "tirón",
+      "grip": "cuernos",
+      "level": "intermedio",
+      "periodMs": 4000,
+      "status": "draft",
+      "quality": "visual-review-pending",
+      "source": "Variante nueva para revisión anatómica",
+      "variantOf": "Standing Pullover"
+    },
+    "Single arm kettlebell curl": {
+      "es": "Curl unilateral de bíceps",
+      "name": "Curl unilateral de bíceps",
+      "eq": "1 pesa ligera",
+      "cue": "Codo al costado, muñeca neutra y descenso lento. Cambia de brazo entre series. Usa carga ligera. Si 45 lb no permite repeticiones estrictas, no lo hagas con esa carga.",
+      "p": [
+        "curlSingle",
+        1,
+        "biceps",
+        "forearms hands abs"
+      ],
+      "category": "tirón",
+      "grip": "una mano",
+      "level": "intermedio",
+      "periodMs": 4000,
+      "status": "draft",
+      "quality": "visual-review-pending",
+      "source": "Variante nueva para revisión anatómica",
+      "variantOf": "Single arm row"
+    },
+    "Double kettlebell curl": {
+      "es": "Curl bilateral de bíceps",
+      "name": "Curl bilateral de bíceps",
+      "eq": "2 pesas ligeras",
+      "cue": "Flexiona ambos codos sin balanceo ni elevación de hombros. Usa dos pesas ligeras; no es obligatorio usar las de 45 lb. Si 45 lb no permite repeticiones estrictas, no lo hagas con esa carga.",
+      "p": [
+        "curlDouble",
+        2,
+        "biceps",
+        "forearms hands abs"
+      ],
+      "category": "tirón",
+      "grip": "una mano por pesa",
+      "level": "intermedio",
+      "periodMs": 4000,
+      "status": "draft",
+      "quality": "visual-review-pending",
+      "source": "Variante nueva para revisión anatómica",
+      "variantOf": "Double row"
     }
   }
 };
