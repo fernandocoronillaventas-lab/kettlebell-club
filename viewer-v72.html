@@ -1130,7 +1130,7 @@ window.KB_LIBRARY = {
       "es": "Abdominal corto con pesa",
       "name": "Abdominal corto con pesa",
       "eq": "1 pesa ligera",
-      "cue": "Boca arriba con pies apoyados y rodillas flexionadas. Sujeta una pesa ligera por ambos cuernos cerca del esternón. Eleva los omóplatos acercando costillas a pelvis sin levantar la zona lumbar ni tirar del cuello; baja despacio.",
+      "cue": "Boca arriba, rodillas flexionadas y pies apoyados. Sostén una pesa ligera por ambos cuernos cerca del pecho. Eleva claramente los omóplatos acercando costillas a pelvis, sin convertirlo en un sit-up ni forzar el cuello. Baja con control.",
       "p": [
         "kbCrunch",
         1,
@@ -1155,7 +1155,7 @@ window.KB_LIBRARY = {
       "es": "Giro ruso con pesa",
       "name": "Giro ruso con pesa",
       "eq": "1 pesa ligera",
-      "cue": "Sentado con pies apoyados, inclina el tronco ligeramente hacia atrás. Sostén una pesa ligera con las dos manos cerca del pecho. Rota el tórax de forma controlada a cada lado, con pelvis estable y sin forzar la zona lumbar.",
+      "cue": "Sentado, pies apoyados y tronco ligeramente inclinado. Con una pesa ligera sostenida por ambas manos, rota el tórax y acerca la pesa al suelo a cada lado. Tócala suavemente solo si el rango es cómodo; no fuerces la espalda ni sueltes el asa.",
       "p": [
         "kbRussian",
         1,
@@ -1169,10 +1169,10 @@ window.KB_LIBRARY = {
       "coreLevel": "intermedio",
       "grip": "Dos manos por los cuernos del asa",
       "level": "intermedio",
-      "periodMs": 6000,
+      "periodMs": 7000,
       "status": "draft",
       "quality": "visual-review-pending",
-      "source": "Perfil específico con objetivos de agarre bilateral y pies fijos; revisión visual pendiente",
+      "source": "Variante con toque de suelo: trayectoria del objeto y altura inferior calculadas; revisión visual pendiente",
       "variantOf": "High plank",
       "coreRank": 8
     }
@@ -1857,11 +1857,13 @@ function raiseMarchLeg(side,lift){
   const named=common.filter(b=>/spine|chest|thorax|lumbar|thoracic/i.test(b.name));
   const chain=named.length?named:common;
   if(!chain.length)throw Error('Cadena del torso no disponible');
-  const flex=twistMode?.34:.64*sampleCurve(t,[[0,0],[.12,0],[.44,1],[.57,1],[.88,0],[1,0]]);
-  const yaw=twistMode?.78*sampleCurve(t,[[0,0],[.23,1],[.28,1],[.50,0],[.73,-1],[.78,-1],[1,0]]):0;
+  const sideWave=twistMode?sampleCurve(t,[[0,0],[.23,1],[.29,1],[.50,0],[.73,-1],[.79,-1],[1,0]]):0;
+  const reach=Math.abs(sideWave);
+  const flex=twistMode?.33-.12*reach:.96*sampleCurve(t,[[0,0],[.10,0],[.43,1],[.59,1],[.90,0],[1,0]]);
+  const yaw=twistMode?1.02*sideWave:0;
   const denom=chain.length*(chain.length+1)/2;
   for(let i=0;i<chain.length;i++){
-   const w=(i+1)/denom;rotate(chain[i],v(1,0,0),flex*w);
+   const w=(i+1)/denom;rotate(chain[i],v(1,0,0),flex*(twistMode?w:.55*w+.45/chain.length));
    if(twistMode)rotate(chain[i],shoulders().sub(hips()).normalize(),yaw*w);
   }
   const center=shoulders(),long=center.clone().sub(hips()).normalize();
@@ -1875,16 +1877,56 @@ function raiseMarchLeg(side,lift){
   bell.quaternion.setFromRotationMatrix(new THREE.Matrix4().makeBasis(across,up,front));
   bell.position.copy(center).addScaledVector(up,-.09).addScaledVector(chestFront,twistMode?.255:.225);
   bell.updateMatrixWorld(true);
+  if(twistMode){
+   // Lower the bell to the mat on each side at the rotation endpoints.
+   // Orient the prop vertically for floor contact; derive its clearance
+   // from the actual geometry rather than an assumed handle height.
+   const handover=smooth(Math.min(1,reach/.96));
+   const toward=chestFront.x;
+   const side=Math.abs(toward)>.001?Math.sign(toward):Math.sign(sideWave)||1;
+   const floorAxis=across.clone();floorAxis.y=0;
+   if(floorAxis.lengthSq()<1e-6)floorAxis.set(1,0,0);
+   floorAxis.normalize();
+   const floorUp=v(0,1,0),floorFront=new THREE.Vector3().crossVectors(floorAxis,floorUp).normalize();
+   const upright=new THREE.Quaternion().setFromRotationMatrix(new THREE.Matrix4().makeBasis(floorAxis,floorUp,floorFront));
+   const neutral=bell.position.clone(),floorBox=new THREE.Box3();
+   const trial=new THREE.Quaternion().copy(bell.quaternion);
+   bell.quaternion.copy(upright);bell.position.set(0,0,0);bell.updateMatrixWorld(true);
+   const y=.003-floorBox.setFromObject(bell).min.y;
+   // Search floor points outside the hip for best bilateral wrist reach.
+   let best=null,score=Infinity;
+   for(const lateral of [.30,.33,.36,.39])for(const forward of [-.06,.02,.10,.18,.24]){
+    const point=v(rootHip.x+side*lateral,y,rootHip.z+forward);
+    let err=0;
+    for(const s of sides){
+     const sg=s==='L'?1:-1;
+     const sh=world(get('upperarm.'+s)),el=world(get('forearm.'+s)),wr=world(get('hand.'+s));
+     const horn=v(sg*.070,-.040,0).applyQuaternion(upright).add(point);
+     const desired=horn.clone().add(v(0,-.072,0)).addScaledVector(floorAxis,sg*.020);
+     const excess=Math.max(0,sh.distanceTo(desired)-(sh.distanceTo(el)+el.distanceTo(wr)-.008));
+     err+=excess*excess;
+    }
+    const rank=err*120+Math.abs(lateral-.33)*.14+Math.abs(forward-.10)*.06;
+    if(rank<score){score=rank;best=point}
+   }
+   bell.position.copy(neutral).lerp(best,handover);
+   bell.quaternion.copy(trial).slerp(upright,handover);
+   bell.updateMatrixWorld(true);
+   // Do not penetrate the mat at intermediate angles.
+   const bottom=floorBox.setFromObject(bell).min.y;
+   if(bottom<.003){bell.position.y+=.003-bottom;bell.updateMatrixWorld(true)}
+  }
+  const handleAcross=v(1,0,0).applyQuaternion(bell.quaternion),handleUp=v(0,1,0).applyQuaternion(bell.quaternion);
   const gaps=[];
   for(const s of sides){
    const sign=s==='L'?1:-1,hand=get('hand.'+s),finger=digit(s,'middle','01');
    const horn=v(sign*.070,-.040,0).applyQuaternion(bell.quaternion).add(bell.position);
-   const normal=across.clone().multiplyScalar(-sign);
-   const direction=up.clone().addScaledVector(chestFront,.16).addScaledVector(across,-sign*.12).normalize();
+   const normal=handleAcross.clone().multiplyScalar(-sign);
+   const direction=handleUp.clone().addScaledVector(chestFront,.10).addScaledVector(handleAcross,-sign*.12).normalize();
    let wrist=horn.clone().addScaledVector(direction,-.072).addScaledVector(normal,-.020);
    const pole=across.clone().multiplyScalar(sign*.75).addScaledVector(up,-.72).addScaledVector(chestFront,.08).normalize();
    // Converge both wrists to their respective handle sides, not the same grip point.
-   for(let i=0;i<5;i++){
+   for(let i=0;i<7;i++){
     armIK(s,wrist,pole);
     if(finger)aim(hand,finger,direction);alignGrip(s,normal);gltf.scene.updateMatrixWorld(true);
     const error=horn.clone().sub(grip(s));if(error.length()<.003)break;wrist.addScaledVector(error,.8);
@@ -1893,7 +1935,8 @@ function raiseMarchLeg(side,lift){
    gaps.push(grip(s).distanceTo(horn));
   }
   const footError=Math.max(...sides.map(s=>world(get('foot.'+s)).distanceTo(targets[s])));
-  weightedCoreReport={gripCm:Math.max(...gaps)*100,footCm:footError*100,flexDeg:flex*180/Math.PI,twistDeg:yaw*180/Math.PI};
+  bell.updateMatrixWorld(true);
+  weightedCoreReport={gripCm:Math.max(...gaps)*100,footCm:footError*100,flexDeg:flex*180/Math.PI,twistDeg:yaw*180/Math.PI,floorCm:new THREE.Box3().setFromObject(bell).min.y*100};
   bells.L.visible=false;bells.R.visible=true;ground.scale.setScalar(1.65);contactShadow.scale.setScalar(1.45);
   ground.visible=true;contactShadow.visible=true;gltf.scene.updateMatrixWorld(true);skin.skeleton.update();
  }
@@ -2161,7 +2204,7 @@ function posePattern(t,kind,marching,variant){
  
  function render(){const a=angle*Math.PI/180;if(masterRig){camera.position.set(3.5*Math.sin(a),kind==='master-burpee'?1.65:1.2,3.5*Math.cos(a));camera.lookAt(0,.85,0);if($('autoFrame').checked)autoCamera.fit();renderer.render(scene,camera);return}const floorView=['bridge','floor','push'].includes(poseKind())||coreKinds.includes(kind)||newCoreKinds.includes(kind);camera.position.set(3.5*Math.sin(a),floorView?(kind==='bicycle'?2.3:1.8):1.0,3.5*Math.cos(a));camera.lookAt(0,floorView?.30:.85,poseKind()==='push'?-.08:0);if($('autoFrame').checked)autoCamera.fit();renderer.render(scene,camera)}
  let lastSnapshot=-Infinity;function snapshot(now){if(embed!=='preview'||parent===window||now-lastSnapshot<1800)return;lastSnapshot=now;try{const c=document.createElement('canvas');c.width=240;c.height=Math.max(1,Math.round(240*renderer.domElement.height/renderer.domElement.width));c.getContext('2d').drawImage(renderer.domElement,0,0,c.width,c.height);parent.postMessage({type:'kb-preview',image:c.toDataURL('image/webp',.78)},location.origin)}catch{}}
- let lastMetrics=0;function updateMetrics(now){if(embed||scanRunning||now-lastMetrics<250)return;lastMetrics=now;$('bioMetrics').textContent=['kbCrunch','kbRussian'].includes(kind)&&weightedCoreReport?'Ajuste de agarre (aprox.): '+weightedCoreReport.gripCm.toFixed(1)+' cm · desviación de tobillos: '+weightedCoreReport.footCm.toFixed(1)+' cm':kind==='bicycle'&&bicycleReport?'Distancia articular codo–rodilla: '+bicycleReport.cm.toFixed(1)+' cm · '+bicycleReport.side+' · no equivale a contacto de superficies':supportReport?'Patrón: '+supportReport.family+' · diferencia de tobillos respecto a objetivos '+(supportReport.ankleError*100).toFixed(1)+' cm · ajuste pelvis '+(supportReport.rootShift*100).toFixed(1)+' cm':isMaster?'Movimiento maestro 2.3 sin modificaciones':bioEnabled()?'Patrón especializado conservado · '+(kind==='push'?'ajuste de muñecas activo':'sin ajuste de apoyos adicional'):'Comparación: biomecánica 1.1';if(masterRig){$('propMetrics').textContent=masterFrame?.phase?'Fase: '+masterFrame.phase+' · error IK aproximado '+(masterFrame.ikError*100).toFixed(1)+' cm':'Motor maestro 2.3 · captura real adaptada';return}const groups=objectGroups();if(!groups.length){$('propMetrics').textContent='Sin instrumento';return}report=contactLab.inspect(groups,kind);const cm=x=>x===null?'N/D':(x*100).toFixed(1)+' cm';const alerts=[...new Set(report.hits.filter(h=>!h.intended).map(h=>h.label))];$('propMetrics').textContent='Separación máxima mano–objetivo: '+cm(report.maxGap)+' · altura inferior: '+cm(report.ground)+' · '+(alerts.length?'Revisar proximidad: '+alerts.join(', '):'Sin alertas en proxies evaluados')+' · no es validación biomecánica.'}
+ let lastMetrics=0;function updateMetrics(now){if(embed||scanRunning||now-lastMetrics<250)return;lastMetrics=now;$('bioMetrics').textContent=['kbCrunch','kbRussian'].includes(kind)&&weightedCoreReport?'Ajuste de agarre (aprox.): '+weightedCoreReport.gripCm.toFixed(1)+' cm · desviación de tobillos: '+weightedCoreReport.footCm.toFixed(1)+' cm'+(kind==='kbRussian'?' · distancia al piso: '+weightedCoreReport.floorCm.toFixed(1)+' cm':''):kind==='bicycle'&&bicycleReport?'Distancia articular codo–rodilla: '+bicycleReport.cm.toFixed(1)+' cm · '+bicycleReport.side+' · no equivale a contacto de superficies':supportReport?'Patrón: '+supportReport.family+' · diferencia de tobillos respecto a objetivos '+(supportReport.ankleError*100).toFixed(1)+' cm · ajuste pelvis '+(supportReport.rootShift*100).toFixed(1)+' cm':isMaster?'Movimiento maestro 2.3 sin modificaciones':bioEnabled()?'Patrón especializado conservado · '+(kind==='push'?'ajuste de muñecas activo':'sin ajuste de apoyos adicional'):'Comparación: biomecánica 1.1';if(masterRig){$('propMetrics').textContent=masterFrame?.phase?'Fase: '+masterFrame.phase+' · error IK aproximado '+(masterFrame.ikError*100).toFixed(1)+' cm':'Motor maestro 2.3 · captura real adaptada';return}const groups=objectGroups();if(!groups.length){$('propMetrics').textContent='Sin instrumento';return}report=contactLab.inspect(groups,kind);const cm=x=>x===null?'N/D':(x*100).toFixed(1)+' cm';const alerts=[...new Set(report.hits.filter(h=>!h.intended).map(h=>h.label))];$('propMetrics').textContent='Separación máxima mano–objetivo: '+cm(report.maxGap)+' · altura inferior: '+cm(report.ground)+' · '+(alerts.length?'Revisar proximidad: '+alerts.join(', '):'Sin alertas en proxies evaluados')+' · no es validación biomecánica.'}
  function frame(now){const dt=Math.max(0,Math.min(.10,(now-last)/1000));last=now;if(playing){phase=(phase+dt*Number($('speed').value)/(exercise.periodMs/1000))%1;$('phase').value=Math.round(phase*1000);pose(phase)}render();updateMetrics(now);snapshot(now);requestAnimationFrame(frame)}
  if(embed==='engine'){
   stage.style.cssText='width:220px;height:260px;max-height:none;aspect-ratio:auto';renderer.setPixelRatio(1);renderer.setSize(220,260,false);

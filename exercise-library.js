@@ -1118,7 +1118,7 @@ window.KB_LIBRARY = {
       "es": "Abdominal corto con pesa",
       "name": "Abdominal corto con pesa",
       "eq": "1 pesa ligera",
-      "cue": "Boca arriba con pies apoyados y rodillas flexionadas. Sujeta una pesa ligera por ambos cuernos cerca del esternón. Eleva los omóplatos acercando costillas a pelvis sin levantar la zona lumbar ni tirar del cuello; baja despacio.",
+      "cue": "Boca arriba, rodillas flexionadas y pies apoyados. Sostén una pesa ligera por ambos cuernos cerca del pecho. Eleva claramente los omóplatos acercando costillas a pelvis, sin convertirlo en un sit-up ni forzar el cuello. Baja con control.",
       "p": [
         "kbCrunch",
         1,
@@ -1143,7 +1143,7 @@ window.KB_LIBRARY = {
       "es": "Giro ruso con pesa",
       "name": "Giro ruso con pesa",
       "eq": "1 pesa ligera",
-      "cue": "Sentado con pies apoyados, inclina el tronco ligeramente hacia atrás. Sostén una pesa ligera con las dos manos cerca del pecho. Rota el tórax de forma controlada a cada lado, con pelvis estable y sin forzar la zona lumbar.",
+      "cue": "Sentado, pies apoyados y tronco ligeramente inclinado. Con una pesa ligera sostenida por ambas manos, rota el tórax y acerca la pesa al suelo a cada lado. Tócala suavemente solo si el rango es cómodo; no fuerces la espalda ni sueltes el asa.",
       "p": [
         "kbRussian",
         1,
@@ -1157,10 +1157,10 @@ window.KB_LIBRARY = {
       "coreLevel": "intermedio",
       "grip": "Dos manos por los cuernos del asa",
       "level": "intermedio",
-      "periodMs": 6000,
+      "periodMs": 7000,
       "status": "draft",
       "quality": "visual-review-pending",
-      "source": "Perfil específico con objetivos de agarre bilateral y pies fijos; revisión visual pendiente",
+      "source": "Variante con toque de suelo: trayectoria del objeto y altura inferior calculadas; revisión visual pendiente",
       "variantOf": "High plank",
       "coreRank": 8
     }
