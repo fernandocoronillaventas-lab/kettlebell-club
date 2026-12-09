@@ -1172,7 +1172,7 @@ window.KB_LIBRARY = {
       "periodMs": 7000,
       "status": "draft",
       "quality": "visual-review-pending",
-      "source": "Agarre bilateral calibrado con cierre articulado de los dedos reutilizado del motor; anclajes rígidos relativos a la pesa, trayectoria continua y revisión visual pendiente",
+      "source": "Agarre articulado fijo de V666; postura sentada más erguida y compensación cervical, revisión visual pendiente",
       "variantOf": "High plank",
       "coreRank": 8
     }
@@ -1968,8 +1968,12 @@ function raiseMarchLeg(side,lift){
   const shift=d=>{pelvis.position.add(d.clone().applyQuaternion(pelvis.parent.getWorldQuaternion(new THREE.Quaternion()).invert()));gltf.scene.updateMatrixWorld(true)};
   const wave=sampleCurve(t,[[0,0],[.23,1],[.29,1],[.50,0],[.73,-1],[.79,-1],[1,0]]),reach=Math.abs(wave);
   const side=Math.sign(wave)||1;
+  const restAcross=world(get('upperarm.L')).sub(world(get('upperarm.R'))).normalize();
+  const headBone=[...bones.values()].find(b=>/^head$/i.test(b.name));
+  const neckBones=[...bones.values()].filter(b=>/^neck(?:[._]?\d+)?$/i.test(b.name));
+  const headRest=headBone?wq(headBone):null,neckRest=neckBones.map(b=>({b,q:wq(b)}));
   // Fixed seated base. The legs and pelvis do not follow the bell.
-  setWorldQ(pelvis,new THREE.Quaternion().setFromUnitVectors(shoulders().sub(hips()).normalize(),v(0,Math.sin(.70),-Math.cos(.70))).multiply(wq(pelvis)));
+  setWorldQ(pelvis,new THREE.Quaternion().setFromUnitVectors(shoulders().sub(hips()).normalize(),v(0,Math.sin(1.00),-Math.cos(1.00))).multiply(wq(pelvis)));
   gltf.scene.updateMatrixWorld(true);shift(v(0,.122,.08).sub(hips()));
   const baseHip=hips(),footTargets={};
   for(const s of sides){
@@ -1986,7 +1990,7 @@ function raiseMarchLeg(side,lift){
   // Limit this to a modest additional inclination rather than bending the neck.
   for(let i=0;i<chain.length;i++){
    const w=(i+1)/denom;
-   rotate(chain[i],v(1,0,0),(.20-.32*reach)*w);
+   rotate(chain[i],v(1,0,0),(.10-.08*reach)*w);
    rotate(chain[i],shoulders().sub(hips()).normalize(),1.04*wave*w);
   }
   const torsoFrame=()=>{
@@ -2002,6 +2006,22 @@ function raiseMarchLeg(side,lift){
    for(let i=0;i<chain.length;i++)rotate(chain[i],axis,.18*reach*(i+1)/denom);
   }
   frame=torsoFrame();
+  // The base angle is measured from the horizontal, not the vertical.
+  // Keep the neck and head gently aligned with the turning chest, without
+  // inheriting the full backward tilt of the pelvis.
+  const heading=a=>Math.atan2(-a.z,a.x);
+  const dh=heading(frame.across)-heading(restAcross);
+  const headYaw=Math.atan2(Math.sin(dh),Math.cos(dh))*.82;
+  const headQ=new THREE.Quaternion().setFromAxisAngle(v(0,1,0),headYaw);
+  for(const n of neckRest){
+   if(chain.includes(n.b))continue;
+   const desired=headQ.clone().multiply(n.q);
+   setWorldQ(n.b,wq(n.b).slerp(desired,.48));gltf.scene.updateMatrixWorld(true);
+  }
+  if(headBone&&headRest){
+   const desired=headQ.clone().multiply(headRest);
+   setWorldQ(headBone,wq(headBone).slerp(desired,.88));gltf.scene.updateMatrixWorld(true);
+  }
   const {center,across,up,front}=frame,bell=bells.R;
   // A single rigid handle frame drives both hands, with a smooth prop tilt.
   // The local grip and finger curl are calibrated once from the existing
@@ -2375,7 +2395,7 @@ function posePattern(t,kind,marching,variant){
   window.kbRenderPreview=function(name,now,width=440){if(!Object.hasOwn(catalog,name)||catalog[name].previewMode==='text'||catalog[name].p[0].startsWith('master-')||!['active','draft'].includes(catalog[name].status))return false;selectEngine(name);const scale=Math.max(1,Math.min(896/220,width/220));const w=Math.round(220*scale),ht=Math.round(260*scale);if(renderer.domElement.width!==w||renderer.domElement.height!==ht)renderer.setSize(w,ht,false);const period=catalog[name].periodMs;const motionPhase=reduce?(kind==='kbRussian'?.25:kind==='kbCrunch'?.5:0):(now%period)/period;pose(motionPhase);render();parent.kbPaintFrame(name,renderer.domElement);return true};
   // Smoke test first frame before announcing readiness.
   selectEngine('Deadlift');pose(0);render();
-  parent.postMessage({type:'kb-engine-ready',version:'1.2',revision:'666'},location.origin);return;
+  parent.postMessage({type:'kb-engine-ready',version:'1.2',revision:'667'},location.origin);return;
  }
  resize();new ResizeObserver(resize).observe(stage);pose(0);render();snapshot(performance.now());if(embed==='detail')parent.postMessage({type:'kb-detail-ready',version:'1.2'},location.origin);
  document.querySelectorAll('button,select,input').forEach(e=>e.disabled=false);updateGripControl();
