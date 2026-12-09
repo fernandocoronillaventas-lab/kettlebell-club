@@ -15,13 +15,13 @@ function build({week,first,ex,F,W,previous}){
  const files=week.days.map((d,i)=>{
   if(d.day!==names[i]||d.date!==Number(iso(i).slice(-2))||d.total<35||d.total>40)throw Error('Invalid day '+i);
   active(d);
-  if(first&&i<3&&['2026w01-r2','2026w01-r3'].includes(previous?.week)&&previous.files?.length===5){
+  if(first&&i<3&&['2026w01-r2','2026w01-r3','2026w01-r4'].includes(previous?.week)&&previous.files?.length===5){
    const f=previous.files[i],bytes=Uint8Array.from(f.hex.match(/../g),v=>parseInt(v,16));
    if(F.crc16(bytes)!==0||f.seconds!==d.total*60)throw Error('Invalid first-week FIT');
    return {...f,slot:i+1,date:iso(i),name:ascii(f.name)};
   }
   if(first&&i<3)throw Error('Completed Mon–Wed FIT must be preserved');
-  const title=ascii(first?'KB '+String(d.date)+' Dic '+['','','Upper body','Full body flow','HYROX'][i]+' R3':'KB '+start+' '+d.day+' '+d.name);
+  const title=ascii(first?'KB '+String(d.date)+' Dic '+['','','Upper body','Full body flow','HYROX'][i]+' R4':'KB '+start+' '+d.day+' '+d.name);
   return entry(i+1,d.day,title,d.total*60,F.encode(d,ex,title,stamp+i+(first?7200:0),62));
  });
  const weekend=week.weekend===undefined?W.DEFAULT:week.weekend;
@@ -38,13 +38,13 @@ function build({week,first,ex,F,W,previous}){
   if(oldRun&&F.crc16(Uint8Array.from(oldRun.hex.match(/../g),v=>parseInt(v,16)))===0)optional.push(oldRun);else optional.push(entry(i+8,d.day,runTitle,d.run.minutes*60,F.encodeSteps(steps,runTitle,110+i,stamp+7+i,1)));
  });
  optional.sort((a,b)=>a.slot-b.slot);
- return {schema:1,week:first?'2026w01-r3':week.id,label:week.label,start,end:iso(6),files,optional};
+ return {schema:1,week:first?'2026w01-r4':week.id,label:week.label,start,end:iso(6),files,optional};
 }
 if(typeof module!=='undefined'){module.exports=build;if(require.main===module){
  const fs=require('fs'),vm=require('vm'),w={};for(const p of ['garmin-fit.js','exercise-library.js','weekend.js'])vm.runInNewContext(fs.readFileSync(p,'utf8'),{window:w,Uint8Array,Date});
  const app=fs.readFileSync('app-v68.html','utf8'),days=JSON.parse(app.match(/let DAYS=(\[.*?\]);/s)[1]),weeks=JSON.parse(fs.readFileSync('weeks.json','utf8'));
  const firstWeekend=JSON.parse(app.match(/const FIRST=\{id:'2026w01',label:'[^']+',days:DAYS,weekend:(\[[\s\S]*?\])\};/)[1]);
- const first={id:'2026w01',label:'7–13 diciembre 2026 · revisión 3',days,weekend:firstWeekend};
+ const first={id:'2026w01',label:'7–13 diciembre 2026 · revisión 4',days,weekend:firstWeekend};
  const id=process.argv[2]||weeks.map(x=>x.id).filter(x=>/^\d{4}-\d{2}-\d{2}$/.test(x)).sort().at(-1)||first.id;
  const week=id===first.id?first:weeks.find(x=>x.id===id);if(!week)throw Error('Week not published: '+id);
  const path='garmin-sync/latest.json',previous=fs.existsSync(path)?JSON.parse(fs.readFileSync(path,'utf8')):null;

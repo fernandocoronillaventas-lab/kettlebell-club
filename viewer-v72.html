@@ -2404,7 +2404,7 @@ function posePattern(t,kind,marching,variant){
   window.kbRenderPreview=function(name,now,width=440){if(!Object.hasOwn(catalog,name)||catalog[name].previewMode==='text'||catalog[name].p[0].startsWith('master-')||!['active','draft'].includes(catalog[name].status))return false;selectEngine(name);const scale=Math.max(1,Math.min(896/220,width/220));const w=Math.round(220*scale),ht=Math.round(260*scale);if(renderer.domElement.width!==w||renderer.domElement.height!==ht)renderer.setSize(w,ht,false);const period=catalog[name].periodMs;const motionPhase=reduce?(kind==='kbRussian'?.25:kind==='kbCrunch'?.5:0):(now%period)/period;pose(motionPhase);render();parent.kbPaintFrame(name,renderer.domElement);return true};
   // Smoke test first frame before announcing readiness.
   selectEngine('Deadlift');pose(0);render();
-  parent.postMessage({type:'kb-engine-ready',version:'1.2',revision:'669'},location.origin);return;
+  parent.postMessage({type:'kb-engine-ready',version:'1.2',revision:'670'},location.origin);return;
  }
  resize();new ResizeObserver(resize).observe(stage);pose(0);render();snapshot(performance.now());if(embed==='detail')parent.postMessage({type:'kb-detail-ready',version:'1.2'},location.origin);
  document.querySelectorAll('button,select,input').forEach(e=>e.disabled=false);updateGripControl();
