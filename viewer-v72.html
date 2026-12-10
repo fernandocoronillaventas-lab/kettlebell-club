@@ -1496,6 +1496,29 @@ window.KB_LIBRARY = {
       "libraryGroup": "Piernas y glúteos",
       "trainingPattern": "Zancada alternada",
       "trainingFocus": "Fuerza unilateral, equilibrio y resistencia muscular con carga."
+    },
+    "Jumping Jacks": {
+      "es": "Saltos de tijera",
+      "name": "Saltos de tijera",
+      "eq": "Sin pesa",
+      "cue": "Empieza con pies juntos y brazos a los lados. Salta abriendo los pies mientras elevas los brazos lateralmente por encima de la cabeza; aterriza suave con rodillas ligeramente flexionadas. Salta de nuevo para cerrar pies y bajar brazos. Mantén muñecas neutras. Si hay molestias, evita el impacto.",
+      "p": [
+        "jumpingJacks",
+        0,
+        "calves glutes shoulders",
+        "quads adductors abs upper_back"
+      ],
+      "category": "cardio",
+      "grip": "sin pesa",
+      "level": "básico",
+      "periodMs": 1800,
+      "status": "active",
+      "quality": "visual-review-pending",
+      "source": "Animación articulada propia de saltos de tijera",
+      "libraryGroup": "Cardio y HIIT",
+      "trainingPattern": "Salto bilateral con abducción y aducción",
+      "trainingFocus": "Acondicionamiento cardiovascular, coordinación de brazos y piernas, resistencia muscular y aterrizaje controlado.",
+      "requiresNewViewer": true
     }
   }
 };
@@ -1570,7 +1593,7 @@ async function run(){
  const isMaster=kind.startsWith('master-');
  const compatibleDumbbell=['hold','row'].includes(kind)&&count>0;
  const propType=!embed&&compatibleDumbbell&&params.get('prop')==='dumbbell'?'dumbbell':'kettlebell';
- const bells={L:props.create(propType),R:props.create(propType)};let phase=0,playing=!matchMedia('(prefers-reduced-motion: reduce)').matches,angle=kind==='bicycle'?68:['kbCrunch','crunch'].includes(kind)?75:['kbRussian','russianTwist'].includes(kind)?35:38,last=performance.now();
+ const bells={L:props.create(propType),R:props.create(propType)};let phase=0,playing=!matchMedia('(prefers-reduced-motion: reduce)').matches,angle=kind==='jumpingJacks'?15:kind==='bicycle'?68:['kbCrunch','crunch'].includes(kind)?75:['kbRussian','russianTwist'].includes(kind)?35:38,last=performance.now();
  const smooth=x=>{x=Math.max(0,Math.min(1,x));return x*x*(3-2*x)};
  const mix=(a,b,t)=>a+(b-a)*t;
  function sampleCurve(t,frames){const secant=i=>(frames[i+1][1]-frames[i][1])/(frames[i+1][0]-frames[i][0]);const slope=i=>{if(i===0||i===frames.length-1)return 0;const a=secant(i-1),b=secant(i);if(a*b<=0)return 0;const h0=frames[i][0]-frames[i-1][0],h1=frames[i+1][0]-frames[i][0],w1=2*h1+h0,w2=h1+2*h0;return (w1+w2)/(w1/a+w2/b)};for(let i=1;i<frames.length;i++)if(t<=frames[i][0]){const [x0,y0]=frames[i-1],[x1,y1]=frames[i],h=x1-x0,u=Math.max(0,Math.min(1,(t-x0)/h)),u2=u*u,u3=u2*u;return (2*u3-3*u2+1)*y0+(u3-2*u2+u)*h*slope(i-1)+(-2*u3+3*u2)*y1+(u3-u2)*h*slope(i)}return frames.at(-1)[1]}
@@ -2453,7 +2476,61 @@ function raiseMarchLeg(side,lift){
   bells.L.visible=false;bells.R.visible=true;ground.scale.setScalar(1.65);contactShadow.scale.setScalar(1.45);
   ground.visible=true;contactShadow.visible=true;gltf.scene.updateMatrixWorld(true);skin.skeleton.update();
  }
+function jumpingJacksPose(t){
+ // A complete open-close cycle. The two short flight arcs separate the
+ // closed and wide landings; both feet move together.
+ supportReport=null;
+ rest.forEach(({b,p,q})=>{b.position.copy(p);b.quaternion.copy(q)});
+ gltf.scene.updateMatrixWorld(true);
+ const opening=sampleCurve(t,[[0,0],[.10,0],[.18,0],[.40,1],[.58,1],[.68,1],[.90,0],[1,0]]);
+ const flight=(a,b)=>t>a&&t<b?4*((t-a)/(b-a))*(1-(t-a)/(b-a)):0;
+ const air=.095*(flight(.18,.40)+flight(.68,.90));
+ const soft=sampleCurve(t,[[0,0],[.12,1],[.18,0],[.40,0],[.47,1],[.58,0],[.64,1],[.68,0],[.90,0],[.96,1],[1,0]]);
+ const targets={},mid=feet.L.pos.clone().add(feet.R.pos).multiplyScalar(.5);
+ let hipDrop=0;
+ for(const side of ['L','R']){
+  const sign=side==='L'?1:-1,f=feet[side],hip=world(get('thigh.'+side));
+  const closed=Math.max(.065,Math.min(.10,Math.abs(f.pos.x-mid.x)*.65));
+  const ankle=f.pos.clone();ankle.x=mid.x+sign*(closed+.24*opening);ankle.y+=air;
+  targets[side]=ankle;
+  const dx=ankle.x-hip.x,dz=ankle.z-hip.z,reach=f.l1+f.l2-.006;
+  const maxY=Math.sqrt(Math.max(.01,reach*reach-dx*dx-dz*dz));
+  hipDrop=Math.max(hipDrop,hip.y-f.pos.y-maxY);
+ }
+ // Root displacement is shared by both legs. Contact phases stay on the
+ // native foot-height plane; knee flexion absorbs the landing.
+ const shift=v(0,air-hipDrop-.065*soft,-.018*soft);
+ pelvis.position.add(shift.applyQuaternion(pelvis.parent.getWorldQuaternion(new THREE.Quaternion()).invert()));
+ gltf.scene.updateMatrixWorld(true);
+ for(const side of ['L','R']){
+  const sign=side==='L'?1:-1;
+  const footQ=new THREE.Quaternion().setFromAxisAngle(v(0,1,0),sign*(.04+.09*opening)).multiply(feet[side].q);
+  leg(side,targets[side],v(sign*.15,0,1),footQ);
+  const upper=get('upperarm.'+side),elbow=get('forearm.'+side),wrist=get('hand.'+side);
+  // Symmetric lateral shoulder arc, slightly bent elbows; no loaded-grip IK.
+  const a=mix(.15,2.82,opening),flex=.09;
+  const upperDir=v(sign*Math.sin(a),-Math.cos(a),.065).normalize();
+  const lowerDir=v(sign*Math.sin(a+flex),-Math.cos(a+flex),.08).normalize();
+  aim(upper,elbow,upperDir);
+  aim(elbow,wrist,lowerDir);
+  gltf.scene.updateMatrixWorld(true);
+  const axis=world(wrist).sub(world(elbow)).normalize(),palm=handFrame(side).palmNormal;
+  const normal=v(-sign*Math.abs(Math.cos(a)),0,Math.sin(a));
+  const from=palm.clone().addScaledVector(axis,-palm.dot(axis)),to=normal.clone().addScaledVector(axis,-normal.dot(axis));
+  if(from.lengthSq()>1e-6&&to.lengthSq()>1e-6){
+   from.normalize();to.normalize();
+   const roll=Math.atan2(axis.dot(new THREE.Vector3().crossVectors(from,to)),from.dot(to));
+   setWorldQ(elbow,new THREE.Quaternion().setFromAxisAngle(axis,roll).multiply(wq(elbow)));
+  }
+  gltf.scene.updateMatrixWorld(true);
+  const middle=digit(side,'middle','01');if(middle)aim(wrist,middle,world(wrist).sub(world(elbow)).normalize());
+  bells[side].visible=false;
+ }
+ ground.scale.setScalar(1.35);contactShadow.scale.setScalar(1.35);ground.visible=true;contactShadow.visible=true;
+ gltf.scene.updateMatrixWorld(true);skin.skeleton.update();
+}
 function poseBase(t){
+ if(kind==='jumpingJacks')return jumpingJacksPose(t);
  if(kind==='kbRussian'||kind==='russianTwist')return russianTwistPose(t,kind==='russianTwist');
  if(kind==='kbCrunch'||kind==='crunch')return weightedCorePose(t,kind);
  if(kind==='bicycle')return bicycleCrunchPose(t);
@@ -2757,7 +2834,7 @@ function posePattern(t,kind,marching,variant){
  if(embed==='engine'){
   stage.style.cssText='width:220px;height:260px;max-height:none;aspect-ratio:auto';renderer.setPixelRatio(1);renderer.setSize(220,260,false);
   let loadedKind='';const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
-  function selectEngine(name){if(loadedKind===name)return;loadedKind=name;[kind,count,mainGroups,assistGroups]=catalog[name].p;primary=new Set(mainGroups.split(' '));secondary=new Set(assistGroups.split(' '));angle=kind==='bicycle'?68:['kbCrunch','crunch'].includes(kind)?75:['kbRussian','russianTwist'].includes(kind)?35:['hinge','rdl','bst','swing','singleSwing','row','gorilla','clean','press'].includes(kind)?62:['bridge','floor','push',...coreKinds,...newCoreKinds].includes(kind)?65:kind==='lateral'?15:38;paintColors();resize()}
+  function selectEngine(name){if(loadedKind===name)return;loadedKind=name;[kind,count,mainGroups,assistGroups]=catalog[name].p;primary=new Set(mainGroups.split(' '));secondary=new Set(assistGroups.split(' '));angle=kind==='jumpingJacks'?15:kind==='bicycle'?68:['kbCrunch','crunch'].includes(kind)?75:['kbRussian','russianTwist'].includes(kind)?35:['hinge','rdl','bst','swing','singleSwing','row','gorilla','clean','press'].includes(kind)?62:['bridge','floor','push',...coreKinds,...newCoreKinds].includes(kind)?65:kind==='lateral'?15:38;paintColors();resize()}
   window.kbRenderPreview=function(name,now,width=440){if(!Object.hasOwn(catalog,name)||catalog[name].previewMode==='text'||catalog[name].p[0].startsWith('master-')||!['active','draft'].includes(catalog[name].status))return false;selectEngine(name);const scale=Math.max(1,Math.min(896/220,width/220));const w=Math.round(220*scale),ht=Math.round(260*scale);if(renderer.domElement.width!==w||renderer.domElement.height!==ht)renderer.setSize(w,ht,false);const period=catalog[name].periodMs;const motionPhase=reduce?(kind==='kbRussian'?.25:kind==='kbCrunch'?.5:0):(now%period)/period;pose(motionPhase);render();parent.kbPaintFrame(name,renderer.domElement);return true};
   // Smoke test first frame before announcing readiness.
   selectEngine('Deadlift');pose(0);render();
