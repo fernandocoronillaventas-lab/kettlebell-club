@@ -1627,22 +1627,41 @@ async function run(){
   const headBone=[...bones.values()].find(b=>/^head$/i.test(b.name));
   const center=world(get('upperarm.L')).add(world(get('upperarm.R'))).multiplyScalar(.5);
   const head=headBone?world(headBone).add(v(0,.07,0)):center.clone().add(v(0,.25,0));
-  const a=2*pi*t,back=(1-Math.cos(a))/2;
-  // Twelve evenly spaced reference phases plus exact closure.
-  const phases=Array.from({length:13},(_,i)=>{const k=2*pi*i/12,s=Math.sin(k),b=(1-Math.cos(k))/2;return {t:i/12,ball:v(.25*s,-.28+.26*b+.11*s*s,.27*Math.cos(k)),roll:1.20*s,pitch:-1.38*b}});
-  const interp=key=>sampleCurve(t,phases.map(p=>[p.t,p[key]]));
-  const ball=head.clone().add(v(...['x','y','z'].map(k=>sampleCurve(t,phases.map(p=>[p.t,p.ball[k]])))));
-  const q=new THREE.Quaternion().setFromEuler(new THREE.Euler(interp('pitch'),0,pi+interp('roll'),'ZXY'));
+  const a=2*pi*t,lateral=Math.sin(a),front=Math.cos(a),back=(1-front)/2;
+  // Drive the handle itself around the head, rather than the bell mass.
+  // Keep the horns outside the skull and turn the bell mass away from the
+  // head as it passes each temple and the back of the neck.
+  const handle=head.clone().add(v(.285*lateral,-.17+.19*back+.19*lateral*lateral,.295*front));
+  const q=new THREE.Quaternion().setFromEuler(new THREE.Euler(2.03*back,0,pi-1.30*lateral,'ZXY'));
   const bell=bells.R;bell.visible=true;bells.L.visible=false;bell.quaternion.copy(q);
-  bell.position.copy(ball).sub(v(0,-.125,0).applyQuaternion(q));
+  bell.position.copy(handle).sub(v(0,-.04,0).applyQuaternion(q));
+  const skull=head.clone().add(v(0,.015,0)),neck=center.clone().lerp(skull,.40);
+  // Ellipsoid proxies include clearance for the thickness of the arm/hand.
+  const clearance=(point,origin,radii)=>{
+   const d=point.clone().sub(origin);
+   return Math.sqrt((d.x/radii[0])**2+(d.y/radii[1])**2+(d.z/radii[2])**2);
+  };
+  const segmentPenalty=(p0,p1,lower)=>{
+   let loss=0;
+   for(let i=lower?0:2;i<=12;i++){
+    const p=p0.clone().lerp(p1,i/12);
+    const h=clearance(p,skull,[.145,.195,.165]);
+    const n=clearance(p,neck,[.12,.15,.12]);
+    const c=clearance(p,center.clone().add(v(0,-.095,0)),[.21,.20,.14]);
+    loss+=Math.max(0,1-h)**2*180+Math.max(0,1-n)**2*100+Math.max(0,1-c)**2*35;
+   }
+   return loss;
+  };
   let maxError=0,maxBend=0;
   for(const r of haloRig){
    const sign=r.side==='L'?1:-1;
    const contact=v(-sign*.067,-.04,0).applyQuaternion(q).add(bell.position);
    const palm=v(sign,0,0).applyQuaternion(q).normalize();
    const sh=world(r.upper);
-   const lateral=Math.sin(a),far=-sign*lateral;
-   const pole=v(sign*(.78+.18*Math.abs(lateral)),-.92+1.64*back+1.10*far,.30-.48*back);
+   const far=-sign*lateral;
+   // Lead with the elbow on the outside of its own shoulder; the far arm
+   // lifts around the head instead of cutting directly through the face.
+   const pole=v(sign*(1.05+.12*Math.abs(lateral)),-.85+1.35*back+1.25*far,.40-.72*back);
    let target=contact.clone().sub(v(0,.065,0).applyQuaternion(q));
    // Reconstruct orientations from segment directions and bend plane, rather
    // than layering corrective rotations on already rotated bones.
@@ -1653,10 +1672,10 @@ async function run(){
     const roll=Math.atan2(newAxis.dot(new THREE.Vector3().crossVectors(n,m)),n.dot(m));
     return new THREE.Quaternion().setFromAxisAngle(newAxis,roll).multiply(swing).multiply(base);
    };
-   for(let k=0;k<8;k++){
+   for(let k=0;k<10;k++){
     const d=target.clone().sub(sh),axis=d.clone().normalize();
     const dist=deg=>Math.sqrt(r.l1*r.l1+r.l2*r.l2-2*r.l1*r.l2*Math.cos(deg*pi/180));
-    const len=Math.max(dist(50),Math.min(dist(135),d.length()));
+    const len=Math.max(dist(46),Math.min(dist(155),d.length()));
     const along=(r.l1*r.l1-r.l2*r.l2+len*len)/(2*len);
     const preferred=pole.clone().addScaledVector(axis,-pole.dot(axis));
     const outward=v(sign,0,0).addScaledVector(axis,-sign*axis.x);
@@ -1667,12 +1686,14 @@ async function run(){
     // Select a bend plane that stays on the native shoulder side.
     // A far arm can reach overhead, but its elbow must not cross the midline.
     let bend=preferred.clone(),best=-Infinity;
-    for(let j=-12;j<=12;j++){
-     const candidate=preferred.clone().applyAxisAngle(axis,j*Math.PI/12);
+    const end=sh.clone().addScaledVector(axis,len);
+    for(let j=-24;j<24;j++){
+     const candidate=preferred.clone().applyAxisAngle(axis,j*Math.PI/24);
      const point=elbowCenter.clone().addScaledVector(candidate,radius);
-     const medial=Math.max(0,.035-sign*(point.x-center.x));
-     const behind=Math.max(0,head.z-.16-point.z);
-     const score=candidate.dot(preferred)-45*medial*medial-8*behind*behind;
+     const medial=Math.max(0,.045-sign*(point.x-center.x));
+     const behind=Math.max(0,head.z-.26-point.z);
+     const loss=segmentPenalty(sh,point,false)+segmentPenalty(point,end,true);
+     const score=1.5*candidate.dot(preferred)-65*medial*medial-3*behind*behind-loss;
      if(score>best){best=score;bend=candidate}
     }
     const el=elbowCenter.clone().addScaledVector(bend,radius);
@@ -1687,7 +1708,6 @@ async function run(){
     gltf.scene.updateMatrixWorld(true);
     aim(r.fore,r.hand,wr.clone().sub(world(r.fore)));
     gltf.scene.updateMatrixWorld(true);
-    gltf.scene.updateMatrixWorld(true);
     // Wrist follows the forearm; the horn is allowed only modest wrist bend.
     let long=f.clone().addScaledVector(palm,-f.dot(palm));
     if(long.lengthSq()<1e-6)long.copy(f);long.normalize();
@@ -1699,7 +1719,7 @@ async function run(){
     const current=wq(r.hand),delta=handQ.clone().multiply(current.invert());
     const proj=delta.x*f.x+delta.y*f.y+delta.z*f.z;
     let roll=2*Math.atan2(proj,delta.w);roll=Math.atan2(Math.sin(roll),Math.cos(roll));
-    const shared=Math.max(-.35,Math.min(.35,roll*.30));
+    const shared=Math.max(-.55,Math.min(.55,roll*.42));
     // Reset twist from rest each iteration to prevent cumulative torsion.
     const tr=rest.find(x=>x.b===r.twist);if(tr)r.twist.quaternion.copy(tr.q);
     gltf.scene.updateMatrixWorld(true);
