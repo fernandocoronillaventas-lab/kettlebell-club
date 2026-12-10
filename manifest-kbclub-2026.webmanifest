@@ -3,11 +3,11 @@
   "name": "Kettlebell Club",
   "short_name": "KB Club",
   "lang": "es-MX",
-  "start_url": "./",
+  "start_url": "./?v=62",
   "scope": "./",
   "display": "standalone",
-  "background_color": "#101918",
-  "theme_color": "#101918",
+  "background_color": "#101214",
+  "theme_color": "#101214",
   "icons": [
     {
       "src": "kbclub-192-2026.png",
