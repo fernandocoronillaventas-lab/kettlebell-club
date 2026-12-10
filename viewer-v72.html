@@ -1608,126 +1608,125 @@ async function run(){
  let haloRig=null;
  function poseHalo(t){
   const sides=['L','R'],pi=Math.PI;
-  if(!haloRig){
-   haloRig=sides.map(side=>{
-    const upper=get('upperarm.'+side),fore=get('forearm.'+side),twist=get('forearm_twist.'+side),hand=get('hand.'+side);
-    const sh=world(upper),el=world(fore),wr=world(hand),frame=handFrame(side);
-    const u=el.clone().sub(sh).normalize(),f=wr.clone().sub(el).normalize();
-    let normal=new THREE.Vector3().crossVectors(u,f);
-    if(normal.lengthSq()<1e-5)normal.crossVectors(u,frame.palmNormal);
-    if(normal.lengthSq()<1e-5)normal.crossVectors(u,v(0,0,1));
-    normal.normalize();
-    return {side,upper,fore,twist,hand,l1:sh.distanceTo(el),l2:el.distanceTo(wr),
-      upperQ:wq(upper),foreQ:wq(fore),handQ:wq(hand),u,f,normal,
-      localLong:frame.long.clone().applyQuaternion(wq(hand).invert()),
-      localNormal:frame.palmNormal.clone().applyQuaternion(wq(hand).invert()),
-      localGrip:grip(side).sub(wr).applyQuaternion(wq(hand).invert())};
-   });
-  }
-  const headBone=[...bones.values()].find(b=>/^head$/i.test(b.name));
+  // Capture the native arm frame once; no cumulative rotations.
+  if(!haloRig)haloRig=sides.map(side=>{
+   const upper=get('upperarm.'+side),fore=get('forearm.'+side),twist=get('forearm_twist.'+side),hand=get('hand.'+side);
+   const sh=world(upper),el=world(fore),wr=world(hand),frame=handFrame(side);
+   const u=el.clone().sub(sh).normalize(),f=wr.clone().sub(el).normalize();
+   let normal=new THREE.Vector3().crossVectors(u,f);
+   if(normal.lengthSq()<1e-5)normal.crossVectors(u,frame.palmNormal);
+   if(normal.lengthSq()<1e-5)normal.crossVectors(u,v(0,0,1));
+   normal.normalize();
+   return {side,upper,fore,twist,hand,l1:sh.distanceTo(el),l2:el.distanceTo(wr),u,f,normal,
+    upperQ:wq(upper),foreQ:wq(fore),handQ:wq(hand),
+    handLong:frame.long.clone(),handNormal:frame.palmNormal.clone(),
+    localGrip:grip(side).sub(wr).applyQuaternion(wq(hand).invert())};
+  });
   const center=world(get('upperarm.L')).add(world(get('upperarm.R'))).multiplyScalar(.5);
+  const headBone=[...bones.values()].find(b=>/^head$/i.test(b.name));
   const head=headBone?world(headBone).add(v(0,.07,0)):center.clone().add(v(0,.25,0));
-  const a=2*pi*t,lateral=Math.sin(a),front=Math.cos(a),back=(1-front)/2;
-  // Drive the handle itself around the head, rather than the bell mass.
-  // Keep the horns outside the skull and turn the bell mass away from the
-  // head as it passes each temple and the back of the neck.
-  const handle=head.clone().add(v(.285*lateral,-.17+.19*back+.19*lateral*lateral,.295*front));
-  const q=new THREE.Quaternion().setFromEuler(new THREE.Euler(2.03*back,0,pi-1.30*lateral,'ZXY'));
-  const bell=bells.R;bell.visible=true;bells.L.visible=false;bell.quaternion.copy(q);
-  bell.position.copy(handle).sub(v(0,-.04,0).applyQuaternion(q));
-  const skull=head.clone().add(v(0,.015,0)),neck=center.clone().lerp(skull,.40);
-  // Ellipsoid proxies include clearance for the thickness of the arm/hand.
-  const clearance=(point,origin,radii)=>{
-   const d=point.clone().sub(origin);
-   return Math.sqrt((d.x/radii[0])**2+(d.y/radii[1])**2+(d.z/radii[2])**2);
+  // Explicit choreography: chest -> rise beside temple -> high side -> 
+  // behind crown -> mirrored high side -> chest. Height rises BEFORE crossing.
+  const keys=[
+   [0,0,-.235,.285,0,0],
+   [.125,.215,.075,.235,-.72,.10],
+   [.25,.265,.145,.025,-1.49,.24],
+   [.375,.175,.145,-.195,-.77,1.28],
+   [.50,0,.105,-.26,0,1.90],
+   [.625,-.175,.145,-.195,.77,1.28],
+   [.75,-.265,.145,.025,1.49,.24],
+   [.875,-.215,.075,.235,.72,.10],
+   [1,0,-.235,.285,0,0]
+  ];
+  const curve=j=>sampleCurve(t,keys.map(k=>[k[0],k[j]]));
+  const lateral=Math.sin(2*pi*t),back=(1-Math.cos(2*pi*t))/2;
+  const handle=head.clone().add(v(curve(1),curve(2),curve(3)));
+  const q=new THREE.Quaternion().setFromEuler(new THREE.Euler(curve(5),0,pi+curve(4),'ZXY'));
+  const bell=bells.R;bell.visible=true;bells.L.visible=false;
+  bell.quaternion.copy(q);bell.position.copy(handle).sub(v(0,-.04,0).applyQuaternion(q));
+  const skull=head.clone().add(v(0,.018,0)),neck=center.clone().lerp(skull,.42),chest=center.clone().add(v(0,-.12,0));
+  const orient=(base,oldAxis,newAxis,oldNormal,newNormal)=>{
+   const swing=new THREE.Quaternion().setFromUnitVectors(oldAxis.clone().normalize(),newAxis.clone().normalize());
+   const n=oldNormal.clone().applyQuaternion(swing);n.addScaledVector(newAxis,-n.dot(newAxis));
+   const m=newNormal.clone().addScaledVector(newAxis,-newNormal.dot(newAxis));
+   if(n.lengthSq()<1e-8||m.lengthSq()<1e-8)return swing.multiply(base.clone());
+   n.normalize();m.normalize();
+   const roll=Math.atan2(newAxis.dot(new THREE.Vector3().crossVectors(n,m)),n.dot(m));
+   return new THREE.Quaternion().setFromAxisAngle(newAxis,roll).multiply(swing).multiply(base.clone());
   };
-  const segmentPenalty=(p0,p1,lower)=>{
-   let loss=0;
-   for(let i=lower?0:2;i<=12;i++){
-    const p=p0.clone().lerp(p1,i/12);
-    const h=clearance(p,skull,[.145,.195,.165]);
-    const n=clearance(p,neck,[.12,.15,.12]);
-    const c=clearance(p,center.clone().add(v(0,-.095,0)),[.21,.20,.14]);
-    loss+=Math.max(0,1-h)**2*180+Math.max(0,1-n)**2*100+Math.max(0,1-c)**2*35;
+  const ell=(p,c,rx,ry,rz)=>{const d=p.clone().sub(c);return Math.sqrt((d.x/rx)**2+(d.y/ry)**2+(d.z/rz)**2)};
+  const collision=(a,b,upper)=>{
+   let cost=0;
+   for(let i=upper?3:0;i<=10;i++){
+    const p=a.clone().lerp(b,i/10);
+    const h=ell(p,skull,.135,.165,.145),n=ell(p,neck,.105,.14,.115),c=ell(p,chest,.205,.19,.135);
+    cost+=260*Math.max(0,1-h)**2+130*Math.max(0,1-n)**2+35*Math.max(0,1-c)**2;
    }
-   return loss;
+   return cost;
   };
+  function solve(r,contact,palm,preferred){
+   const sh=world(r.upper);
+   let target=contact.clone().sub(v(0,.065,0).applyQuaternion(q));
+   let result=null;
+   // Exact horn targets with an anatomical bend plane. Search near the
+   // choreographed elbow, selecting clearance before alignment preference.
+   for(let pass=0;pass<5;pass++){
+    const d=target.clone().sub(sh),axis=d.clone().normalize();
+    const len=Math.max(Math.abs(r.l1-r.l2)+.006,Math.min(r.l1+r.l2-.009,d.length()));
+    const wr=sh.clone().addScaledVector(axis,len),along=(r.l1*r.l1-r.l2*r.l2+len*len)/(2*len);
+    const ec=sh.clone().addScaledVector(axis,along),radius=Math.sqrt(Math.max(0,r.l1*r.l1-along*along));
+    let pole=preferred.clone().sub(sh).addScaledVector(axis,-preferred.clone().sub(sh).dot(axis));
+    if(pole.lengthSq()<1e-7)pole=v(r.side==='L'?1:-1,0,0).addScaledVector(axis,-(r.side==='L'?1:-1)*axis.x);
+    if(pole.lengthSq()<1e-7)pole=v(0,1,0).addScaledVector(axis,-axis.y);
+    pole.normalize();
+    let best=null;
+    for(let j=-12;j<=12;j++){
+     const rad=j*pi/12,el=ec.clone().addScaledVector(pole.clone().applyAxisAngle(axis,rad),radius);
+     const u=el.clone().sub(sh).normalize(),f=wr.clone().sub(el).normalize();
+     let long=f.clone().addScaledVector(palm,-f.dot(palm));
+     if(long.lengthSq()<1e-7)long=f.clone();long.normalize();
+     const angle=f.angleTo(long);if(angle>.42)long=f.clone().lerp(long,.42/angle).normalize();
+     const normal=palm.clone().addScaledVector(long,-palm.dot(long));if(normal.lengthSq()<1e-7)continue;normal.normalize();
+     const handQ=orient(r.handQ,r.handLong,long,r.handNormal,normal);
+     const exactWrist=contact.clone().sub(r.localGrip.clone().applyQuaternion(handQ));
+     const sign=r.side==='L'?1:-1,medial=Math.max(0,.025-sign*(el.x-center.x));
+     const cost=collision(sh,el,true)+collision(el,wr,false)+collision(wr,contact,false)
+      +12*el.distanceToSquared(preferred)+.9*rad*rad+55*medial*medial+1.2*angle*angle
+      +80*wr.distanceToSquared(exactWrist);
+     if(!best||cost<best.cost)best={cost,el,wr,u,f,handQ,exactWrist};
+    }
+    if(!best)break;
+    result=best;target.lerp(best.exactWrist,.85);
+   }
+   return result;
+  }
   let maxError=0,maxBend=0;
   for(const r of haloRig){
-   const sign=r.side==='L'?1:-1;
+   const sign=r.side==='L'?1:-1,far=Math.max(0,-sign*lateral),near=Math.max(0,sign*lateral);
    const contact=v(-sign*.067,-.04,0).applyQuaternion(q).add(bell.position);
    const palm=v(sign,0,0).applyQuaternion(q).normalize();
-   const sh=world(r.upper);
-   const far=-sign*lateral;
-   // Lead with the elbow on the outside of its own shoulder; the far arm
-   // lifts around the head instead of cutting directly through the face.
-   const pole=v(sign*(1.05+.12*Math.abs(lateral)),-.85+1.35*back+1.25*far,.40-.72*back);
-   let target=contact.clone().sub(v(0,.065,0).applyQuaternion(q));
-   // Reconstruct orientations from segment directions and bend plane, rather
-   // than layering corrective rotations on already rotated bones.
-   const orient=(base,oldAxis,newAxis,oldNormal,newNormal)=>{
-    const swing=new THREE.Quaternion().setFromUnitVectors(oldAxis,newAxis);
-    const n=oldNormal.clone().applyQuaternion(swing);n.addScaledVector(newAxis,-n.dot(newAxis)).normalize();
-    const m=newNormal.clone().addScaledVector(newAxis,-newNormal.dot(newAxis)).normalize();
-    const roll=Math.atan2(newAxis.dot(new THREE.Vector3().crossVectors(n,m)),n.dot(m));
-    return new THREE.Quaternion().setFromAxisAngle(newAxis,roll).multiply(swing).multiply(base);
-   };
-   for(let k=0;k<10;k++){
-    const d=target.clone().sub(sh),axis=d.clone().normalize();
-    const dist=deg=>Math.sqrt(r.l1*r.l1+r.l2*r.l2-2*r.l1*r.l2*Math.cos(deg*pi/180));
-    const len=Math.max(dist(46),Math.min(dist(155),d.length()));
-    const along=(r.l1*r.l1-r.l2*r.l2+len*len)/(2*len);
-    const preferred=pole.clone().addScaledVector(axis,-pole.dot(axis));
-    const outward=v(sign,0,0).addScaledVector(axis,-sign*axis.x);
-    if(preferred.lengthSq()<1e-8)preferred.copy(outward);
-    preferred.normalize();
-    const radius=Math.sqrt(Math.max(0,r.l1*r.l1-along*along));
-    const elbowCenter=sh.clone().addScaledVector(axis,along);
-    // Select a bend plane that stays on the native shoulder side.
-    // A far arm can reach overhead, but its elbow must not cross the midline.
-    let bend=preferred.clone(),best=-Infinity;
-    const end=sh.clone().addScaledVector(axis,len);
-    for(let j=-24;j<24;j++){
-     const candidate=preferred.clone().applyAxisAngle(axis,j*Math.PI/24);
-     const point=elbowCenter.clone().addScaledVector(candidate,radius);
-     const medial=Math.max(0,.045-sign*(point.x-center.x));
-     const behind=Math.max(0,head.z-.26-point.z);
-     const loss=segmentPenalty(sh,point,false)+segmentPenalty(point,end,true);
-     const score=1.5*candidate.dot(preferred)-65*medial*medial-3*behind*behind-loss;
-     if(score>best){best=score;bend=candidate}
-    }
-    const el=elbowCenter.clone().addScaledVector(bend,radius);
-    const wr=sh.clone().addScaledVector(axis,len),u=el.clone().sub(sh).normalize(),f=wr.clone().sub(el).normalize();
-    const plane=new THREE.Vector3().crossVectors(u,f).normalize();
-    // Derive humeral rotation from its bend plane, then align the forearm
-    // from the actual inherited elbow pose instead of imposing a second absolute roll.
-    const upperQ=orient(r.upperQ,r.u,u,r.normal,plane);
-    setWorldQ(r.upper,upperQ);gltf.scene.updateMatrixWorld(true);
-    const fr=rest.find(x=>x.b===r.fore),tr0=rest.find(x=>x.b===r.twist);
-    if(fr)r.fore.quaternion.copy(fr.q);if(tr0)r.twist.quaternion.copy(tr0.q);
-    gltf.scene.updateMatrixWorld(true);
-    aim(r.fore,r.hand,wr.clone().sub(world(r.fore)));
-    gltf.scene.updateMatrixWorld(true);
-    // Wrist follows the forearm; the horn is allowed only modest wrist bend.
-    let long=f.clone().addScaledVector(palm,-f.dot(palm));
-    if(long.lengthSq()<1e-6)long.copy(f);long.normalize();
-    const bendAngle=f.angleTo(long);
-    if(bendAngle>.35)long=f.clone().lerp(long,.35/bendAngle).normalize();
-    const normal=palm.clone().addScaledVector(long,-palm.dot(long)).normalize();
-    const handQ=orient(r.handQ,r.localLong.clone().applyQuaternion(r.handQ),long,r.localNormal.clone().applyQuaternion(r.handQ),normal);
-    // Share axial rotation at the distal forearm, without changing elbow plane.
-    const current=wq(r.hand),delta=handQ.clone().multiply(current.invert());
-    const proj=delta.x*f.x+delta.y*f.y+delta.z*f.z;
-    let roll=2*Math.atan2(proj,delta.w);roll=Math.atan2(Math.sin(roll),Math.cos(roll));
-    const shared=Math.max(-.55,Math.min(.55,roll*.42));
-    // Reset twist from rest each iteration to prevent cumulative torsion.
-    const tr=rest.find(x=>x.b===r.twist);if(tr)r.twist.quaternion.copy(tr.q);
-    gltf.scene.updateMatrixWorld(true);
-    setWorldQ(r.twist,new THREE.Quaternion().setFromAxisAngle(f,shared).multiply(wq(r.twist)));
-    setWorldQ(r.hand,handQ);gltf.scene.updateMatrixWorld(true);
-    const error=contact.clone().sub(grip(r.side));if(error.length()<.002)break;
-    target.addScaledVector(error,.7);
-   }
+   // Near elbow stays to the side; far elbow lifts BEFORE the hand crosses.
+   // At the rear both elbows rise and move outwards, never toward the neck.
+   const rise=Math.min(1,back*.92+far*.98);
+   const preferred=center.clone().add(v(sign*(.245+.045*near+.03*back),-.19+.43*rise,.105-.22*back+.065*far));
+   const p=solve(r,contact,palm,preferred);
+   if(!p)continue;
+   const plane=new THREE.Vector3().crossVectors(p.u,p.f);
+   if(plane.lengthSq()<1e-8)plane.copy(r.normal);plane.normalize();
+   // Rotate the humerus and forearm from the SAME anatomical elbow plane.
+   // The previous implementation aimed the forearm without correcting its roll.
+   setWorldQ(r.upper,orient(r.upperQ,r.u,p.u,r.normal,plane));
+   gltf.scene.updateMatrixWorld(true);
+   setWorldQ(r.fore,orient(r.foreQ,r.f,p.f,r.normal,plane));
+   gltf.scene.updateMatrixWorld(true);
+   const tr=rest.find(x=>x.b===r.twist);if(tr)r.twist.quaternion.copy(tr.q);
+   gltf.scene.updateMatrixWorld(true);
+   const current=wq(r.hand),delta=p.handQ.clone().multiply(current.invert());
+   let roll=2*Math.atan2(delta.x*p.f.x+delta.y*p.f.y+delta.z*p.f.z,delta.w);
+   roll=Math.atan2(Math.sin(roll),Math.cos(roll));
+   const shared=Math.max(-.78,Math.min(.78,roll*.55));
+   setWorldQ(r.twist,new THREE.Quaternion().setFromAxisAngle(p.f,shared).multiply(wq(r.twist)));
+   setWorldQ(r.hand,p.handQ);gltf.scene.updateMatrixWorld(true);
    maxError=Math.max(maxError,contact.distanceTo(grip(r.side)));
    maxBend=Math.max(maxBend,world(r.hand).sub(world(r.fore)).normalize().angleTo(handFrame(r.side).long)*180/pi);
    closeHand(r.side,bell,true,'horns');
