@@ -2112,6 +2112,18 @@ function raiseMarchLeg(side,lift){
     if(k==='wipers'){upper=v(.65*wave,.76,0);lower=upper.clone();}
     if(k==='russianTwist'||k==='kbRussian'){upper=v(0,.58,.82);lower=v(0,-.72,.70);}
     setLeg(s,upper.normalize(),lower.normalize(),footAngle);
+    if(k==='hollow'){
+     // Mild plantar flexion: rotate the foot toward the extended leg axis,
+     // preserving the ankle joint and the native foot orientation.
+     const foot=get('foot.'+s),shin=get('shin.'+s);
+     const toe=get('ball.'+s)||get('toe.'+s);
+     const axis=world(foot).sub(world(shin)).normalize();
+     const forward=toe?world(toe).sub(world(foot)).normalize():v(0,0,1).applyQuaternion(feet[s].q.clone().invert()).applyQuaternion(wq(foot)).normalize();
+     const delta=new THREE.Quaternion().setFromUnitVectors(forward,axis);
+     const correction=new THREE.Quaternion().slerp(delta,.38);
+     setWorldQ(foot,correction.multiply(wq(foot)));
+     gltf.scene.updateMatrixWorld(true);
+    }
    }
    // Fixed feet for bent-knee floor crunches: preserve heel contact through the cycle.
    if(['crunch','situp','kbCrunch','kbSitup','kbSitPress','heelTouch','crossCrunch','russianTwist','kbRussian'].includes(k)){
@@ -2125,7 +2137,7 @@ function raiseMarchLeg(side,lift){
     if(k==='toeTouch'){dir=v(0,.92,.4).normalize();target=sh.clone().addScaledVector(dir,reach);}
     if(['legRaise','altLeg','flutter','scissor','reverseCrunch','toeTaps','wipers'].includes(k)){target=v(sh.x+sign*.065,.048,sh.z+.40);dir=v(0,0,1);normal=v(0,-1,0);}
     if(k==='heelTouch'){target=sh.clone().add(v(sign*.10,-.07,.48));dir=v(0,0,1);}
-    if(['hollow','hollowRock'].includes(k)){dir=torsoAxis.clone().add(v(0,.09,0)).normalize();target=sh.clone().addScaledVector(dir,reach);normal=chestFront.clone().negate();}
+    if(['hollow','hollowRock'].includes(k)){dir=torsoAxis.clone().add(v(0,.09,0)).normalize();target=sh.clone().addScaledVector(dir,reach);normal=k==='hollow'?chestFront.clone():chestFront.clone().negate();}
     if(k==='frogCrunch'){target=sh.clone().add(v(-sign*.025,.12,.28));}
     if(k==='russianTwist'){target=center.clone().add(v(sign*.075+.24*wave,.05,.29));dir=v(-sign*.2,0,1).normalize();}
     if(weighted){
