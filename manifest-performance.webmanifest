@@ -1,0 +1,25 @@
+{
+  "id": "./performance-v60.html",
+  "name": "Kettlebell Club Performance",
+  "short_name": "KB Performance",
+  "lang": "es-MX",
+  "start_url": "./performance-v60.html?v=61",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#101214",
+  "theme_color": "#101214",
+  "icons": [
+    {
+      "src": "kbclub-192-2026.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "kbclub-512-2026.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}
