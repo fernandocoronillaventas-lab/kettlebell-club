@@ -1649,6 +1649,7 @@ async function run(){
   const up=v(0,1,0),front=v(0,0,1);
   const a=2*pi*t,lateral=Math.sin(a),forward=Math.cos(a),back=(1-forward)/2;
   const crown=head.y+size.y;
+  const posterior=sampleCurve(t,[[0,0],[.26,0],[.38,.35],[.46,1],[.54,1],[.62,.35],[.74,0],[1,0]]);
   const height=sampleCurve(t,[[0,center.y-.095],[.12,head.y+.015],[.25,crown+.025],[.38,crown+.045],[.50,crown-.025],[.62,crown+.045],[.75,crown+.025],[.88,head.y+.015],[1,center.y-.095]]);
   const radial=sideAxis.clone().multiplyScalar(lateral).addScaledVector(front,forward);
   // Rotate the handle frame continuously, preserving horn identity. At each
@@ -1684,6 +1685,33 @@ async function run(){
     r.hornQ=handOrientation(r,v(0,-1,.16).normalize(),v(sign,0,0));
    }
   }
+  // Build the posterior pose from the same articulated elbow-flexion
+  // geometry as Overhead Triceps Extension (its deepest 123-degree pose).
+  // Use its elbow and wrist positions to derive the handle target, not an
+  // arbitrary point over the crown. The original triceps animation is untouched.
+  const rearElbows=new Map(),rearForearms=[],rearWrists=[];
+  const rearHinge=new THREE.Vector3().crossVectors(up,v(0,0,-1)).normalize();
+  for(const r of arms){
+   const sign=r.side==='L'?1:-1;
+   const u=up.clone().add(v(0,0,-.10)).addScaledVector(sideAxis,-sign*.10).normalize();
+   const el=world(r.upper).addScaledVector(u,r.l1);
+   const f=u.clone().applyAxisAngle(rearHinge,123*pi/180).addScaledVector(sideAxis,-sign*.08).normalize();
+   rearElbows.set(r.side,el);rearForearms.push(f);rearWrists.push(el.clone().addScaledVector(f,r.l2));
+  }
+  const rx=sideAxis.clone().negate();
+  const ry=rearForearms[0].clone().add(rearForearms[1]).negate();
+  ry.addScaledVector(rx,-ry.dot(rx)).normalize();
+  const rz=new THREE.Vector3().crossVectors(rx,ry).normalize();ry.crossVectors(rz,rx).normalize();
+  const rearQ=new THREE.Quaternion().setFromRotationMatrix(new THREE.Matrix4().makeBasis(rx,ry,rz));
+  const rearHandle=v(0,0,0);
+  for(let i=0;i<arms.length;i++){
+   const r=arms[i],hq=rearQ.clone().multiply(r.hornQ);
+   rearHandle.add(rearWrists[i].clone().add(r.localGrip.clone().applyQuaternion(hq)).multiplyScalar(.5));
+  }
+  // Descend behind the skull, leaving the crown and neck clear. The
+  // two rigid horn transforms are preserved as the bell rotates.
+  rearHandle.z=Math.min(rearHandle.z,head.z-size.z-.10);
+  q.slerp(rearQ,posterior);
   function solve(r,contact,preferred){
    const sh=world(r.upper);
    const hq=q.clone().multiply(r.hornQ),long=r.handLong.clone().applyQuaternion(r.handQ.clone().invert()).applyQuaternion(hq).normalize();
@@ -1706,8 +1734,10 @@ async function run(){
     const reach=wr.distanceToSquared(exact);
     // Penalize deviations of the elbow and forearm, not wrist orientation.
     // The wrist is fixed to the horn throughout the full circuit.
+    const rearError=el.distanceToSquared(rearElbows.get(r.side));
     const cost=1800*loss+10000*reach+12*el.distanceToSquared(preferred)+.30*angle*angle+40*medial*medial
-      +16*wristBend*wristBend+80*Math.max(0,wristBend-.45)**2+30*Math.max(0,elbowFlex-2.55)**2;
+      +16*wristBend*wristBend+80*Math.max(0,wristBend-.45)**2+30*Math.max(0,elbowFlex-2.55)**2
+      +posterior*(180*rearError+25*(elbowFlex-123*pi/180)**2);
     if(!best||cost<best.cost)best={cost,el,wr,u,f,hq,exact,min:Math.min(upperClear.min,foreClear.min,handClear.min),loss,wristBend};
    }
    return best;
@@ -1718,12 +1748,13 @@ async function run(){
   for(const extra of [0,-.025,.025,.05])for(const vertical of [0,.035,-.035]){
    const handle=head.clone().addScaledVector(sideAxis,lateral*(size.x+.15+extra)).addScaledVector(front,forward*(size.z+.16+extra));
    handle.y=height+vertical;
+   handle.lerp(rearHandle.clone().add(v(0,vertical*.25,-extra*.25)),posterior);
    const origin=handle.clone().sub(v(0,-.04,0).applyQuaternion(q));
    const solved=[];
    for(const r of arms){
     const sign=r.side==='L'?1:-1,far=Math.max(0,-sign*lateral),near=Math.max(0,sign*lateral);
     const rise=Math.min(1,back*.92+far*.99);
-    const pref=center.clone().addScaledVector(sideAxis,sign*(.24+.04*near+.03*back)).add(v(0,-.18+.44*rise,.105-.18*back+.045*far));
+    const pref=center.clone().addScaledVector(sideAxis,sign*(.24+.04*near+.03*back)).add(v(0,-.18+.44*rise,.105-.18*back+.045*far)).lerp(rearElbows.get(r.side),posterior);
     const contact=v(-sign*.067,-.04,0).applyQuaternion(q).add(origin);
     const p=solve(r,contact,pref);if(p)solved.push({r,p,contact});
    }
@@ -1766,7 +1797,7 @@ async function run(){
     const bone=digit(r.side,name,n);if(bone)haloRig.fingers.push({bone,q:bone.quaternion.clone()});
    }
   }else for(const {bone,q} of haloRig.fingers)bone.quaternion.copy(q);
-  if(embed!=='engine'){stage.dataset.haloGripError=String(Math.round(error*1000));stage.dataset.haloWristBend=String(Math.round(bend));stage.dataset.haloClearance=clearance.toFixed(3);stage.dataset.haloGripMode='rigid-two-hand'}
+  if(embed!=='engine'){stage.dataset.haloGripError=String(Math.round(error*1000));stage.dataset.haloWristBend=String(Math.round(bend));stage.dataset.haloClearance=clearance.toFixed(3);stage.dataset.haloGripMode='rigid-two-hand';stage.dataset.haloPosteriorFlex=String(Math.round(posterior*123))}
   ground.scale.setScalar(1.25);contactShadow.scale.setScalar(1.25);ground.visible=true;contactShadow.visible=true;gltf.scene.updateMatrixWorld(true);skin.skeleton.update();
  }
  // Triceps: the elbow positions are fixed throughout the repetition.
