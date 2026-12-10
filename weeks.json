@@ -271,7 +271,7 @@
         "day": "Jueves",
         "date": 17,
         "name": "Full Body B · Complex & AMRAP",
-        "goal": "Resistencia muscular, ritmo técnico. Si reaparece dolor abdominal, suspende; si la molestia previa persistente no se ha valorado, consulta antes de subir intensidad.",
+        "goal": "Resistencia muscular, ritmo técnico. Si reaparece dolor abdominal, suspende; si la molestia previa persistente no se ha valorado, consulta antes de subir intensidad. Thrusters sin fallo; reduce reps para recuperar antes de la siguiente ronda.",
         "rpe": "7–8/10 · RIR 2–3",
         "transition": 60,
         "blocks": [
@@ -309,8 +309,8 @@
                 "5 · 2 KB"
               ],
               [
-                "Push-up",
-                "8 reps"
+                "Single kettlebell thruster",
+                "2 por lado · 1 KB; si no controlas, Push-up 8 reps"
               ]
             ]
           },
@@ -512,7 +512,7 @@
         "recovery": "Descanso completo recomendado."
       }
     ],
-    "revision": 3
+    "revision": 4
   },
   {
     "id": "2026-12-21",
@@ -786,7 +786,7 @@
         "day": "Jueves",
         "date": 24,
         "name": "Full Body B · Complex & AMRAP",
-        "goal": "Resistencia muscular, ritmo técnico. Si reaparece dolor abdominal, suspende; si la molestia previa persistente no se ha valorado, consulta antes de subir intensidad.",
+        "goal": "Resistencia muscular, ritmo técnico. Si reaparece dolor abdominal, suspende; si la molestia previa persistente no se ha valorado, consulta antes de subir intensidad. Thrusters sin fallo; reduce reps para recuperar antes de la siguiente ronda.",
         "rpe": "7–8/10 · RIR 2–3",
         "transition": 60,
         "blocks": [
@@ -824,8 +824,8 @@
                 "6 · 2 KB"
               ],
               [
-                "Push-up",
-                "9 reps"
+                "Single kettlebell thruster",
+                "3 por lado · 1 KB; si no controlas, Push-up 9 reps"
               ]
             ]
           },
@@ -1027,7 +1027,7 @@
         "recovery": "Descanso completo recomendado."
       }
     ],
-    "revision": 1
+    "revision": 2
   },
   {
     "id": "2026-12-28",
@@ -1301,7 +1301,7 @@
         "day": "Jueves",
         "date": 31,
         "name": "Full Body B · Complex & AMRAP",
-        "goal": "Resistencia muscular, ritmo técnico. Si reaparece dolor abdominal, suspende; si la molestia previa persistente no se ha valorado, consulta antes de subir intensidad.",
+        "goal": "Resistencia muscular, ritmo técnico. Si reaparece dolor abdominal, suspende; si la molestia previa persistente no se ha valorado, consulta antes de subir intensidad. Thrusters sin fallo; reduce reps para recuperar antes de la siguiente ronda.",
         "rpe": "8–9/10 · RIR 1–2 solo fuerza controlada",
         "transition": 60,
         "blocks": [
@@ -1339,8 +1339,8 @@
                 "7 · 2 KB"
               ],
               [
-                "Push-up",
-                "10 reps"
+                "Double kettlebell thruster",
+                "3 reps · 2 KB solo si dominas; si no, 2 por lado con 1 KB"
               ]
             ]
           },
@@ -1542,7 +1542,7 @@
         "recovery": "Descanso completo recomendado."
       }
     ],
-    "revision": 1
+    "revision": 2
   },
   {
     "id": "2027-01-04",
