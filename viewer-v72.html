@@ -1620,7 +1620,7 @@ async function run(){
     if(n.lengthSq()<1e-4)n.crossVectors(u,v(0,0,1));
     n.normalize();
     return {side,upper,fore,twist,hand,l1:sh.distanceTo(el),l2:el.distanceTo(wr),u,f,n,
-      upperQ:wq(upper),handQ:hq,handLong:frame.long.clone(),handNormal:frame.palmNormal.clone(),
+      upperQ:wq(upper),foreQ:wq(fore),handQ:hq,handLong:frame.long.clone(),handNormal:frame.palmNormal.clone(),
       localGrip:grip(side).sub(wr).applyQuaternion(hq.clone().invert())};
    });
    const shoulderMid=world(arms[0].upper).add(world(arms[1].upper)).multiplyScalar(.5);
@@ -1642,20 +1642,20 @@ async function run(){
      if(half.x>.045&&half.x<.18&&half.y>.065&&half.y<.23&&half.z>.045&&half.z<.19&&c.distanceTo(head)<.19){head.copy(c);size.copy(half)}
     }
    }
-   haloRig={arms,head,size,shoulderMid};
+   haloRig={arms,head,size,shoulderMid,fingers:null};
   }
   const {arms,head,size,shoulderMid:center}=haloRig;
   const sideAxis=world(arms[0].upper).sub(world(arms[1].upper)).normalize();
   const up=v(0,1,0),front=v(0,0,1);
   const a=2*pi*t,lateral=Math.sin(a),forward=Math.cos(a),back=(1-forward)/2;
   const crown=head.y+size.y;
-  const height=sampleCurve(t,[[0,center.y-.065],[.12,head.y+.055],[.25,crown+.065],[.38,crown+.095],[.50,crown+.035],[.62,crown+.095],[.75,crown+.065],[.88,head.y+.055],[1,center.y-.065]]);
+  const height=sampleCurve(t,[[0,center.y-.095],[.12,head.y+.015],[.25,crown+.025],[.38,crown+.045],[.50,crown-.025],[.62,crown+.045],[.75,crown+.025],[.88,head.y+.015],[1,center.y-.095]]);
   const radial=sideAxis.clone().multiplyScalar(lateral).addScaledVector(front,forward);
   // Rotate the handle frame continuously, preserving horn identity. At each
   // temple the far hand is ABOVE the near hand; the ball points outward.
   const tilt=1.25*lateral;
   const x=sideAxis.clone().multiplyScalar(-Math.cos(tilt)).addScaledVector(up,Math.sin(tilt)).normalize();
-  const y=up.clone().multiplyScalar(-(.30+.70*Math.max(0,forward))).addScaledVector(radial,-(.40+.75*back));
+  const y=up.clone().multiplyScalar(-forward).addScaledVector(radial,-(.42+.42*back));
   y.addScaledVector(x,-y.dot(x)).normalize();
   const z=new THREE.Vector3().crossVectors(x,y).normalize();y.crossVectors(z,x).normalize();
   const q=new THREE.Quaternion().setFromRotationMatrix(new THREE.Matrix4().makeBasis(x,y,z));
@@ -1675,53 +1675,64 @@ async function run(){
    n.normalize();m.normalize();const roll=Math.atan2(long.dot(new THREE.Vector3().crossVectors(n,m)),n.dot(m));
    return new THREE.Quaternion().setFromAxisAngle(long,roll).multiply(swing).multiply(r.handQ.clone());
   }
-  function solve(r,contact,palm,preferred){
-   const sh=world(r.upper);let target=contact.clone().sub(v(0,.06,0).applyQuaternion(q)),result=null;
-   for(let pass=0;pass<4;pass++){
-    const d=target.clone().sub(sh);if(d.lengthSq()<1e-8)break;
-    const axis=d.clone().normalize(),len=Math.max(Math.abs(r.l1-r.l2)+.006,Math.min(r.l1+r.l2-.008,d.length()));
-    const wr=sh.clone().addScaledVector(axis,len),along=(r.l1*r.l1-r.l2*r.l2+len*len)/(2*len),ec=sh.clone().addScaledVector(axis,along);
-    const radius=Math.sqrt(Math.max(0,r.l1*r.l1-along*along));
-    let pole=preferred.clone().sub(ec);pole.addScaledVector(axis,-pole.dot(axis));
-    if(pole.lengthSq()<1e-7)pole=sideAxis.clone().multiplyScalar(r.side==='L'?1:-1).addScaledVector(axis,-(r.side==='L'?1:-1)*sideAxis.dot(axis));
-    if(pole.lengthSq()<1e-7)pole=up.clone().addScaledVector(axis,-axis.y);pole.normalize();
-    let best=null;
-    for(let j=-12;j<=12;j++){
-     const angle=j*pi/12,el=ec.clone().addScaledVector(pole.clone().applyAxisAngle(axis,angle),radius);
-     const u=el.clone().sub(sh).normalize(),f=wr.clone().sub(el).normalize();
-     let long=f.clone().addScaledVector(palm,-f.dot(palm));if(long.lengthSq()<1e-7)long=f.clone();long.normalize();
-     const bend=f.angleTo(long);if(bend>.35)long=f.clone().lerp(long,.35/bend).normalize();
-     const hq=handOrientation(r,long,palm),exact=contact.clone().sub(r.localGrip.clone().applyQuaternion(hq));
-     const upperClear=segment(sh,el,.045,4),foreClear=segment(el,wr,.035),handClear=segment(wr,contact,.028);
-     const sign=r.side==='L'?1:-1,medial=Math.max(0,.015-sign*el.clone().sub(center).dot(sideAxis));
-     const loss=upperClear.bad+foreClear.bad+handClear.bad;
-     const reach=wr.distanceToSquared(exact);
-     const cost=1200*loss+90*reach+10*el.distanceToSquared(preferred)+.55*angle*angle+35*medial*medial+2*bend*bend;
-     if(!best||cost<best.cost)best={cost,el,wr,u,f,hq,exact,min:Math.min(upperClear.min,foreClear.min,handClear.min),loss};
-    }
-    if(!best)break;result=best;target.lerp(best.exact,.90);
+  // A single invariant hand-to-bell transform for each hand. The palms,
+  // fingers and wrist frame follow the SAME rigid handle coordinate frame.
+  // Neither the elbow solver nor the current animation phase changes it.
+  for(const r of arms){
+   if(!r.hornQ){
+    const sign=r.side==='L'?1:-1;
+    r.hornQ=handOrientation(r,v(0,-1,.16).normalize(),v(sign,0,0));
    }
-   return result;
+  }
+  function solve(r,contact,preferred){
+   const sh=world(r.upper);
+   const hq=q.clone().multiply(r.hornQ),long=r.handLong.clone().applyQuaternion(r.handQ.clone().invert()).applyQuaternion(hq).normalize();
+   const exact=contact.clone().sub(r.localGrip.clone().applyQuaternion(hq));
+   const d=exact.clone().sub(sh);if(d.lengthSq()<1e-8)return null;
+   const axis=d.clone().normalize(),len=Math.max(Math.abs(r.l1-r.l2)+.006,Math.min(r.l1+r.l2-.006,d.length()));
+   const wr=sh.clone().addScaledVector(axis,len),along=(r.l1*r.l1-r.l2*r.l2+len*len)/(2*len),ec=sh.clone().addScaledVector(axis,along);
+   const radius=Math.sqrt(Math.max(0,r.l1*r.l1-along*along));
+   let pole=preferred.clone().sub(ec);pole.addScaledVector(axis,-pole.dot(axis));
+   if(pole.lengthSq()<1e-7)pole=sideAxis.clone().multiplyScalar(r.side==='L'?1:-1).addScaledVector(axis,-(r.side==='L'?1:-1)*sideAxis.dot(axis));
+   if(pole.lengthSq()<1e-7)pole=up.clone().addScaledVector(axis,-axis.y);pole.normalize();
+   let best=null;
+   for(let j=-24;j<24;j++){
+    const angle=j*pi/24,el=ec.clone().addScaledVector(pole.clone().applyAxisAngle(axis,angle),radius);
+    const u=el.clone().sub(sh).normalize(),f=wr.clone().sub(el).normalize();
+    const wristBend=f.angleTo(long),elbowFlex=u.angleTo(f);
+    const upperClear=segment(sh,el,.045,4),foreClear=segment(el,wr,.035),handClear=segment(wr,contact,.028);
+    const sign=r.side==='L'?1:-1,medial=Math.max(0,.025-sign*el.clone().sub(center).dot(sideAxis));
+    const loss=upperClear.bad+foreClear.bad+handClear.bad;
+    const reach=wr.distanceToSquared(exact);
+    // Penalize deviations of the elbow and forearm, not wrist orientation.
+    // The wrist is fixed to the horn throughout the full circuit.
+    const cost=1800*loss+10000*reach+12*el.distanceToSquared(preferred)+.30*angle*angle+40*medial*medial
+      +16*wristBend*wristBend+80*Math.max(0,wristBend-.45)**2+30*Math.max(0,elbowFlex-2.55)**2;
+    if(!best||cost<best.cost)best={cost,el,wr,u,f,hq,exact,min:Math.min(upperClear.min,foreClear.min,handClear.min),loss,wristBend};
+   }
+   return best;
   }
   // Search a small set of alternate orbit offsets together, not independently
   // per arm. Select the one that keeps both elbows/forearms outside the skull.
   let chosen=null;
-  for(const extra of [0,.035,.070]){
+  for(const extra of [0,-.025,.025,.05])for(const vertical of [0,.035,-.035]){
    const handle=head.clone().addScaledVector(sideAxis,lateral*(size.x+.15+extra)).addScaledVector(front,forward*(size.z+.16+extra));
-   handle.y=height+extra*.45;
+   handle.y=height+vertical;
    const origin=handle.clone().sub(v(0,-.04,0).applyQuaternion(q));
    const solved=[];
    for(const r of arms){
     const sign=r.side==='L'?1:-1,far=Math.max(0,-sign*lateral),near=Math.max(0,sign*lateral);
     const rise=Math.min(1,back*.92+far*.99);
     const pref=center.clone().addScaledVector(sideAxis,sign*(.24+.04*near+.03*back)).add(v(0,-.18+.44*rise,.105-.18*back+.045*far));
-    const contact=v(-sign*.067,-.04,0).applyQuaternion(q).add(origin),palm=v(sign,0,0).applyQuaternion(q).normalize();
-    const p=solve(r,contact,palm,pref);if(p)solved.push({r,p,contact});
+    const contact=v(-sign*.067,-.04,0).applyQuaternion(q).add(origin);
+    const p=solve(r,contact,pref);if(p)solved.push({r,p,contact});
    }
    if(solved.length!==2)continue;
-   const cost=solved.reduce((n,e)=>n+e.p.cost+1500*e.p.loss,0)+extra*2;
+   const ball=origin.clone().add(v(0,-.125,0).applyQuaternion(q));
+   const ballClear=clear(ball,.095);
+   const cost=solved.reduce((n,e)=>n+e.p.cost+2000*e.p.loss,0)+1500*Math.max(0,1-ballClear)**2+25*(extra*extra+vertical*vertical);
    if(!chosen||cost<chosen.cost)chosen={cost,origin,solved};
-   if(solved.every(e=>e.p.loss<.0001&&e.p.wr.distanceTo(e.p.exact)<.012))break;
+   if(ballClear>=1&&solved.every(e=>e.p.loss<.0001&&e.p.wr.distanceTo(e.p.exact)<.004&&e.p.wristBend<.45))break;
   }
   if(!chosen)return;
   const bell=bells.R;bell.visible=true;bells.L.visible=false;bell.position.copy(chosen.origin);bell.quaternion.copy(q);
@@ -1745,9 +1756,17 @@ async function run(){
    gltf.scene.updateMatrixWorld(true);setWorldQ(r.hand,p.hq);gltf.scene.updateMatrixWorld(true);
    error=Math.max(error,contact.distanceTo(grip(r.side)));bend=Math.max(bend,f.angleTo(handFrame(r.side).long)*180/pi);
    clearance=Math.min(clearance,segment(world(r.fore),world(r.hand),.035).min,segment(world(r.hand),contact,.028).min);
-   closeHand(r.side,bell,true,'horns');
   }
-  if(embed!=='engine'){stage.dataset.haloGripError=String(Math.round(error*1000));stage.dataset.haloWristBend=String(Math.round(bend));stage.dataset.haloClearance=clearance.toFixed(3)}
+  // Close fingers once in the fixed grip frame, then reuse the local finger
+  // quaternions. The fingers cannot open, swap sides, or seek another point.
+  if(!haloRig.fingers){
+   for(const r of arms)closeHand(r.side,bell,true,'horns');
+   haloRig.fingers=[];
+   for(const r of arms)for(const name of ['thumb','index','middle','ring','pinky'])for(const n of ['01','02','03']){
+    const bone=digit(r.side,name,n);if(bone)haloRig.fingers.push({bone,q:bone.quaternion.clone()});
+   }
+  }else for(const {bone,q} of haloRig.fingers)bone.quaternion.copy(q);
+  if(embed!=='engine'){stage.dataset.haloGripError=String(Math.round(error*1000));stage.dataset.haloWristBend=String(Math.round(bend));stage.dataset.haloClearance=clearance.toFixed(3);stage.dataset.haloGripMode='rigid-two-hand'}
   ground.scale.setScalar(1.25);contactShadow.scale.setScalar(1.25);ground.visible=true;contactShadow.visible=true;gltf.scene.updateMatrixWorld(true);skin.skeleton.update();
  }
  // Triceps: the elbow positions are fixed throughout the repetition.
