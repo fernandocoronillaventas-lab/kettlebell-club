@@ -6,9 +6,9 @@
       {
         "day": "Lunes",
         "date": 14,
-        "name": "Full body · Double KB complex",
-        "goal": "Solo tras valoración médica si persiste la molestia abdominal; si hay dolor, suspende. Fuerza global. Dos KB cuando sean controlables; 2–3 reps en reserva.",
-        "rpe": "A 3–4; principal 7 máximo; cierre 5–6",
+        "name": "Full body · Strength complex",
+        "goal": "Solo tras valoración médica si persiste la molestia abdominal; suspende si hay dolor. Fuerza global con patrón de bisagra, tirón y empuje; deja 2–3 reps en reserva.",
+        "rpe": "A 3–4; principal 6–7; cierre 5–6",
         "transition": 60,
         "blocks": [
           {
@@ -23,14 +23,14 @@
                 "8 reps suaves"
               ],
               [
-                "Push-up",
-                "4 reps suaves"
+                "Bird dog",
+                "3 por lado"
               ]
             ],
             "stage": "activation"
           },
           {
-            "label": "B1 · PRINCIPAL · E2MOM fuerza",
+            "label": "B1 · PRINCIPAL · Complex E2MOM",
             "mode": "complex",
             "work": 120,
             "rest": 0,
@@ -45,46 +45,42 @@
                 "6 reps · 2 KB"
               ],
               [
-                "Double front rack squat",
-                "4–6 reps · 1–2 KB"
-              ]
-            ]
-          },
-          {
-            "label": "B2 · AMRAP técnico",
-            "mode": "amrap",
-            "work": 480,
-            "rest": 0,
-            "rounds": 1,
-            "items": [
-              [
-                "Reverse lunge",
-                "6 reps totales · 1 KB"
-              ],
-              [
                 "Push-up",
-                "8 reps"
-              ],
-              [
-                "Glute bridge",
-                "8 reps sin carga"
+                "6–8 reps"
               ]
             ]
           },
           {
-            "label": "C · Core técnico",
-            "mode": "tabata",
-            "work": 20,
-            "rest": 10,
+            "label": "B2 · Series de fuerza",
+            "mode": "series",
+            "work": 30,
+            "rest": 30,
             "rounds": 4,
             "items": [
               [
-                "Dead bug",
-                "Lento; sin dolor"
+                "Goblet squat",
+                "6–8 reps · 1 KB"
               ],
               [
-                "Glute bridge",
-                "8 reps sin carga"
+                "Floor press",
+                "4–6 reps; alterna brazo por ronda · 1 KB"
+              ]
+            ]
+          },
+          {
+            "label": "C · Core controlado",
+            "mode": "interval",
+            "work": 30,
+            "rest": 30,
+            "rounds": 2,
+            "items": [
+              [
+                "Dead bug",
+                "4 por lado"
+              ],
+              [
+                "High plank",
+                "15–20 s sin dolor"
               ]
             ]
           }
@@ -98,9 +94,9 @@
       {
         "day": "Martes",
         "date": 15,
-        "name": "Lower body · Strength & balance",
-        "goal": "Solo tras valoración médica si persiste la molestia abdominal; si hay dolor, suspende. Piernas y glúteos; controla descenso y evita fallo.",
-        "rpe": "A 3–4; principal 7 máximo; cierre 5–6",
+        "name": "Lower body · Strength & unilateral",
+        "goal": "Solo tras valoración médica si persiste la molestia abdominal; suspende si hay dolor. Fuerza de cuádriceps, glúteos, aductores e isquiotibiales; controla la bajada.",
+        "rpe": "A 3–4; principal 6–7; cierre 5–6",
         "transition": 60,
         "blocks": [
           {
@@ -111,60 +107,60 @@
             "rounds": 2,
             "items": [
               [
-                "Bodyweight squat",
-                "8 reps suaves"
+                "Alternating reverse lunge",
+                "6 reps totales sin peso"
               ],
               [
-                "Glute bridge",
-                "8 reps sin carga"
+                "Bodyweight squat",
+                "8 reps suaves"
               ]
             ],
             "stage": "activation"
           },
           {
-            "label": "B1 · PRINCIPAL · E2MOM piernas",
-            "mode": "complex",
-            "work": 120,
-            "rest": 0,
-            "rounds": 6,
+            "label": "B1 · PRINCIPAL · Series de fuerza",
+            "mode": "series",
+            "work": 40,
+            "rest": 20,
+            "rounds": 4,
             "items": [
               [
-                "Romanian deadlift",
-                "8 reps · 2 KB"
-              ],
-              [
                 "Double front rack squat",
-                "5 reps · 1–2 KB"
+                "5–6 reps · 1–2 KB"
               ],
               [
-                "Reverse lunge",
+                "Romanian deadlift",
+                "6–8 reps · 2 KB"
+              ],
+              [
+                "Double reverse lunge",
+                "4 reps totales · 1–2 KB según control"
+              ],
+              [
+                "Lateral lunge",
                 "6 reps totales · sin carga o 1 KB"
               ]
             ]
           },
           {
-            "label": "B2 · Series unilaterales",
-            "mode": "series",
-            "work": 30,
-            "rest": 30,
+            "label": "B2 · Unilateral y equilibrio",
+            "mode": "interval",
+            "work": 40,
+            "rest": 20,
             "rounds": 3,
             "items": [
               [
                 "B-stance deadlift",
-                "6 reps derecha · 1 KB"
+                "5 reps lado derecho · 1 KB"
               ],
               [
                 "B-stance deadlift",
-                "6 reps izquierda · 1 KB"
-              ],
-              [
-                "Glute bridge",
-                "8 reps sin carga"
+                "5 reps lado izquierdo · 1 KB"
               ]
             ]
           },
           {
-            "label": "C · Recuperación activa",
+            "label": "C · Control abdominal",
             "mode": "interval",
             "work": 30,
             "rest": 30,
@@ -172,12 +168,12 @@
             "items": [
               [
                 "Bird dog",
-                "3 por lado; sin dolor"
+                "4 por lado"
               ]
             ]
           }
         ],
-        "total": 38,
+        "total": 39,
         "warmup": 300,
         "cooldown": 180,
         "structure": "v3",
@@ -186,9 +182,9 @@
       {
         "day": "Miércoles",
         "date": 16,
-        "name": "Upper body · Chest, back & arms",
-        "goal": "Solo tras valoración médica si persiste la molestia abdominal; si hay dolor, suspende. Fuerza de tren superior y bíceps. Mantén 2–3 reps en reserva.",
-        "rpe": "A 3–4; principal 7 máximo; cierre 5–6",
+        "name": "Upper body · Push, pull & arms",
+        "goal": "Solo tras valoración médica si persiste la molestia abdominal; suspende si hay dolor. Pecho, espalda, hombros y brazos; evita fallo y cargas que no controles.",
+        "rpe": "A 3–4; principal 6–7; cierre 5–6",
         "transition": 60,
         "blocks": [
           {
@@ -200,67 +196,67 @@
             "items": [
               [
                 "Push-up",
-                "4 reps suaves"
+                "3–5 reps suaves"
               ],
               [
                 "Bird dog",
-                "3 por lado; sin dolor"
+                "3 por lado"
               ]
             ],
             "stage": "activation"
           },
           {
-            "label": "B1 · PRINCIPAL · E2MOM tren superior",
-            "mode": "complex",
-            "work": 120,
-            "rest": 0,
-            "rounds": 6,
-            "items": [
-              [
-                "Double row",
-                "8 reps · 2 KB"
-              ],
-              [
-                "Double floor press",
-                "5–6 reps · 1–2 KB"
-              ],
-              [
-                "Close-grip push-up",
-                "4–6 reps; rodillas si hace falta"
-              ]
-            ]
-          },
-          {
-            "label": "B2 · EMOM bíceps y pecho",
+            "label": "B1 · PRINCIPAL · EMOM tren superior",
             "mode": "emom",
             "work": 60,
             "rest": 0,
             "rounds": 4,
             "items": [
               [
-                "Two-hand kettlebell curl",
-                "5–6 reps · 1 KB entre ambas manos; omite si no controlas"
+                "Double floor press",
+                "6–8 reps · 1–2 KB"
               ],
               [
-                "Wide push-up",
-                "6–10 reps sin fallo"
+                "Gorilla row",
+                "6 reps totales · 2 KB"
+              ],
+              [
+                "Clean & press",
+                "3 reps de un lado · alterna lado por ronda; solo si dominas y controlas 1 KB"
               ]
             ]
           },
           {
-            "label": "C · Estabilidad",
+            "label": "B2 · Series de brazos",
+            "mode": "series",
+            "work": 30,
+            "rest": 30,
+            "rounds": 4,
+            "items": [
+              [
+                "Two-hand kettlebell curl",
+                "4–6 reps estrictas · 1 KB; omite si 45 lb es excesivo"
+              ],
+              [
+                "Close-grip push-up",
+                "5–8 reps; rodillas si hace falta"
+              ]
+            ]
+          },
+          {
+            "label": "C · Tabata de pecho y control",
             "mode": "tabata",
             "work": 20,
             "rest": 10,
             "rounds": 4,
             "items": [
               [
-                "Dead bug",
-                "Lento; omite si molesta"
+                "Wide push-up",
+                "4–6 reps sin fallo"
               ],
               [
-                "Glute bridge",
-                "8 reps sin carga"
+                "Dead bug",
+                "Lento; omite si molesta"
               ]
             ]
           }
@@ -274,9 +270,9 @@
       {
         "day": "Jueves",
         "date": 17,
-        "name": "Full body · Control & endurance",
-        "goal": "Solo tras valoración médica si persiste la molestia abdominal; si hay dolor, suspende. Carga submáxima; no compitas con el reloj. Reduce carga si hay fatiga.",
-        "rpe": "A 3–4; principal 7 máximo; cierre 5–6",
+        "name": "Full body · Technical AMRAP",
+        "goal": "Solo tras valoración médica si persiste la molestia abdominal; suspende si hay dolor. Resistencia de cuerpo completo; ritmo sostenible, no competir con el reloj.",
+        "rpe": "A 3–4; principal 6–7; cierre 5–6",
         "transition": 60,
         "blocks": [
           {
@@ -287,72 +283,68 @@
             "rounds": 2,
             "items": [
               [
-                "Bodyweight squat",
-                "8 reps suaves"
+                "Alternating reverse lunge",
+                "6 reps suaves sin carga"
               ],
               [
-                "Bird dog",
-                "3 por lado; sin dolor"
+                "Bodyweight squat",
+                "8 reps"
               ]
             ],
             "stage": "activation"
           },
           {
-            "label": "B1 · PRINCIPAL · E2MOM control",
-            "mode": "complex",
-            "work": 120,
-            "rest": 0,
-            "rounds": 6,
-            "items": [
-              [
-                "Double sumo deadlift",
-                "8 reps · 2 KB"
-              ],
-              [
-                "Double row",
-                "6 reps · 2 KB"
-              ],
-              [
-                "Goblet squat",
-                "6 reps · 1 KB"
-              ]
-            ]
-          },
-          {
-            "label": "B2 · AMRAP resistencia",
+            "label": "B1 · PRINCIPAL · AMRAP técnico",
             "mode": "amrap",
-            "work": 480,
+            "work": 840,
             "rest": 0,
             "rounds": 1,
             "items": [
               [
-                "Lateral lunge",
-                "6 reps totales sin carga"
+                "Double sumo deadlift",
+                "6 reps · 2 KB"
               ],
               [
-                "Push-up",
+                "Single arm row",
+                "4 reps por lado · 1 KB"
+              ],
+              [
+                "Kettlebell alternating reverse lunge",
+                "6 reps totales · 1 KB"
+              ],
+              [
+                "Wide push-up",
                 "6 reps"
-              ],
-              [
-                "Glute bridge",
-                "8 reps sin carga"
               ]
             ]
           },
           {
-            "label": "C · Control",
-            "mode": "tabata",
-            "work": 20,
-            "rest": 10,
+            "label": "B2 · Complex postural",
+            "mode": "complex",
+            "work": 120,
+            "rest": 0,
             "rounds": 4,
             "items": [
               [
-                "Bird dog",
-                "Alterna despacio; sin dolor"
+                "Farmer hold",
+                "20 s · 2 KB si controlas"
               ],
               [
-                "Glute bridge",
-                "8 reps sin carga"
+                "Front rack hold",
+                "10 s por lado · 1 KB"
+              ]
+            ]
+          },
+          {
+            "label": "C · Core",
+            "mode": "interval",
+            "work": 30,
+            "rest": 30,
+            "rounds": 2,
+            "items": [
+              [
+                "Crunch",
+                "6 reps suaves; solo sin molestia"
               ]
             ]
           }
@@ -366,9 +358,9 @@
       {
         "day": "Viernes",
         "date": 18,
-        "name": "HIIT · KB endurance",
-        "goal": "Solo tras valoración médica si persiste la molestia abdominal; si hay dolor, suspende. Acondicionamiento sin impacto; esfuerzo submáximo y técnica estable.",
-        "rpe": "A 3–4; principal 7 máximo; cierre 5–6",
+        "name": "HIIT · Power & conditioning",
+        "goal": "Solo tras valoración médica si persiste la molestia abdominal; suspende si hay dolor. Intervalos de acondicionamiento sin impacto; potencia solo con técnica dominada y sin síntomas.",
+        "rpe": "A 3–4; principal 6–7; cierre 5–6",
         "transition": 60,
         "blocks": [
           {
@@ -383,64 +375,68 @@
                 "8 reps suaves"
               ],
               [
-                "Push-up",
-                "4 reps suaves"
+                "Alternating reverse lunge",
+                "6 reps totales"
               ]
             ],
             "stage": "activation"
           },
           {
-            "label": "B1 · PRINCIPAL · E2MOM conditioning",
-            "mode": "complex",
-            "work": 120,
-            "rest": 0,
-            "rounds": 6,
-            "items": [
-              [
-                "Double sumo deadlift",
-                "8 reps · 2 KB"
-              ],
-              [
-                "Double front rack squat",
-                "5 reps · 1–2 KB"
-              ],
-              [
-                "Push-up",
-                "8 reps"
-              ]
-            ]
-          },
-          {
-            "label": "B2 · HIIT sin impacto",
+            "label": "B1 · PRINCIPAL · HIIT 40/20",
             "mode": "interval",
             "work": 40,
             "rest": 20,
             "rounds": 4,
             "items": [
               [
-                "Bodyweight squat",
-                "12–15 reps"
+                "Russian swing",
+                "8–10 reps · 1 KB; solo con autorización y técnica; si no, descansa"
               ],
               [
-                "Double row",
-                "6–8 reps · 1–2 KB; descansa el resto"
+                "Double clean",
+                "3–5 reps · 1–2 KB; solo si dominas y controlas; si no, descansa"
+              ],
+              [
+                "Goblet squat",
+                "6–8 reps · 1 KB"
+              ],
+              [
+                "Close-grip push-up",
+                "5–8 reps; sin fallo"
               ]
             ]
           },
           {
-            "label": "C · Tabata técnico",
+            "label": "B2 · Tabata técnico",
             "mode": "tabata",
             "work": 20,
             "rest": 10,
             "rounds": 4,
             "items": [
               [
-                "Glute bridge",
-                "8 reps sin carga"
+                "Bodyweight squat",
+                "6–8 reps controladas"
               ],
               [
-                "Dead bug",
-                "Lento; omite si molesta"
+                "Push-up",
+                "4–6 reps; sin fallo"
+              ]
+            ]
+          },
+          {
+            "label": "C · Estabilidad",
+            "mode": "interval",
+            "work": 30,
+            "rest": 30,
+            "rounds": 2,
+            "items": [
+              [
+                "High plank",
+                "15–20 s; sin dolor"
+              ],
+              [
+                "Bird dog",
+                "3 por lado"
               ]
             ]
           }
@@ -476,8 +472,8 @@
               "4 por lado, con control"
             ],
             [
-              "Glute bridge",
-              "6–8 repeticiones"
+              "Alternating reverse lunge",
+              "4–6 reps totales sin peso"
             ],
             [
               "Suitcase hold",
@@ -503,8 +499,8 @@
           "rest": 30,
           "items": [
             [
-              "Glute bridge",
-              "6 repeticiones"
+              "Alternating reverse lunge",
+              "4–6 reps totales sin peso"
             ],
             [
               "Goblet squat",
@@ -520,6 +516,6 @@
         "recovery": "10–15 min de movilidad suave o descanso completo."
       }
     ],
-    "revision": 1
+    "revision": 2
   }
 ]
