@@ -1484,6 +1484,29 @@ window.KB_LIBRARY = {
       "libraryGroup": "Piernas y glúteos",
       "trainingPattern": "Zancada alternada",
       "trainingFocus": "Fuerza unilateral, equilibrio y resistencia muscular con carga."
+    },
+    "Jumping Jacks": {
+      "es": "Saltos de tijera",
+      "name": "Saltos de tijera",
+      "eq": "Sin pesa",
+      "cue": "Empieza con pies juntos y brazos a los lados. Salta abriendo los pies mientras elevas los brazos lateralmente por encima de la cabeza; aterriza suave con rodillas ligeramente flexionadas. Salta de nuevo para cerrar pies y bajar brazos. Mantén muñecas neutras. Si hay molestias, evita el impacto.",
+      "p": [
+        "jumpingJacks",
+        0,
+        "calves glutes shoulders",
+        "quads adductors abs upper_back"
+      ],
+      "category": "cardio",
+      "grip": "sin pesa",
+      "level": "básico",
+      "periodMs": 1800,
+      "status": "active",
+      "quality": "visual-review-pending",
+      "source": "Animación articulada propia de saltos de tijera",
+      "libraryGroup": "Cardio y HIIT",
+      "trainingPattern": "Salto bilateral con abducción y aducción",
+      "trainingFocus": "Acondicionamiento cardiovascular, coordinación de brazos y piernas, resistencia muscular y aterrizaje controlado.",
+      "requiresNewViewer": true
     }
   }
 };
