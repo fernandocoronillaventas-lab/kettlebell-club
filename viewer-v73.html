@@ -2074,7 +2074,7 @@ function raiseMarchLeg(side,lift){
    const shoulderAnchor=shoulders();if(k==='reverseCrunch'){hipRoll=.32*sampleCurve(t,[[0,0],[.28,0],[.48,1],[.52,1],[.72,0],[1,0]]);turn(pelvis,qAxis(1,0,0,-hipRoll));pitch=hipRoll;}
    if(['vup','jackknife','tuckup'].includes(k))pitch=.95*u;
    if(k==='seatedTuck'){pitch=.72+.20*u;}
-   if(['hollow','hollowRock','kbHollow'].includes(k))pitch=.44;
+   if(['hollow','hollowRock','kbHollow'].includes(k))pitch=k==='hollow'?.56:.44;
    if(k==='hollowRock'){turn(pelvis,qAxis(1,0,0,.12*wave));shift(v(0,.13,.12).sub(hips()));}
    if(k==='russianTwist'||k==='kbRussian'){pitch=1.03;twist=.52*wave;}
    if(k==='kbCrunch')pitch=.57*u;
@@ -2102,7 +2102,7 @@ function raiseMarchLeg(side,lift){
     }
     if(['toeTouch','kbToe'].includes(k)){upper=v(0,1,0);lower=v(0,1,0);footAngle=-Math.PI/2;}
     if(['legRaise','altLeg','flutter','scissor','vup','jackknife','hollow','hollowRock','kbHollow'].includes(k)){
-     let a=k==='legRaise'||k==='vup'||k==='jackknife'?.10+1.40*u:k==='altLeg'?.10+1.35*alt:k==='flutter'?.24+.16*sign*wave:k==='scissor'?.23:.20;
+     let a=k==='legRaise'||k==='vup'||k==='jackknife'?.10+1.40*u:k==='altLeg'?.10+1.35*alt:k==='flutter'?.24+.16*sign*wave:k==='scissor'?.23:k==='hollow'?.15:.20;
      let dx=k==='scissor'?sign*.27*Math.cos(2*Math.PI*t):0;upper=v(dx,Math.sin(a),Math.cos(a));lower=upper.clone();footAngle=-a;
     }
     if(k==='tuckup'||k==='seatedTuck'){upper=v(0,.22+.75*u,1-.65*u);lower=v(0,-.85*u,1-.35*u);}
@@ -2120,7 +2120,7 @@ function raiseMarchLeg(side,lift){
      const axis=world(foot).sub(world(shin)).normalize();
      const localForward=v(0,0,1).applyQuaternion(feet[s].q.clone().invert());
      const forward=localForward.applyQuaternion(wq(foot)).normalize();
-     const bend=forward.angleTo(axis),fraction=bend>.001?Math.min(.85,(48*Math.PI/180)/bend):0;
+     const bend=forward.angleTo(axis),fraction=bend>.001?Math.max(0,Math.min(1,1-(22*Math.PI/180)/bend)):0;
      const correction=new THREE.Quaternion().slerp(new THREE.Quaternion().setFromUnitVectors(forward,axis),fraction);
      setWorldQ(foot,correction.multiply(wq(foot)));
      gltf.scene.updateMatrixWorld(true);
@@ -2138,7 +2138,7 @@ function raiseMarchLeg(side,lift){
     if(k==='toeTouch'){dir=v(0,.92,.4).normalize();target=sh.clone().addScaledVector(dir,reach);}
     if(['legRaise','altLeg','flutter','scissor','reverseCrunch','toeTaps','wipers'].includes(k)){target=v(sh.x+sign*.065,.048,sh.z+.40);dir=v(0,0,1);normal=v(0,-1,0);}
     if(k==='heelTouch'){target=sh.clone().add(v(sign*.10,-.07,.48));dir=v(0,0,1);}
-    if(['hollow','hollowRock'].includes(k)){dir=torsoAxis.clone().add(v(0,.09,0)).normalize();target=sh.clone().addScaledVector(dir,reach);normal=k==='hollow'?chestFront.clone():chestFront.clone().negate();}
+    if(['hollow','hollowRock'].includes(k)){dir=k==='hollow'?v(0,.57,-.82).normalize():torsoAxis.clone().add(v(0,.09,0)).normalize();target=sh.clone().addScaledVector(dir,k==='hollow'?armLen(s)-.001:reach);normal=k==='hollow'?chestRight.clone().multiplyScalar(-sign):chestFront.clone().negate();}
     if(k==='frogCrunch'){target=sh.clone().add(v(-sign*.025,.12,.28));}
     if(k==='russianTwist'){target=center.clone().add(v(sign*.075+.24*wave,.05,.29));dir=v(-sign*.2,0,1).normalize();}
     if(weighted){
@@ -2151,7 +2151,11 @@ function raiseMarchLeg(side,lift){
     if(k==='hollow'){
      // Palms face one another; thumbs up. Use the actual arm axis rather
      // than the chest plane, and distribute the roll through the forearm.
-     const hand=get('hand.'+s),tw=get('forearm_twist.'+s),fore=get('forearm.'+s);
+     const hand=get('hand.'+s),tw=get('forearm_twist.'+s),fore=get('forearm.'+s),upperArm=get('upperarm.'+s);
+     // Reference: upper arms and forearms are straight and parallel.
+     aim(upperArm,fore,dir);gltf.scene.updateMatrixWorld(true);
+     aim(fore,tw,dir);gltf.scene.updateMatrixWorld(true);
+     aim(tw,hand,dir);gltf.scene.updateMatrixWorld(true);
      const axis=world(hand).sub(world(fore)).normalize();
      const desired=chestRight.clone().multiplyScalar(-sign);
      const frame=handFrame(s),from=frame.palmNormal.clone().addScaledVector(axis,-frame.palmNormal.dot(axis)).normalize();
