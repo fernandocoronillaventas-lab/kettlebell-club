@@ -2592,16 +2592,39 @@ function posePattern(t,kind,marching,variant){
  if(kind==='floor'){target=s.clone().add(v(active?sign*mix(.19,.025,bend):sign*.24,active?mix(.24,.54,bend):.04,0));pole=v(sign,0,-.12)}
  if(kind==='push'){target=pushHands[side].clone();pole=v(sign*(variant==='pushClose'?.20:variant==='pushWide'?.85:.65),0,-1)}
  if(kind.startsWith('curl')&&(active||kind==='curlShared')){const upper=get('upperarm.'+side),fore=get('forearm.'+side),hand=get('hand.'+side),l1=world(upper).distanceTo(world(fore)),l2=world(fore).distanceTo(world(hand));const a=mix(.08,2.18,bend),x=kind==='curlShared'?center.x+sign*.075:s.x+sign*.015;target=v(x,s.y-l1-l2*Math.cos(a),s.z+l2*Math.sin(a));pole=v(sign*.12,-1,-.15)}
- if(unloaded&&variant==='altReverse'){
-  // No virtual grip or forearm IK: keep the native elbow, forearm twist,
-  // wrist and finger rest relations and move the free arm at the shoulder.
-  // A small outward offset clears the rib cage and hips throughout the lunge.
-  const upper=get('upperarm.'+side),wrist=get('hand.'+side);
-  const direction=v(sign*.20,-1,.06+(side===rear?.13:.025)*depth).normalize();
-  aim(upper,wrist,direction);gltf.scene.updateMatrixWorld(true);
+ if(unloaded){
+  // Bodyweight profiles: drive the elbow and forearm as a free arm, not a
+  // loaded grip. Keep the twist bone's native local transform and relaxed fingers.
+  const upper=get('upperarm.'+side),elbow=get('forearm.'+side),wrist=get('hand.'+side);
+  const isSquat=variant==='bodySquat';
+  const lift=isSquat?depth*1.38:0;
+  // Symmetric outward clearance in squat; extra clearance from the lead thigh in lunge.
+  const spread=isSquat?mix(.22,.13,depth):.25+.07*depth;
+  const upperDir=v(sign*spread,-Math.cos(lift),Math.sin(lift)+(isSquat?0:.025+.025*depth)).normalize();
+  aim(upper,elbow,upperDir);
+  // Use only gentle sagittal flexion; never solve a nearly straight arm
+  // with an inward elbow pole. The forearm twist joint follows its parent.
+  const flex=isSquat?mix(.10,.15,depth):.10;
+  const lowerDir=v(sign*(spread*.80),-Math.cos(lift+flex),Math.sin(lift+flex)+(isSquat?0:.025)).normalize();
+  aim(elbow,wrist,lowerDir);
+  gltf.scene.updateMatrixWorld(true);
+  // Roll around the forearm axis rather than twisting the wrist sideways.
+  // Palms face the thighs when upright and gradually face down in the squat.
+  const axis=world(wrist).sub(world(elbow)).normalize();
+  const normal=isSquat?v(-sign*(1-depth),-depth,0):v(-sign,0,0);
+  const from=handFrame(side).palmNormal.clone().addScaledVector(axis,-handFrame(side).palmNormal.dot(axis));
+  const to=normal.clone().addScaledVector(axis,-normal.dot(axis));
+  if(from.lengthSq()>1e-6&&to.lengthSq()>1e-6){
+   from.normalize();to.normalize();
+   const roll=Math.atan2(axis.dot(new THREE.Vector3().crossVectors(from,to)),from.dot(to));
+   setWorldQ(elbow,new THREE.Quaternion().setFromAxisAngle(axis,roll).multiply(wq(elbow)));
+  }
+  gltf.scene.updateMatrixWorld(true);
+  const middle=digit(side,'middle','01');
+  if(middle)aim(wrist,middle,world(wrist).sub(world(elbow)).normalize());
+  gltf.scene.updateMatrixWorld(true);
   bells[side].visible=false;continue;
  }
- if(unloaded){const arm=get('upperarm.'+side),el=get('forearm.'+side),hand=get('hand.'+side),finger=digit(side,'middle','01'),reach=world(arm).distanceTo(world(el))+world(el).distanceTo(world(hand));const direction=variant==='bodySquat'?v(sign*.035,-Math.cos(depth*1.53),Math.sin(depth*1.53)).normalize():v(sign*.13,-.97,.12+.16*depth).normalize();target=s.clone().addScaledVector(direction,reach*(variant==='bodySquat'?.96:.90));const fore=armIK(side,target,v(sign*.12,-1,.12));if(finger)aim(hand,finger,fore);alignGrip(side,variant==='bodySquat'?v(0,-1,0).lerp(v(-sign,0,0),1-depth):v(-sign,0,0));gltf.scene.updateMatrixWorld(true);bells[side].visible=false;continue;}
  let dir=armIK(side,target,pole);
  if((isClean||kind==='singleSwing')&&!active){
   // Preserve the native rig's elbow and forearm twist rest transforms.
