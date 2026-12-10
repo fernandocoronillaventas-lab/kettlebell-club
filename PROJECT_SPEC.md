@@ -22,3 +22,6 @@ Objetivo principal hipertrofia equilibrada; nivel avanzado autodeclarado; rutina
 
 ## Actualización Thrusters V59 — 10 dic 2026
 Fernando aprobó visualmente Single kettlebell thruster y Double kettlebell thruster. Ambos activos, clasificados en Potencia y cuerpo completo. Hypertrophy 01: jueves semanas 1–3, Complex E2MOM de 6 rondas; 2 por lado, 3 por lado, 3 dobles respectivamente. Carga doble solo si controla el empuje; reducir repeticiones o utilizar variante de una pesa si es necesario. Semana 4 sin thrusters. Mantener duración de sesiones y no sobrescribir sesiones completadas.
+
+## Dirección permanente
+Performance Dark es la única interfaz principal para Fernando: https://fernandocoronillaventas-lab.github.io/kettlebell-club/ . Mantener index.html, identidad PWA y claves de almacenamiento estables. Las versiones históricas son respaldos internos, no enlaces alternativos para el usuario. Validar despliegue antes de anunciar una actualización.
