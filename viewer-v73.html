@@ -2113,14 +2113,15 @@ function raiseMarchLeg(side,lift){
     if(k==='russianTwist'||k==='kbRussian'){upper=v(0,.58,.82);lower=v(0,-.72,.70);}
     setLeg(s,upper.normalize(),lower.normalize(),footAngle);
     if(k==='hollow'){
-     // Mild plantar flexion: rotate the foot toward the extended leg axis,
-     // preserving the ankle joint and the native foot orientation.
+     // Calibrate the foot's forward vector from the standing bind orientation,
+     // then rotate toward the shin direction by a clearly visible 48 degrees.
+     // Optional toe bones are not required by this rig.
      const foot=get('foot.'+s),shin=get('shin.'+s);
-     const toe=get('ball.'+s)||get('toe.'+s);
      const axis=world(foot).sub(world(shin)).normalize();
-     const forward=toe?world(toe).sub(world(foot)).normalize():v(0,0,1).applyQuaternion(feet[s].q.clone().invert()).applyQuaternion(wq(foot)).normalize();
-     const delta=new THREE.Quaternion().setFromUnitVectors(forward,axis);
-     const correction=new THREE.Quaternion().slerp(delta,.38);
+     const localForward=v(0,0,1).applyQuaternion(feet[s].q.clone().invert());
+     const forward=localForward.applyQuaternion(wq(foot)).normalize();
+     const bend=forward.angleTo(axis),fraction=bend>.001?Math.min(.85,(48*Math.PI/180)/bend):0;
+     const correction=new THREE.Quaternion().slerp(new THREE.Quaternion().setFromUnitVectors(forward,axis),fraction);
      setWorldQ(foot,correction.multiply(wq(foot)));
      gltf.scene.updateMatrixWorld(true);
     }
@@ -2147,6 +2148,20 @@ function raiseMarchLeg(side,lift){
     }
     targets[s]=target;
     setHand(s,target,dir,normal,v(sign*.8,0,.1));
+    if(k==='hollow'){
+     // Palms face one another; thumbs up. Use the actual arm axis rather
+     // than the chest plane, and distribute the roll through the forearm.
+     const hand=get('hand.'+s),tw=get('forearm_twist.'+s),fore=get('forearm.'+s);
+     const axis=world(hand).sub(world(fore)).normalize();
+     const desired=chestRight.clone().multiplyScalar(-sign);
+     const frame=handFrame(s),from=frame.palmNormal.clone().addScaledVector(axis,-frame.palmNormal.dot(axis)).normalize();
+     const to=desired.clone().addScaledVector(axis,-desired.dot(axis)).normalize();
+     const roll=Math.atan2(axis.dot(new THREE.Vector3().crossVectors(from,to)),from.dot(to));
+     setWorldQ(tw,new THREE.Quaternion().setFromAxisAngle(axis,roll*.75).multiply(wq(tw)));
+     gltf.scene.updateMatrixWorld(true);
+     const finger=digit(s,'middle','01');if(finger)aim(hand,finger,axis);
+     alignGrip(s,desired);gltf.scene.updateMatrixWorld(true);
+    }
    }
    if(weighted){
     const bell=bells.R,axis=chestRight.clone(),up=torsoAxis.clone().addScaledVector(axis,-torsoAxis.dot(axis)).normalize(),front=new THREE.Vector3().crossVectors(axis,up).normalize();
