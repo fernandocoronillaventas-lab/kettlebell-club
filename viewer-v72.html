@@ -2876,6 +2876,73 @@ function posePattern(t,kind,marching,variant){
  };
  let report=null,scanRunning=false;
 
+ // Lateral reference poses calibrated against the original GLB skeleton.
+ // These are isolated static poses, not the V48 orbit solver. The actual
+ // rig has a +Y bone length axis and +X elbow hinge on both sides.
+ function poseHaloReferenceSide(right){
+  const d=Math.PI/180,mirror=right?1:-1;
+  rest.forEach(({b,p,q})=>{b.position.copy(p);b.quaternion.copy(q)});gltf.scene.updateMatrixWorld(true);
+  const native=['L','R'].map(side=>{
+   const upper=get('upperarm.'+side),fore=get('forearm.'+side),twist=get('forearm_twist.'+side),hand=get('hand.'+side);
+   const frame=handFrame(side),hq=wq(hand),w=world(hand);
+   const basis=(l,n)=>{
+    const y=l.clone().normalize(),z=n.clone().addScaledVector(y,-n.dot(y)).normalize(),x=new THREE.Vector3().crossVectors(y,z).normalize();
+    return new THREE.Quaternion().setFromRotationMatrix(new THREE.Matrix4().makeBasis(x,y,z));
+   };
+   const sign=side==='L'?1:-1;
+   const localFrame=basis(v(sign*.42,-1,.15),v(sign,0,0));
+   const hornQ=localFrame.multiply(basis(frame.long,frame.palmNormal).invert()).multiply(hq.clone());
+   return {side,upper,fore,twist,hand,hornQ,localGrip:grip(side).sub(w).applyQuaternion(hq.clone().invert()),
+    l1:world(upper).distanceTo(world(fore)),l2:world(fore).distanceTo(w),restHandQ:hand.quaternion.clone(),restTwistQ:twist.quaternion.clone()};
+  });
+  // Small rotation of upper chest; pelvis and feet remain fixed.
+  const spine=get('spine_03'),head=get('head'),headQ=wq(head);
+  setWorldQ(spine,new THREE.Quaternion().setFromAxisAngle(v(0,1,0),-7*d*mirror).multiply(wq(spine)));
+  gltf.scene.updateMatrixWorld(true);setWorldQ(head,headQ);gltf.scene.updateMatrixWorld(true);
+  // Metre-scale pose numerically fitted to actual GLB joint locations, limb
+  // lengths and head bounds. Mirror the complete rigid handle transform.
+  const handle=v(-.16963302*mirror,1.67338428,.0562775);
+  const q=new THREE.Quaternion(-.08803031,.29677504*mirror,.87940505*mirror,-.36169324).normalize();
+  const bell=bells.R;bell.visible=true;bells.L.visible=false;bell.quaternion.copy(q);
+  bell.position.copy(handle).sub(v(0,-.04,0).applyQuaternion(q));
+  const prefs={L:v(.21283924,1.61248808,.14787762),R:v(-.15873399,1.30328251,.21924887)};
+  const bendAngles=[],wristErrors=[],gripErrors=[];
+  for(const r of native){
+   const sign=r.side==='L'?1:-1;
+   const hq=q.clone().multiply(r.hornQ),contact=handle.clone().add(v(-sign*.067,0,0).applyQuaternion(q));
+   const wrist=contact.clone().sub(r.localGrip.clone().applyQuaternion(hq));
+   const sh=world(r.upper),delta=wrist.clone().sub(sh),axis=delta.clone().normalize();
+   const len=Math.max(Math.abs(r.l1-r.l2)+.002,Math.min(r.l1+r.l2-.002,delta.length()));
+   const wr=sh.clone().addScaledVector(axis,len);
+   const along=(r.l1*r.l1-r.l2*r.l2+len*len)/(2*len),ec=sh.clone().addScaledVector(axis,along);
+   const preferred=prefs[right?r.side:r.side==='L'?'R':'L'].clone();preferred.x*=mirror;
+   const pole=preferred.sub(ec);pole.addScaledVector(axis,-pole.dot(axis)).normalize();
+   const elbow=ec.clone().addScaledVector(pole,Math.sqrt(Math.max(0,r.l1*r.l1-along*along)));
+   const u=elbow.clone().sub(sh).normalize(),f=wr.clone().sub(elbow).normalize();
+   const hinge=new THREE.Vector3().crossVectors(u,f).normalize();
+   const z=new THREE.Vector3().crossVectors(hinge,u).normalize();
+   // The local X axis is the anatomical hinge; a positive X rotation
+   // flexes the native forearm. No independent world rotation of the elbow.
+   const uq=new THREE.Quaternion().setFromRotationMatrix(new THREE.Matrix4().makeBasis(hinge,u,z));
+   setWorldQ(r.upper,uq);gltf.scene.updateMatrixWorld(true);
+   const flex=u.angleTo(f);r.fore.quaternion.setFromAxisAngle(v(1,0,0),flex);
+   r.twist.quaternion.copy(r.restTwistQ);r.hand.quaternion.copy(r.restHandQ);gltf.scene.updateMatrixWorld(true);
+   // Pronation/supination happens around the native +Y forearm axis only.
+   const desiredLocal=wq(r.twist).invert().multiply(hq.clone());
+   const relative=desiredLocal.multiply(r.restHandQ.clone().invert());
+   const axial=2*Math.atan2(relative.y,relative.w);
+   r.twist.quaternion.copy(r.restTwistQ).multiply(new THREE.Quaternion().setFromAxisAngle(v(0,1,0),Math.atan2(Math.sin(axial),Math.cos(axial))));
+   gltf.scene.updateMatrixWorld(true);setWorldQ(r.hand,hq);gltf.scene.updateMatrixWorld(true);
+   const actual=world(r.hand).sub(world(r.fore)).normalize();
+   bendAngles.push(Math.round(flex/d));wristErrors.push(Math.round(actual.angleTo(handFrame(r.side).long)/d));
+   gripErrors.push(Math.round(contact.distanceTo(grip(r.side))*1000));
+   closeHand(r.side,bell,true,'horns');
+  }
+  stage.dataset.haloReference='hinge-calibrated-v51';stage.dataset.haloFlex=bendAngles.join('/');
+  stage.dataset.haloGripError=gripErrors.join('/');stage.dataset.haloWristBend=wristErrors.join('/');
+  ground.scale.setScalar(1.25);contactShadow.scale.setScalar(1.25);ground.visible=true;contactShadow.visible=true;
+  gltf.scene.updateMatrixWorld(true);skin.skeleton.update();
+ }
  // Isolated manual animation laboratory. Never used by normal workouts.
  let haloLab=null;
  function setupHaloLab(){
@@ -2911,7 +2978,7 @@ function posePattern(t,kind,marching,variant){
   function payload(){return {schema:'kb-halo-lab-v1',boneNames:ids,poses:slots,approved}}
   let loadError='';try{const raw=localStorage.getItem(key);if(raw)load(JSON.parse(raw))}catch(e){loadError='No se pudieron recuperar las poses locales: '+e.message}
   const panel=document.createElement('section');panel.id='haloLab';panel.style.margin='12px 0';
-  panel.innerHTML='<h2>Laboratorio de animación · Halo</h2><p class="status">Edita una postura a la vez. Los borradores no se publican ni cambian las rutinas.</p><label>Pose de trabajo<select id="hlSlot"></select></label><div class="row"><button id="hlSeed">Cargar pose de referencia V50</button><button id="hlNeutral">Esqueleto neutro</button></div><div class="row"><button id="hlTriceps">Base tríceps posterior</button><button id="hlUndo">Restaurar pose guardada</button></div><label>Articulación o instrumento<select id="hlJoint"></select></label><p class="status" id="hlJointHelp"></p><div id="hlAxes"></div><div class="row"><button id="hlApply">Fijar ajuste</button><button id="hlReset">Deshacer ajuste</button></div><div class="row"><button id="hlFit">Centrar pesa entre manos</button><button id="hlSave" class="primary">Guardar pose</button></div><label><input type="checkbox" id="hlApprove"> Pose revisada y aprobada por mí</label><p id="hlMeasure" class="status"></p><p id="hlState" class="status" role="status"></p><div class="row"><button id="hlPlay">Reproducir 5 poses</button><button id="hlStop">Pausar / editar</button></div><div class="row"><button id="hlCopyEnd">Copiar inicio al regreso</button><button id="hlExport">Exportar JSON</button></div><label>Importar poses guardadas<input type="file" id="hlImport" accept=".json,application/json"></label><p class="status">Los indicadores son aproximaciones geométricas, no una prueba de ausencia de colisiones. Guarda y exporta tus poses para compartirlas.</p>';
+  panel.innerHTML='<h2>Laboratorio de animación · Halo</h2><p class="status">Edita una postura a la vez. Los borradores no se publican ni cambian las rutinas.</p><label>Pose de trabajo<select id="hlSlot"></select></label><div class="row"><button id="hlSeed">Cargar pose de referencia V51</button><button id="hlNeutral">Esqueleto neutro</button></div><div class="row"><button id="hlTriceps">Base tríceps posterior</button><button id="hlUndo">Restaurar pose guardada</button></div><label>Articulación o instrumento<select id="hlJoint"></select></label><p class="status" id="hlJointHelp"></p><div id="hlAxes"></div><div class="row"><button id="hlApply">Fijar ajuste</button><button id="hlReset">Deshacer ajuste</button></div><div class="row"><button id="hlFit">Centrar pesa entre manos</button><button id="hlSave" class="primary">Guardar pose</button></div><label><input type="checkbox" id="hlApprove"> Pose revisada y aprobada por mí</label><p id="hlMeasure" class="status"></p><p id="hlState" class="status" role="status"></p><div class="row"><button id="hlPlay">Reproducir 5 poses</button><button id="hlStop">Pausar / editar</button></div><div class="row"><button id="hlCopyEnd">Copiar inicio al regreso</button><button id="hlExport">Exportar JSON</button></div><label>Importar poses guardadas<input type="file" id="hlImport" accept=".json,application/json"></label><p class="status">Los indicadores son aproximaciones geométricas, no una prueba de ausencia de colisiones. Guarda y exporta tus poses para compartirlas.</p>';
   stage.after(panel);
   const el=id=>panel.querySelector('#'+id);
   const sel=el('hlSlot'),joint=el('hlJoint'),axes=el('hlAxes');
@@ -2945,8 +3012,9 @@ function posePattern(t,kind,marching,variant){
    halt();rest.forEach(({b,p,q})=>{b.position.copy(p);b.quaternion.copy(q)});gltf.scene.updateMatrixWorld(true);
    if(mode==='triceps')poseTriceps(.5);
    else if(mode==='neutral'){bells.R.visible=true;bells.L.visible=false;bells.R.position.copy(world(get('upperarm.L')).add(world(get('upperarm.R'))).multiplyScalar(.5).add(v(0,-.12,.28)));bells.R.quaternion.setFromAxisAngle(v(0,0,1),Math.PI)}
+   else if(slot===1||slot===3)poseHaloReferenceSide(slot===1);
    else poseBase([0,.75,.5,.25,0][slot]);
-   show(capture(),mode==='triceps'?'Base posterior de tríceps; revisa y ajusta':mode==='neutral'?'Base neutra':'Base de referencia V50; aún sin aprobar');
+   show(capture(),mode==='triceps'?'Base posterior de tríceps; revisa y ajusta':mode==='neutral'?'Base neutra':'Base de referencia V51; aún sin aprobar');
   }
   function choose(n){slot=n;sel.value=String(n);phase=times[n];$('phase').value=Math.round(phase*1000);if(slots[n])show(slots[n],'Pose guardada');else seed(n===2?'triceps':'current')}
   function adjust(){
@@ -2992,7 +3060,8 @@ function posePattern(t,kind,marching,variant){
   el('hlExport').onclick=()=>{const blob=new Blob([JSON.stringify(payload(),null,2)],{type:'application/json'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='halo-poses.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)};
   el('hlImport').onchange=async()=>{try{const file=el('hlImport').files[0];if(!file)return;if(file.size>2000000)throw Error('Archivo demasiado grande');load(JSON.parse(await file.text()));choose(slot);persist('Poses importadas')}catch(e){refresh('Error de importación: '+e.message)}finally{el('hlImport').value=''}};
   document.querySelector('h1').textContent='Laboratorio · Kettlebell Halo';
-  choose(0);if(loadError)refresh(loadError);
+  const requestedPose=Number(params.get('pose'));if(requestedPose===2||requestedPose===4){slot=requestedPose-1;sel.value=String(slot);phase=times[slot];$('phase').value=Math.round(phase*1000);seed('current')}else choose(0);
+  const rev=stage.querySelector('label');if(rev)rev.textContent='LAB HALO · V51 · BISAGRA ANATÓMICA';if(loadError)refresh(loadError);
  }
 
  function pose(t){
@@ -3065,7 +3134,7 @@ function posePattern(t,kind,marching,variant){
  if(kind==='clean'){const controls=document.createElement('div');controls.className='row';for(const [label,t] of [['Inicio',0],['Rack',.45],['Retorno',.78]]){const btn=document.createElement('button');btn.textContent=label;btn.onclick=()=>{playing=false;phase=t;$('phase').value=Math.round(t*1000);pose(t);$('play').textContent='Reproducir';render()};controls.append(btn)}stage.after(controls)}
  if(kind==='halo'&&!embed){
   if(params.get('lab')==='1')setupHaloLab();
-  else{const link=document.createElement('a');link.href='./viewer-v72.html?exercise=Kettlebell%20Halo&review=1&lab=1&v=50';link.textContent='Abrir laboratorio de poses del Halo';link.style.display='block';link.style.margin='12px 0';stage.after(link)}
+  else{const link=document.createElement('a');link.href='./viewer-v72.html?exercise=Kettlebell%20Halo&review=1&lab=1&v=51';link.textContent='Abrir laboratorio de poses del Halo';link.style.display='block';link.style.margin='12px 0';stage.after(link)}
  }
  status.classList.add('ready');status.textContent='Anatomía 3D 1.2 · músculos principales en rojo y secundarios en naranja. Demostración orientativa.';requestAnimationFrame(frame)
 }
