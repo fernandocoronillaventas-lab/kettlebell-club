@@ -1,14 +1,14 @@
 [
   {
     "id": "2026-12-14",
-    "label": "Semana 02 · 14 al 18 de diciembre de 2026",
+    "label": "Hypertrophy 01 · Semana 1 · 14–20 dic 2026",
     "days": [
       {
         "day": "Lunes",
         "date": 14,
-        "name": "Full body · Strength complex",
-        "goal": "Solo tras valoración médica si persiste la molestia abdominal; suspende si hay dolor. Fuerza global con patrón de bisagra, tirón y empuje; deja 2–3 reps en reserva.",
-        "rpe": "A 3–4; principal 6–7; cierre 5–6",
+        "name": "Full Body A · Hipertrofia",
+        "goal": "Fuerza global: pecho, espalda y piernas. Si reaparece dolor abdominal, suspende; si la molestia previa persistente no se ha valorado, consulta antes de subir intensidad.",
+        "rpe": "7–8/10 · RIR 2–3",
         "transition": 60,
         "blocks": [
           {
@@ -20,11 +20,275 @@
             "items": [
               [
                 "Bodyweight squat",
-                "8 reps suaves"
+                "8 suaves"
               ],
               [
-                "Bird dog",
-                "3 por lado"
+                "Push-up",
+                "5 suaves"
+              ]
+            ],
+            "stage": "activation"
+          },
+          {
+            "label": "B1 · PRINCIPAL · Hipertrofia",
+            "mode": "series",
+            "work": 45,
+            "rest": 30,
+            "rounds": 4,
+            "items": [
+              [
+                "Double front rack squat",
+                "6 · 2 KB · control"
+              ],
+              [
+                "Double floor press",
+                "7 · 2 KB · control"
+              ],
+              [
+                "Double row",
+                "7 · 2 KB · control"
+              ]
+            ]
+          },
+          {
+            "label": "B2 · Bíceps y posterior",
+            "mode": "series",
+            "work": 40,
+            "rest": 20,
+            "rounds": 3,
+            "items": [
+              [
+                "Two-hand kettlebell curl",
+                "6 · 1 KB · dos manos"
+              ],
+              [
+                "Romanian deadlift",
+                "8 · 2 KB"
+              ]
+            ]
+          },
+          {
+            "label": "C · Core",
+            "mode": "interval",
+            "work": 30,
+            "rest": 30,
+            "rounds": 2,
+            "items": [
+              [
+                "Reverse crunch",
+                "8–12 reps"
+              ],
+              [
+                "Side plank",
+                "15 s por lado"
+              ]
+            ]
+          }
+        ],
+        "total": 40,
+        "warmup": 300,
+        "cooldown": 180,
+        "structure": "v3",
+        "cycleWeek": 1
+      },
+      {
+        "day": "Martes",
+        "date": 15,
+        "name": "Lower Body · Fuerza y volumen",
+        "goal": "Cuádriceps, glúteos, femorales y aductores. Si reaparece dolor abdominal, suspende; si la molestia previa persistente no se ha valorado, consulta antes de subir intensidad.",
+        "rpe": "7–8/10 · RIR 2–3",
+        "transition": 60,
+        "blocks": [
+          {
+            "label": "A · Activación",
+            "mode": "interval",
+            "work": 30,
+            "rest": 30,
+            "rounds": 2,
+            "items": [
+              [
+                "Alternating reverse lunge",
+                "6 totales"
+              ],
+              [
+                "Bodyweight squat",
+                "8 suaves"
+              ]
+            ],
+            "stage": "activation"
+          },
+          {
+            "label": "B1 · PRINCIPAL · Hipertrofia",
+            "mode": "series",
+            "work": 45,
+            "rest": 30,
+            "rounds": 4,
+            "items": [
+              [
+                "Double front rack squat",
+                "6 · 2 KB · control"
+              ],
+              [
+                "Double B-stance deadlift",
+                "4 por lado · 2 KB si controlas"
+              ],
+              [
+                "Double reverse lunge",
+                "4 totales · 2 KB si controlas"
+              ]
+            ]
+          },
+          {
+            "label": "B2 · Aductores y glúteos",
+            "mode": "series",
+            "work": 40,
+            "rest": 20,
+            "rounds": 3,
+            "items": [
+              [
+                "Sumo deadlift",
+                "8 · 1 KB"
+              ],
+              [
+                "Lateral lunge",
+                "6 totales · sin pesa o 1 KB"
+              ]
+            ]
+          },
+          {
+            "label": "C · Core",
+            "mode": "interval",
+            "work": 30,
+            "rest": 30,
+            "rounds": 2,
+            "items": [
+              [
+                "Dead bug",
+                "4–6 por lado"
+              ],
+              [
+                "Forearm plank",
+                "25 s"
+              ]
+            ]
+          }
+        ],
+        "total": 40,
+        "warmup": 300,
+        "cooldown": 180,
+        "structure": "v3",
+        "cycleWeek": 1
+      },
+      {
+        "day": "Miércoles",
+        "date": 16,
+        "name": "Upper Body · Push, pull & arms",
+        "goal": "Pecho, espalda, hombros, bíceps y tríceps. Si reaparece dolor abdominal, suspende; si la molestia previa persistente no se ha valorado, consulta antes de subir intensidad.",
+        "rpe": "7–8/10 · RIR 2–3",
+        "transition": 60,
+        "blocks": [
+          {
+            "label": "A · Activación",
+            "mode": "interval",
+            "work": 30,
+            "rest": 30,
+            "rounds": 2,
+            "items": [
+              [
+                "Push-up",
+                "5 suaves"
+              ],
+              [
+                "Wide push-up",
+                "4 suaves"
+              ]
+            ],
+            "stage": "activation"
+          },
+          {
+            "label": "B1 · PRINCIPAL · Hipertrofia",
+            "mode": "series",
+            "work": 45,
+            "rest": 30,
+            "rounds": 4,
+            "items": [
+              [
+                "Double floor press",
+                "7 · 2 KB · control"
+              ],
+              [
+                "Gorilla row",
+                "7 totales · 2 KB"
+              ],
+              [
+                "Clean & press",
+                "3 por lado · 1 KB solo si dominas; si no, remo"
+              ]
+            ]
+          },
+          {
+            "label": "B2 · Bíceps y tríceps",
+            "mode": "series",
+            "work": 40,
+            "rest": 20,
+            "rounds": 3,
+            "items": [
+              [
+                "Two-hand kettlebell curl",
+                "7 · 1 KB · dos manos"
+              ],
+              [
+                "Close-grip push-up",
+                "9 reps"
+              ]
+            ]
+          },
+          {
+            "label": "C · Core",
+            "mode": "interval",
+            "work": 30,
+            "rest": 30,
+            "rounds": 2,
+            "items": [
+              [
+                "Hollow body hold",
+                "20 s"
+              ],
+              [
+                "Bicycle crunch",
+                "10–16 totales"
+              ]
+            ]
+          }
+        ],
+        "total": 40,
+        "warmup": 300,
+        "cooldown": 180,
+        "structure": "v3",
+        "cycleWeek": 1
+      },
+      {
+        "day": "Jueves",
+        "date": 17,
+        "name": "Full Body B · Complex & AMRAP",
+        "goal": "Resistencia muscular, ritmo técnico. Si reaparece dolor abdominal, suspende; si la molestia previa persistente no se ha valorado, consulta antes de subir intensidad.",
+        "rpe": "7–8/10 · RIR 2–3",
+        "transition": 60,
+        "blocks": [
+          {
+            "label": "A · Activación",
+            "mode": "interval",
+            "work": 30,
+            "rest": 30,
+            "rounds": 2,
+            "items": [
+              [
+                "Bodyweight squat",
+                "8 suaves"
+              ],
+              [
+                "Alternating reverse lunge",
+                "6 totales"
               ]
             ],
             "stage": "activation"
@@ -37,301 +301,37 @@
             "rounds": 6,
             "items": [
               [
-                "Deadlift",
-                "6 reps · 2 KB"
+                "Double sumo deadlift",
+                "5 · 2 KB"
               ],
               [
                 "Double row",
-                "6 reps · 2 KB"
+                "5 · 2 KB"
               ],
               [
                 "Push-up",
-                "6–8 reps"
-              ]
-            ]
-          },
-          {
-            "label": "B2 · Series de fuerza",
-            "mode": "series",
-            "work": 30,
-            "rest": 30,
-            "rounds": 4,
-            "items": [
-              [
-                "Goblet squat",
-                "6–8 reps · 1 KB"
-              ],
-              [
-                "Floor press",
-                "4–6 reps; alterna brazo por ronda · 1 KB"
-              ]
-            ]
-          },
-          {
-            "label": "C · Core controlado",
-            "mode": "interval",
-            "work": 30,
-            "rest": 30,
-            "rounds": 2,
-            "items": [
-              [
-                "Dead bug",
-                "4 por lado"
-              ],
-              [
-                "High plank",
-                "15–20 s sin dolor"
-              ]
-            ]
-          }
-        ],
-        "total": 39,
-        "warmup": 300,
-        "cooldown": 180,
-        "structure": "v3",
-        "cycleWeek": 2
-      },
-      {
-        "day": "Martes",
-        "date": 15,
-        "name": "Lower body · Strength & unilateral",
-        "goal": "Solo tras valoración médica si persiste la molestia abdominal; suspende si hay dolor. Fuerza de cuádriceps, glúteos, aductores e isquiotibiales; controla la bajada.",
-        "rpe": "A 3–4; principal 6–7; cierre 5–6",
-        "transition": 60,
-        "blocks": [
-          {
-            "label": "A · Activación",
-            "mode": "interval",
-            "work": 30,
-            "rest": 30,
-            "rounds": 2,
-            "items": [
-              [
-                "Alternating reverse lunge",
-                "6 reps totales sin peso"
-              ],
-              [
-                "Bodyweight squat",
-                "8 reps suaves"
-              ]
-            ],
-            "stage": "activation"
-          },
-          {
-            "label": "B1 · PRINCIPAL · Series de fuerza",
-            "mode": "series",
-            "work": 40,
-            "rest": 20,
-            "rounds": 4,
-            "items": [
-              [
-                "Double front rack squat",
-                "5–6 reps · 1–2 KB"
-              ],
-              [
-                "Romanian deadlift",
-                "6–8 reps · 2 KB"
-              ],
-              [
-                "Double reverse lunge",
-                "4 reps totales · 1–2 KB según control"
-              ],
-              [
-                "Lateral lunge",
-                "6 reps totales · sin carga o 1 KB"
-              ]
-            ]
-          },
-          {
-            "label": "B2 · Unilateral y equilibrio",
-            "mode": "interval",
-            "work": 40,
-            "rest": 20,
-            "rounds": 3,
-            "items": [
-              [
-                "B-stance deadlift",
-                "5 reps lado derecho · 1 KB"
-              ],
-              [
-                "B-stance deadlift",
-                "5 reps lado izquierdo · 1 KB"
-              ]
-            ]
-          },
-          {
-            "label": "C · Control abdominal",
-            "mode": "interval",
-            "work": 30,
-            "rest": 30,
-            "rounds": 2,
-            "items": [
-              [
-                "Bird dog",
-                "4 por lado"
-              ]
-            ]
-          }
-        ],
-        "total": 39,
-        "warmup": 300,
-        "cooldown": 180,
-        "structure": "v3",
-        "cycleWeek": 2
-      },
-      {
-        "day": "Miércoles",
-        "date": 16,
-        "name": "Upper body · Push, pull & arms",
-        "goal": "Solo tras valoración médica si persiste la molestia abdominal; suspende si hay dolor. Pecho, espalda, hombros y brazos; evita fallo y cargas que no controles.",
-        "rpe": "A 3–4; principal 6–7; cierre 5–6",
-        "transition": 60,
-        "blocks": [
-          {
-            "label": "A · Activación",
-            "mode": "interval",
-            "work": 30,
-            "rest": 30,
-            "rounds": 2,
-            "items": [
-              [
-                "Push-up",
-                "3–5 reps suaves"
-              ],
-              [
-                "Bird dog",
-                "3 por lado"
-              ]
-            ],
-            "stage": "activation"
-          },
-          {
-            "label": "B1 · PRINCIPAL · EMOM tren superior",
-            "mode": "emom",
-            "work": 60,
-            "rest": 0,
-            "rounds": 4,
-            "items": [
-              [
-                "Double floor press",
-                "6–8 reps · 1–2 KB"
-              ],
-              [
-                "Gorilla row",
-                "6 reps totales · 2 KB"
-              ],
-              [
-                "Clean & press",
-                "3 reps de un lado · alterna lado por ronda; solo si dominas y controlas 1 KB"
-              ]
-            ]
-          },
-          {
-            "label": "B2 · Series de brazos",
-            "mode": "series",
-            "work": 30,
-            "rest": 30,
-            "rounds": 4,
-            "items": [
-              [
-                "Two-hand kettlebell curl",
-                "4–6 reps estrictas · 1 KB; omite si 45 lb es excesivo"
-              ],
-              [
-                "Close-grip push-up",
-                "5–8 reps; rodillas si hace falta"
-              ]
-            ]
-          },
-          {
-            "label": "C · Tabata de pecho y control",
-            "mode": "tabata",
-            "work": 20,
-            "rest": 10,
-            "rounds": 4,
-            "items": [
-              [
-                "Wide push-up",
-                "4–6 reps sin fallo"
-              ],
-              [
-                "Dead bug",
-                "Lento; omite si molesta"
-              ]
-            ]
-          }
-        ],
-        "total": 39,
-        "warmup": 300,
-        "cooldown": 180,
-        "structure": "v3",
-        "cycleWeek": 2
-      },
-      {
-        "day": "Jueves",
-        "date": 17,
-        "name": "Full body · Technical AMRAP",
-        "goal": "Solo tras valoración médica si persiste la molestia abdominal; suspende si hay dolor. Resistencia de cuerpo completo; ritmo sostenible, no competir con el reloj.",
-        "rpe": "A 3–4; principal 6–7; cierre 5–6",
-        "transition": 60,
-        "blocks": [
-          {
-            "label": "A · Activación",
-            "mode": "interval",
-            "work": 30,
-            "rest": 30,
-            "rounds": 2,
-            "items": [
-              [
-                "Alternating reverse lunge",
-                "6 reps suaves sin carga"
-              ],
-              [
-                "Bodyweight squat",
                 "8 reps"
               ]
-            ],
-            "stage": "activation"
+            ]
           },
           {
-            "label": "B1 · PRINCIPAL · AMRAP técnico",
+            "label": "B2 · AMRAP técnico",
             "mode": "amrap",
-            "work": 840,
+            "work": 480,
             "rest": 0,
             "rounds": 1,
             "items": [
               [
-                "Double sumo deadlift",
-                "6 reps · 2 KB"
+                "Goblet squat",
+                "8 reps · 1 KB"
               ],
               [
                 "Single arm row",
-                "4 reps por lado · 1 KB"
-              ],
-              [
-                "Kettlebell alternating reverse lunge",
-                "6 reps totales · 1 KB"
+                "5 por lado · 1 KB"
               ],
               [
                 "Wide push-up",
-                "6 reps"
-              ]
-            ]
-          },
-          {
-            "label": "B2 · Complex postural",
-            "mode": "complex",
-            "work": 120,
-            "rest": 0,
-            "rounds": 4,
-            "items": [
-              [
-                "Farmer hold",
-                "20 s · 2 KB si controlas"
-              ],
-              [
-                "Front rack hold",
-                "10 s por lado · 1 KB"
+                "8 reps"
               ]
             ]
           },
@@ -343,8 +343,12 @@
             "rounds": 2,
             "items": [
               [
-                "Crunch",
-                "6 reps suaves; solo sin molestia"
+                "Lying leg raise",
+                "6–10 reps"
+              ],
+              [
+                "Suitcase hold",
+                "15 s por lado · 1 KB"
               ]
             ]
           }
@@ -353,14 +357,14 @@
         "warmup": 300,
         "cooldown": 180,
         "structure": "v3",
-        "cycleWeek": 2
+        "cycleWeek": 1
       },
       {
         "day": "Viernes",
         "date": 18,
-        "name": "HIIT · Power & conditioning",
-        "goal": "Solo tras valoración médica si persiste la molestia abdominal; suspende si hay dolor. Intervalos de acondicionamiento sin impacto; potencia solo con técnica dominada y sin síntomas.",
-        "rpe": "A 3–4; principal 6–7; cierre 5–6",
+        "name": "HIIT Strength · Potencia",
+        "goal": "Potencia y acondicionamiento sin fallo. Si reaparece dolor abdominal, suspende; si la molestia previa persistente no se ha valorado, consulta antes de subir intensidad.",
+        "rpe": "7–8/10 · RIR 2–3",
         "transition": 60,
         "blocks": [
           {
@@ -371,18 +375,18 @@
             "rounds": 2,
             "items": [
               [
-                "Bodyweight squat",
-                "8 reps suaves"
+                "Jumping Jacks",
+                "20 s suaves"
               ],
               [
-                "Alternating reverse lunge",
-                "6 reps totales"
+                "Bodyweight squat",
+                "8 suaves"
               ]
             ],
             "stage": "activation"
           },
           {
-            "label": "B1 · PRINCIPAL · HIIT 40/20",
+            "label": "B1 · PRINCIPAL · HIIT fuerza 40/20",
             "mode": "interval",
             "work": 40,
             "rest": 20,
@@ -390,19 +394,19 @@
             "items": [
               [
                 "Russian swing",
-                "8–10 reps · 1 KB; solo con autorización y técnica; si no, descansa"
+                "10–12 reps · 1 KB"
               ],
               [
                 "Double clean",
-                "3–5 reps · 1–2 KB; solo si dominas y controlas; si no, descansa"
+                "4–6 reps · 2 KB solo si dominas"
               ],
               [
                 "Goblet squat",
-                "6–8 reps · 1 KB"
+                "8 · 1 KB"
               ],
               [
-                "Close-grip push-up",
-                "5–8 reps; sin fallo"
+                "Push-up",
+                "10 reps"
               ]
             ]
           },
@@ -415,28 +419,543 @@
             "items": [
               [
                 "Bodyweight squat",
-                "6–8 reps controladas"
+                "8 controladas"
               ],
               [
-                "Push-up",
-                "4–6 reps; sin fallo"
+                "Close-grip push-up",
+                "5–8 sin fallo"
               ]
             ]
           },
           {
-            "label": "C · Estabilidad",
+            "label": "C · Core",
             "mode": "interval",
             "work": 30,
             "rest": 30,
             "rounds": 2,
             "items": [
               [
-                "High plank",
-                "15–20 s; sin dolor"
+                "Crunch",
+                "8–12 reps"
               ],
               [
-                "Bird dog",
-                "3 por lado"
+                "Side plank",
+                "15 s por lado"
+              ]
+            ]
+          }
+        ],
+        "total": 39,
+        "warmup": 300,
+        "cooldown": 180,
+        "structure": "v3",
+        "cycleWeek": 1
+      }
+    ],
+    "weekend": [
+      {
+        "day": "Sábado",
+        "run": {
+          "kmMin": 2,
+          "kmMax": 3,
+          "minutes": 25,
+          "cue": "Trote cómodo o alterna 2 min de trote y 1 min caminando. Mantén un ritmo que permita conversar."
+        },
+        "home": {
+          "name": "Recuperación activa",
+          "rounds": 2,
+          "work": 30,
+          "rest": 30,
+          "items": [
+            [
+              "Bodyweight squat",
+              "6 suaves"
+            ],
+            [
+              "Dead bug",
+              "4 por lado"
+            ],
+            [
+              "Forearm plank",
+              "15 s"
+            ]
+          ]
+        },
+        "combo": "10 min caminata + una ronda suave, sin fatiga.",
+        "recovery": "Camina 15–25 min o descansa."
+      },
+      {
+        "day": "Domingo",
+        "run": {
+          "kmMin": 1.5,
+          "kmMax": 2,
+          "minutes": 20,
+          "cue": "Caminata rápida o trote muy suave, sin buscar velocidad."
+        },
+        "home": {
+          "name": "Movilidad y estabilidad",
+          "rounds": 1,
+          "work": 30,
+          "rest": 30,
+          "items": [
+            [
+              "Bodyweight squat",
+              "6 suaves"
+            ],
+            [
+              "Dead bug",
+              "4 por lado"
+            ]
+          ]
+        },
+        "combo": "No es necesario combinar hoy; reserva energía para el lunes.",
+        "recovery": "Descanso completo recomendado."
+      }
+    ],
+    "revision": 3
+  },
+  {
+    "id": "2026-12-21",
+    "label": "Hypertrophy 01 · Semana 2 · 21–27 dic 2026",
+    "days": [
+      {
+        "day": "Lunes",
+        "date": 21,
+        "name": "Full Body A · Hipertrofia",
+        "goal": "Fuerza global: pecho, espalda y piernas. Si reaparece dolor abdominal, suspende; si la molestia previa persistente no se ha valorado, consulta antes de subir intensidad.",
+        "rpe": "7–8/10 · RIR 2–3",
+        "transition": 60,
+        "blocks": [
+          {
+            "label": "A · Activación",
+            "mode": "interval",
+            "work": 30,
+            "rest": 30,
+            "rounds": 2,
+            "items": [
+              [
+                "Bodyweight squat",
+                "8 suaves"
+              ],
+              [
+                "Push-up",
+                "5 suaves"
+              ]
+            ],
+            "stage": "activation"
+          },
+          {
+            "label": "B1 · PRINCIPAL · Hipertrofia",
+            "mode": "series",
+            "work": 45,
+            "rest": 30,
+            "rounds": 4,
+            "items": [
+              [
+                "Double front rack squat",
+                "7 · 2 KB · baja 3 s"
+              ],
+              [
+                "Double floor press",
+                "8 · 2 KB · baja 3 s"
+              ],
+              [
+                "Double row",
+                "8 · 2 KB · baja 3 s"
+              ]
+            ]
+          },
+          {
+            "label": "B2 · Bíceps y posterior",
+            "mode": "series",
+            "work": 40,
+            "rest": 20,
+            "rounds": 3,
+            "items": [
+              [
+                "Two-hand kettlebell curl",
+                "7 · 1 KB · dos manos"
+              ],
+              [
+                "Romanian deadlift",
+                "9 · 2 KB"
+              ]
+            ]
+          },
+          {
+            "label": "C · Core",
+            "mode": "interval",
+            "work": 30,
+            "rest": 30,
+            "rounds": 2,
+            "items": [
+              [
+                "Reverse crunch",
+                "8–12 reps"
+              ],
+              [
+                "Side plank",
+                "15 s por lado"
+              ]
+            ]
+          }
+        ],
+        "total": 40,
+        "warmup": 300,
+        "cooldown": 180,
+        "structure": "v3",
+        "cycleWeek": 2
+      },
+      {
+        "day": "Martes",
+        "date": 22,
+        "name": "Lower Body · Fuerza y volumen",
+        "goal": "Cuádriceps, glúteos, femorales y aductores. Si reaparece dolor abdominal, suspende; si la molestia previa persistente no se ha valorado, consulta antes de subir intensidad.",
+        "rpe": "7–8/10 · RIR 2–3",
+        "transition": 60,
+        "blocks": [
+          {
+            "label": "A · Activación",
+            "mode": "interval",
+            "work": 30,
+            "rest": 30,
+            "rounds": 2,
+            "items": [
+              [
+                "Alternating reverse lunge",
+                "6 totales"
+              ],
+              [
+                "Bodyweight squat",
+                "8 suaves"
+              ]
+            ],
+            "stage": "activation"
+          },
+          {
+            "label": "B1 · PRINCIPAL · Hipertrofia",
+            "mode": "series",
+            "work": 45,
+            "rest": 30,
+            "rounds": 4,
+            "items": [
+              [
+                "Double sumo deadlift",
+                "7 · 2 KB · baja 3 s"
+              ],
+              [
+                "Romanian deadlift",
+                "9 · 2 KB"
+              ],
+              [
+                "Double kettlebell alternating reverse lunge",
+                "5 totales · 2 KB si controlas"
+              ]
+            ]
+          },
+          {
+            "label": "B2 · Aductores y glúteos",
+            "mode": "series",
+            "work": 40,
+            "rest": 20,
+            "rounds": 3,
+            "items": [
+              [
+                "Goblet squat",
+                "9 · 1 KB"
+              ],
+              [
+                "Glute bridge",
+                "10 reps · 1 KB"
+              ]
+            ]
+          },
+          {
+            "label": "C · Core",
+            "mode": "interval",
+            "work": 30,
+            "rest": 30,
+            "rounds": 2,
+            "items": [
+              [
+                "Dead bug",
+                "4–6 por lado"
+              ],
+              [
+                "Forearm plank",
+                "25 s"
+              ]
+            ]
+          }
+        ],
+        "total": 40,
+        "warmup": 300,
+        "cooldown": 180,
+        "structure": "v3",
+        "cycleWeek": 2
+      },
+      {
+        "day": "Miércoles",
+        "date": 23,
+        "name": "Upper Body · Push, pull & arms",
+        "goal": "Pecho, espalda, hombros, bíceps y tríceps. Si reaparece dolor abdominal, suspende; si la molestia previa persistente no se ha valorado, consulta antes de subir intensidad.",
+        "rpe": "7–8/10 · RIR 2–3",
+        "transition": 60,
+        "blocks": [
+          {
+            "label": "A · Activación",
+            "mode": "interval",
+            "work": 30,
+            "rest": 30,
+            "rounds": 2,
+            "items": [
+              [
+                "Push-up",
+                "5 suaves"
+              ],
+              [
+                "Wide push-up",
+                "4 suaves"
+              ]
+            ],
+            "stage": "activation"
+          },
+          {
+            "label": "B1 · PRINCIPAL · Hipertrofia",
+            "mode": "series",
+            "work": 45,
+            "rest": 30,
+            "rounds": 4,
+            "items": [
+              [
+                "Double floor press",
+                "8 · 2 KB · baja 3 s"
+              ],
+              [
+                "Double row",
+                "8 · 2 KB"
+              ],
+              [
+                "Double clean & press",
+                "3 reps · 2 KB solo si dominas; si no, 1 KB"
+              ]
+            ]
+          },
+          {
+            "label": "B2 · Bíceps y tríceps",
+            "mode": "series",
+            "work": 40,
+            "rest": 20,
+            "rounds": 3,
+            "items": [
+              [
+                "Two-hand kettlebell curl",
+                "8 · 1 KB · dos manos"
+              ],
+              [
+                "Close-grip push-up",
+                "10 reps"
+              ]
+            ]
+          },
+          {
+            "label": "C · Core",
+            "mode": "interval",
+            "work": 30,
+            "rest": 30,
+            "rounds": 2,
+            "items": [
+              [
+                "Hollow body hold",
+                "20 s"
+              ],
+              [
+                "Bicycle crunch",
+                "10–16 totales"
+              ]
+            ]
+          }
+        ],
+        "total": 40,
+        "warmup": 300,
+        "cooldown": 180,
+        "structure": "v3",
+        "cycleWeek": 2
+      },
+      {
+        "day": "Jueves",
+        "date": 24,
+        "name": "Full Body B · Complex & AMRAP",
+        "goal": "Resistencia muscular, ritmo técnico. Si reaparece dolor abdominal, suspende; si la molestia previa persistente no se ha valorado, consulta antes de subir intensidad.",
+        "rpe": "7–8/10 · RIR 2–3",
+        "transition": 60,
+        "blocks": [
+          {
+            "label": "A · Activación",
+            "mode": "interval",
+            "work": 30,
+            "rest": 30,
+            "rounds": 2,
+            "items": [
+              [
+                "Bodyweight squat",
+                "8 suaves"
+              ],
+              [
+                "Alternating reverse lunge",
+                "6 totales"
+              ]
+            ],
+            "stage": "activation"
+          },
+          {
+            "label": "B1 · PRINCIPAL · Complex E2MOM",
+            "mode": "complex",
+            "work": 120,
+            "rest": 0,
+            "rounds": 6,
+            "items": [
+              [
+                "Double sumo deadlift",
+                "6 · 2 KB"
+              ],
+              [
+                "Double row",
+                "6 · 2 KB"
+              ],
+              [
+                "Push-up",
+                "9 reps"
+              ]
+            ]
+          },
+          {
+            "label": "B2 · AMRAP técnico",
+            "mode": "amrap",
+            "work": 480,
+            "rest": 0,
+            "rounds": 1,
+            "items": [
+              [
+                "Front rack squat",
+                "8 reps · 1 KB"
+              ],
+              [
+                "Kettlebell alternating reverse lunge",
+                "6 totales · 1 KB"
+              ],
+              [
+                "Wide push-up",
+                "8 reps"
+              ]
+            ]
+          },
+          {
+            "label": "C · Core",
+            "mode": "interval",
+            "work": 30,
+            "rest": 30,
+            "rounds": 2,
+            "items": [
+              [
+                "Russian twist",
+                "12 totales sin pesa"
+              ],
+              [
+                "Suitcase march",
+                "15 s por lado · 1 KB"
+              ]
+            ]
+          }
+        ],
+        "total": 39,
+        "warmup": 300,
+        "cooldown": 180,
+        "structure": "v3",
+        "cycleWeek": 2
+      },
+      {
+        "day": "Viernes",
+        "date": 25,
+        "name": "HIIT Strength · Potencia",
+        "goal": "Potencia y acondicionamiento sin fallo. Si reaparece dolor abdominal, suspende; si la molestia previa persistente no se ha valorado, consulta antes de subir intensidad.",
+        "rpe": "7–8/10 · RIR 2–3",
+        "transition": 60,
+        "blocks": [
+          {
+            "label": "A · Activación",
+            "mode": "interval",
+            "work": 30,
+            "rest": 30,
+            "rounds": 2,
+            "items": [
+              [
+                "Jumping Jacks",
+                "20 s suaves"
+              ],
+              [
+                "Bodyweight squat",
+                "8 suaves"
+              ]
+            ],
+            "stage": "activation"
+          },
+          {
+            "label": "B1 · PRINCIPAL · HIIT fuerza 40/20",
+            "mode": "interval",
+            "work": 40,
+            "rest": 20,
+            "rounds": 4,
+            "items": [
+              [
+                "Double kettlebell swing",
+                "6–8 reps · 2 KB solo si dominas"
+              ],
+              [
+                "Clean",
+                "3 por lado · 1 KB"
+              ],
+              [
+                "Goblet squat",
+                "9 · 1 KB"
+              ],
+              [
+                "Push-up",
+                "11 reps"
+              ]
+            ]
+          },
+          {
+            "label": "B2 · Tabata técnico",
+            "mode": "tabata",
+            "work": 20,
+            "rest": 10,
+            "rounds": 4,
+            "items": [
+              [
+                "Bodyweight squat",
+                "8 controladas"
+              ],
+              [
+                "Close-grip push-up",
+                "5–8 sin fallo"
+              ]
+            ]
+          },
+          {
+            "label": "C · Core",
+            "mode": "interval",
+            "work": 30,
+            "rest": 30,
+            "rounds": 2,
+            "items": [
+              [
+                "Crunch",
+                "8–12 reps"
+              ],
+              [
+                "Side plank",
+                "15 s por lado"
               ]
             ]
           }
@@ -458,30 +977,26 @@
           "cue": "Trote cómodo o alterna 2 min de trote y 1 min caminando. Mantén un ritmo que permita conversar."
         },
         "home": {
-          "name": "Circuito suave de fuerza",
+          "name": "Recuperación activa",
           "rounds": 2,
           "work": 30,
           "rest": 30,
           "items": [
             [
-              "Goblet squat",
-              "5–6 repeticiones"
+              "Bodyweight squat",
+              "6 suaves"
             ],
             [
-              "Single arm row",
-              "4 por lado, con control"
+              "Dead bug",
+              "4 por lado"
             ],
             [
-              "Alternating reverse lunge",
-              "4–6 reps totales sin peso"
-            ],
-            [
-              "Suitcase hold",
-              "15 s por lado"
+              "Forearm plank",
+              "15 s"
             ]
           ]
         },
-        "combo": "10–15 min de caminata/trote + una ronda del circuito, solo si te sientes recuperado.",
+        "combo": "10 min caminata + una ronda suave, sin fatiga.",
         "recovery": "Camina 15–25 min o descansa."
       },
       {
@@ -493,29 +1008,1055 @@
           "cue": "Caminata rápida o trote muy suave, sin buscar velocidad."
         },
         "home": {
-          "name": "Activación ligera",
+          "name": "Movilidad y estabilidad",
+          "rounds": 1,
+          "work": 30,
+          "rest": 30,
+          "items": [
+            [
+              "Bodyweight squat",
+              "6 suaves"
+            ],
+            [
+              "Dead bug",
+              "4 por lado"
+            ]
+          ]
+        },
+        "combo": "No es necesario combinar hoy; reserva energía para el lunes.",
+        "recovery": "Descanso completo recomendado."
+      }
+    ],
+    "revision": 1
+  },
+  {
+    "id": "2026-12-28",
+    "label": "Hypertrophy 01 · Semana 3 · 28 dic–3 ene 2027",
+    "days": [
+      {
+        "day": "Lunes",
+        "date": 28,
+        "name": "Full Body A · Hipertrofia",
+        "goal": "Fuerza global: pecho, espalda y piernas. Si reaparece dolor abdominal, suspende; si la molestia previa persistente no se ha valorado, consulta antes de subir intensidad.",
+        "rpe": "8–9/10 · RIR 1–2 solo fuerza controlada",
+        "transition": 60,
+        "blocks": [
+          {
+            "label": "A · Activación",
+            "mode": "interval",
+            "work": 30,
+            "rest": 30,
+            "rounds": 2,
+            "items": [
+              [
+                "Bodyweight squat",
+                "8 suaves"
+              ],
+              [
+                "Push-up",
+                "5 suaves"
+              ]
+            ],
+            "stage": "activation"
+          },
+          {
+            "label": "B1 · PRINCIPAL · Hipertrofia",
+            "mode": "series",
+            "work": 45,
+            "rest": 30,
+            "rounds": 4,
+            "items": [
+              [
+                "Double front rack squat",
+                "8 · 2 KB · control"
+              ],
+              [
+                "Double floor press",
+                "9 · 2 KB · control"
+              ],
+              [
+                "Double row",
+                "9 · 2 KB · control"
+              ]
+            ]
+          },
+          {
+            "label": "B2 · Bíceps y posterior",
+            "mode": "series",
+            "work": 40,
+            "rest": 20,
+            "rounds": 3,
+            "items": [
+              [
+                "Two-hand kettlebell curl",
+                "8 · 1 KB · dos manos"
+              ],
+              [
+                "Romanian deadlift",
+                "10 · 2 KB"
+              ]
+            ]
+          },
+          {
+            "label": "C · Core",
+            "mode": "interval",
+            "work": 30,
+            "rest": 30,
+            "rounds": 2,
+            "items": [
+              [
+                "Reverse crunch",
+                "8–12 reps"
+              ],
+              [
+                "Side plank",
+                "15 s por lado"
+              ]
+            ]
+          }
+        ],
+        "total": 40,
+        "warmup": 300,
+        "cooldown": 180,
+        "structure": "v3",
+        "cycleWeek": 3
+      },
+      {
+        "day": "Martes",
+        "date": 29,
+        "name": "Lower Body · Fuerza y volumen",
+        "goal": "Cuádriceps, glúteos, femorales y aductores. Si reaparece dolor abdominal, suspende; si la molestia previa persistente no se ha valorado, consulta antes de subir intensidad.",
+        "rpe": "8–9/10 · RIR 1–2 solo fuerza controlada",
+        "transition": 60,
+        "blocks": [
+          {
+            "label": "A · Activación",
+            "mode": "interval",
+            "work": 30,
+            "rest": 30,
+            "rounds": 2,
+            "items": [
+              [
+                "Alternating reverse lunge",
+                "6 totales"
+              ],
+              [
+                "Bodyweight squat",
+                "8 suaves"
+              ]
+            ],
+            "stage": "activation"
+          },
+          {
+            "label": "B1 · PRINCIPAL · Hipertrofia",
+            "mode": "series",
+            "work": 45,
+            "rest": 30,
+            "rounds": 4,
+            "items": [
+              [
+                "Double front rack squat",
+                "8 · 2 KB · control"
+              ],
+              [
+                "Double B-stance deadlift",
+                "4 por lado · 2 KB si controlas"
+              ],
+              [
+                "Double reverse lunge",
+                "6 totales · 2 KB si controlas"
+              ]
+            ]
+          },
+          {
+            "label": "B2 · Aductores y glúteos",
+            "mode": "series",
+            "work": 40,
+            "rest": 20,
+            "rounds": 3,
+            "items": [
+              [
+                "Sumo deadlift",
+                "10 · 1 KB"
+              ],
+              [
+                "Lateral lunge",
+                "6 totales · sin pesa o 1 KB"
+              ]
+            ]
+          },
+          {
+            "label": "C · Core",
+            "mode": "interval",
+            "work": 30,
+            "rest": 30,
+            "rounds": 2,
+            "items": [
+              [
+                "Dead bug",
+                "4–6 por lado"
+              ],
+              [
+                "Forearm plank",
+                "25 s"
+              ]
+            ]
+          }
+        ],
+        "total": 40,
+        "warmup": 300,
+        "cooldown": 180,
+        "structure": "v3",
+        "cycleWeek": 3
+      },
+      {
+        "day": "Miércoles",
+        "date": 30,
+        "name": "Upper Body · Push, pull & arms",
+        "goal": "Pecho, espalda, hombros, bíceps y tríceps. Si reaparece dolor abdominal, suspende; si la molestia previa persistente no se ha valorado, consulta antes de subir intensidad.",
+        "rpe": "8–9/10 · RIR 1–2 solo fuerza controlada",
+        "transition": 60,
+        "blocks": [
+          {
+            "label": "A · Activación",
+            "mode": "interval",
+            "work": 30,
+            "rest": 30,
+            "rounds": 2,
+            "items": [
+              [
+                "Push-up",
+                "5 suaves"
+              ],
+              [
+                "Wide push-up",
+                "4 suaves"
+              ]
+            ],
+            "stage": "activation"
+          },
+          {
+            "label": "B1 · PRINCIPAL · Hipertrofia",
+            "mode": "series",
+            "work": 45,
+            "rest": 30,
+            "rounds": 4,
+            "items": [
+              [
+                "Double floor press",
+                "9 · 2 KB · control"
+              ],
+              [
+                "Gorilla row",
+                "9 totales · 2 KB"
+              ],
+              [
+                "Clean & press",
+                "3 por lado · 1 KB solo si dominas; si no, remo"
+              ]
+            ]
+          },
+          {
+            "label": "B2 · Bíceps y tríceps",
+            "mode": "series",
+            "work": 40,
+            "rest": 20,
+            "rounds": 3,
+            "items": [
+              [
+                "Two-hand kettlebell curl",
+                "9 · 1 KB · dos manos"
+              ],
+              [
+                "Close-grip push-up",
+                "11 reps"
+              ]
+            ]
+          },
+          {
+            "label": "C · Core",
+            "mode": "interval",
+            "work": 30,
+            "rest": 30,
+            "rounds": 2,
+            "items": [
+              [
+                "Hollow body hold",
+                "20 s"
+              ],
+              [
+                "Bicycle crunch",
+                "10–16 totales"
+              ]
+            ]
+          }
+        ],
+        "total": 40,
+        "warmup": 300,
+        "cooldown": 180,
+        "structure": "v3",
+        "cycleWeek": 3
+      },
+      {
+        "day": "Jueves",
+        "date": 31,
+        "name": "Full Body B · Complex & AMRAP",
+        "goal": "Resistencia muscular, ritmo técnico. Si reaparece dolor abdominal, suspende; si la molestia previa persistente no se ha valorado, consulta antes de subir intensidad.",
+        "rpe": "8–9/10 · RIR 1–2 solo fuerza controlada",
+        "transition": 60,
+        "blocks": [
+          {
+            "label": "A · Activación",
+            "mode": "interval",
+            "work": 30,
+            "rest": 30,
+            "rounds": 2,
+            "items": [
+              [
+                "Bodyweight squat",
+                "8 suaves"
+              ],
+              [
+                "Alternating reverse lunge",
+                "6 totales"
+              ]
+            ],
+            "stage": "activation"
+          },
+          {
+            "label": "B1 · PRINCIPAL · Complex E2MOM",
+            "mode": "complex",
+            "work": 120,
+            "rest": 0,
+            "rounds": 6,
+            "items": [
+              [
+                "Double sumo deadlift",
+                "7 · 2 KB"
+              ],
+              [
+                "Double row",
+                "7 · 2 KB"
+              ],
+              [
+                "Push-up",
+                "10 reps"
+              ]
+            ]
+          },
+          {
+            "label": "B2 · AMRAP técnico",
+            "mode": "amrap",
+            "work": 480,
+            "rest": 0,
+            "rounds": 1,
+            "items": [
+              [
+                "Goblet squat",
+                "8 reps · 1 KB"
+              ],
+              [
+                "Single arm row",
+                "5 por lado · 1 KB"
+              ],
+              [
+                "Wide push-up",
+                "8 reps"
+              ]
+            ]
+          },
+          {
+            "label": "C · Core",
+            "mode": "interval",
+            "work": 30,
+            "rest": 30,
+            "rounds": 2,
+            "items": [
+              [
+                "Lying leg raise",
+                "6–10 reps"
+              ],
+              [
+                "Suitcase hold",
+                "15 s por lado · 1 KB"
+              ]
+            ]
+          }
+        ],
+        "total": 39,
+        "warmup": 300,
+        "cooldown": 180,
+        "structure": "v3",
+        "cycleWeek": 3
+      },
+      {
+        "day": "Viernes",
+        "date": 1,
+        "name": "HIIT Strength · Potencia",
+        "goal": "Potencia y acondicionamiento sin fallo. Si reaparece dolor abdominal, suspende; si la molestia previa persistente no se ha valorado, consulta antes de subir intensidad.",
+        "rpe": "8–9/10 · RIR 1–2 solo fuerza controlada",
+        "transition": 60,
+        "blocks": [
+          {
+            "label": "A · Activación",
+            "mode": "interval",
+            "work": 30,
+            "rest": 30,
+            "rounds": 2,
+            "items": [
+              [
+                "Jumping Jacks",
+                "20 s suaves"
+              ],
+              [
+                "Bodyweight squat",
+                "8 suaves"
+              ]
+            ],
+            "stage": "activation"
+          },
+          {
+            "label": "B1 · PRINCIPAL · HIIT fuerza 40/20",
+            "mode": "interval",
+            "work": 40,
+            "rest": 20,
+            "rounds": 4,
+            "items": [
+              [
+                "Russian swing",
+                "10–12 reps · 1 KB"
+              ],
+              [
+                "Double clean",
+                "4–6 reps · 2 KB solo si dominas"
+              ],
+              [
+                "Goblet squat",
+                "10 · 1 KB"
+              ],
+              [
+                "Push-up",
+                "12 reps"
+              ]
+            ]
+          },
+          {
+            "label": "B2 · Tabata técnico",
+            "mode": "tabata",
+            "work": 20,
+            "rest": 10,
+            "rounds": 4,
+            "items": [
+              [
+                "Bodyweight squat",
+                "8 controladas"
+              ],
+              [
+                "Close-grip push-up",
+                "5–8 sin fallo"
+              ]
+            ]
+          },
+          {
+            "label": "C · Core",
+            "mode": "interval",
+            "work": 30,
+            "rest": 30,
+            "rounds": 2,
+            "items": [
+              [
+                "Crunch",
+                "8–12 reps"
+              ],
+              [
+                "Side plank",
+                "15 s por lado"
+              ]
+            ]
+          }
+        ],
+        "total": 39,
+        "warmup": 300,
+        "cooldown": 180,
+        "structure": "v3",
+        "cycleWeek": 3
+      }
+    ],
+    "weekend": [
+      {
+        "day": "Sábado",
+        "run": {
+          "kmMin": 2,
+          "kmMax": 3,
+          "minutes": 25,
+          "cue": "Trote cómodo o alterna 2 min de trote y 1 min caminando. Mantén un ritmo que permita conversar."
+        },
+        "home": {
+          "name": "Recuperación activa",
           "rounds": 2,
           "work": 30,
           "rest": 30,
           "items": [
             [
-              "Alternating reverse lunge",
-              "4–6 reps totales sin peso"
+              "Bodyweight squat",
+              "6 suaves"
             ],
             [
-              "Goblet squat",
-              "4–5 repeticiones"
+              "Dead bug",
+              "4 por lado"
             ],
             [
-              "Suitcase hold",
-              "15 s por lado"
+              "Forearm plank",
+              "15 s"
+            ]
+          ]
+        },
+        "combo": "10 min caminata + una ronda suave, sin fatiga.",
+        "recovery": "Camina 15–25 min o descansa."
+      },
+      {
+        "day": "Domingo",
+        "run": {
+          "kmMin": 1.5,
+          "kmMax": 2,
+          "minutes": 20,
+          "cue": "Caminata rápida o trote muy suave, sin buscar velocidad."
+        },
+        "home": {
+          "name": "Movilidad y estabilidad",
+          "rounds": 1,
+          "work": 30,
+          "rest": 30,
+          "items": [
+            [
+              "Bodyweight squat",
+              "6 suaves"
+            ],
+            [
+              "Dead bug",
+              "4 por lado"
             ]
           ]
         },
         "combo": "No es necesario combinar hoy; reserva energía para el lunes.",
-        "recovery": "10–15 min de movilidad suave o descanso completo."
+        "recovery": "Descanso completo recomendado."
       }
     ],
-    "revision": 2
+    "revision": 1
+  },
+  {
+    "id": "2027-01-04",
+    "label": "Hypertrophy 01 · Semana 4 · 4–10 ene 2027",
+    "days": [
+      {
+        "day": "Lunes",
+        "date": 4,
+        "name": "Full Body A · Hipertrofia",
+        "goal": "Fuerza global: pecho, espalda y piernas. Si reaparece dolor abdominal, suspende; si la molestia previa persistente no se ha valorado, consulta antes de subir intensidad.",
+        "rpe": "6–7/10 · RIR 3–4",
+        "transition": 60,
+        "blocks": [
+          {
+            "label": "A · Activación",
+            "mode": "interval",
+            "work": 30,
+            "rest": 30,
+            "rounds": 2,
+            "items": [
+              [
+                "Bodyweight squat",
+                "8 suaves"
+              ],
+              [
+                "Push-up",
+                "5 suaves"
+              ]
+            ],
+            "stage": "activation"
+          },
+          {
+            "label": "B1 · PRINCIPAL · Hipertrofia",
+            "mode": "series",
+            "work": 45,
+            "rest": 30,
+            "rounds": 3,
+            "items": [
+              [
+                "Double front rack squat",
+                "6 · 2 KB · control"
+              ],
+              [
+                "Double floor press",
+                "7 · 2 KB · control"
+              ],
+              [
+                "Double row",
+                "7 · 2 KB · control"
+              ]
+            ]
+          },
+          {
+            "label": "B2 · Bíceps y posterior",
+            "mode": "series",
+            "work": 40,
+            "rest": 20,
+            "rounds": 2,
+            "items": [
+              [
+                "Two-hand kettlebell curl",
+                "6 · 1 KB · dos manos"
+              ],
+              [
+                "Romanian deadlift",
+                "8 · 2 KB"
+              ]
+            ]
+          },
+          {
+            "label": "C · Core",
+            "mode": "interval",
+            "work": 30,
+            "rest": 30,
+            "rounds": 2,
+            "items": [
+              [
+                "Reverse crunch",
+                "8–12 reps"
+              ],
+              [
+                "Side plank",
+                "15 s por lado"
+              ]
+            ]
+          }
+        ],
+        "total": 35,
+        "warmup": 300,
+        "cooldown": 225,
+        "structure": "v3",
+        "cycleWeek": 4
+      },
+      {
+        "day": "Martes",
+        "date": 5,
+        "name": "Lower Body · Fuerza y volumen",
+        "goal": "Cuádriceps, glúteos, femorales y aductores. Si reaparece dolor abdominal, suspende; si la molestia previa persistente no se ha valorado, consulta antes de subir intensidad.",
+        "rpe": "6–7/10 · RIR 3–4",
+        "transition": 60,
+        "blocks": [
+          {
+            "label": "A · Activación",
+            "mode": "interval",
+            "work": 30,
+            "rest": 30,
+            "rounds": 2,
+            "items": [
+              [
+                "Alternating reverse lunge",
+                "6 totales"
+              ],
+              [
+                "Bodyweight squat",
+                "8 suaves"
+              ]
+            ],
+            "stage": "activation"
+          },
+          {
+            "label": "B1 · PRINCIPAL · Hipertrofia",
+            "mode": "series",
+            "work": 45,
+            "rest": 30,
+            "rounds": 3,
+            "items": [
+              [
+                "Double sumo deadlift",
+                "6 · 2 KB · control"
+              ],
+              [
+                "Romanian deadlift",
+                "8 · 2 KB"
+              ],
+              [
+                "Double kettlebell alternating reverse lunge",
+                "4 totales · 2 KB si controlas"
+              ]
+            ]
+          },
+          {
+            "label": "B2 · Aductores y glúteos",
+            "mode": "series",
+            "work": 40,
+            "rest": 20,
+            "rounds": 2,
+            "items": [
+              [
+                "Goblet squat",
+                "8 · 1 KB"
+              ],
+              [
+                "Glute bridge",
+                "10 reps · 1 KB"
+              ]
+            ]
+          },
+          {
+            "label": "C · Core",
+            "mode": "interval",
+            "work": 30,
+            "rest": 30,
+            "rounds": 2,
+            "items": [
+              [
+                "Dead bug",
+                "4–6 por lado"
+              ],
+              [
+                "Forearm plank",
+                "25 s"
+              ]
+            ]
+          }
+        ],
+        "total": 35,
+        "warmup": 300,
+        "cooldown": 225,
+        "structure": "v3",
+        "cycleWeek": 4
+      },
+      {
+        "day": "Miércoles",
+        "date": 6,
+        "name": "Upper Body · Push, pull & arms",
+        "goal": "Pecho, espalda, hombros, bíceps y tríceps. Si reaparece dolor abdominal, suspende; si la molestia previa persistente no se ha valorado, consulta antes de subir intensidad.",
+        "rpe": "6–7/10 · RIR 3–4",
+        "transition": 60,
+        "blocks": [
+          {
+            "label": "A · Activación",
+            "mode": "interval",
+            "work": 30,
+            "rest": 30,
+            "rounds": 2,
+            "items": [
+              [
+                "Push-up",
+                "5 suaves"
+              ],
+              [
+                "Wide push-up",
+                "4 suaves"
+              ]
+            ],
+            "stage": "activation"
+          },
+          {
+            "label": "B1 · PRINCIPAL · Hipertrofia",
+            "mode": "series",
+            "work": 45,
+            "rest": 30,
+            "rounds": 3,
+            "items": [
+              [
+                "Double floor press",
+                "7 · 2 KB · control"
+              ],
+              [
+                "Double row",
+                "7 · 2 KB"
+              ],
+              [
+                "Double clean & press",
+                "3 reps · 2 KB solo si dominas; si no, 1 KB"
+              ]
+            ]
+          },
+          {
+            "label": "B2 · Bíceps y tríceps",
+            "mode": "series",
+            "work": 40,
+            "rest": 20,
+            "rounds": 2,
+            "items": [
+              [
+                "Two-hand kettlebell curl",
+                "7 · 1 KB · dos manos"
+              ],
+              [
+                "Close-grip push-up",
+                "9 reps"
+              ]
+            ]
+          },
+          {
+            "label": "C · Core",
+            "mode": "interval",
+            "work": 30,
+            "rest": 30,
+            "rounds": 2,
+            "items": [
+              [
+                "Hollow body hold",
+                "20 s"
+              ],
+              [
+                "Bicycle crunch",
+                "10–16 totales"
+              ]
+            ]
+          }
+        ],
+        "total": 35,
+        "warmup": 300,
+        "cooldown": 225,
+        "structure": "v3",
+        "cycleWeek": 4
+      },
+      {
+        "day": "Jueves",
+        "date": 7,
+        "name": "Full Body B · Complex & AMRAP",
+        "goal": "Resistencia muscular, ritmo técnico. Si reaparece dolor abdominal, suspende; si la molestia previa persistente no se ha valorado, consulta antes de subir intensidad.",
+        "rpe": "6–7/10 · RIR 3–4",
+        "transition": 60,
+        "blocks": [
+          {
+            "label": "A · Activación",
+            "mode": "interval",
+            "work": 30,
+            "rest": 30,
+            "rounds": 2,
+            "items": [
+              [
+                "Bodyweight squat",
+                "8 suaves"
+              ],
+              [
+                "Alternating reverse lunge",
+                "6 totales"
+              ]
+            ],
+            "stage": "activation"
+          },
+          {
+            "label": "B1 · PRINCIPAL · Complex E2MOM",
+            "mode": "complex",
+            "work": 120,
+            "rest": 0,
+            "rounds": 4,
+            "items": [
+              [
+                "Double sumo deadlift",
+                "5 · 2 KB"
+              ],
+              [
+                "Double row",
+                "5 · 2 KB"
+              ],
+              [
+                "Push-up",
+                "8 reps"
+              ]
+            ]
+          },
+          {
+            "label": "B2 · AMRAP técnico",
+            "mode": "amrap",
+            "work": 360,
+            "rest": 0,
+            "rounds": 1,
+            "items": [
+              [
+                "Front rack squat",
+                "8 reps · 1 KB"
+              ],
+              [
+                "Kettlebell alternating reverse lunge",
+                "6 totales · 1 KB"
+              ],
+              [
+                "Wide push-up",
+                "8 reps"
+              ]
+            ]
+          },
+          {
+            "label": "C · Core",
+            "mode": "interval",
+            "work": 30,
+            "rest": 30,
+            "rounds": 2,
+            "items": [
+              [
+                "Russian twist",
+                "12 totales sin pesa"
+              ],
+              [
+                "Suitcase march",
+                "15 s por lado · 1 KB"
+              ]
+            ]
+          }
+        ],
+        "total": 35,
+        "warmup": 300,
+        "cooldown": 300,
+        "structure": "v3",
+        "cycleWeek": 4
+      },
+      {
+        "day": "Viernes",
+        "date": 8,
+        "name": "HIIT Strength · Potencia",
+        "goal": "Potencia y acondicionamiento sin fallo. Si reaparece dolor abdominal, suspende; si la molestia previa persistente no se ha valorado, consulta antes de subir intensidad.",
+        "rpe": "6–7/10 · RIR 3–4",
+        "transition": 60,
+        "blocks": [
+          {
+            "label": "A · Activación",
+            "mode": "interval",
+            "work": 30,
+            "rest": 30,
+            "rounds": 2,
+            "items": [
+              [
+                "Jumping Jacks",
+                "20 s suaves"
+              ],
+              [
+                "Bodyweight squat",
+                "8 suaves"
+              ]
+            ],
+            "stage": "activation"
+          },
+          {
+            "label": "B1 · PRINCIPAL · HIIT fuerza 40/20",
+            "mode": "interval",
+            "work": 40,
+            "rest": 20,
+            "rounds": 3,
+            "items": [
+              [
+                "Double kettlebell swing",
+                "6–8 reps · 2 KB solo si dominas"
+              ],
+              [
+                "Clean",
+                "3 por lado · 1 KB"
+              ],
+              [
+                "Goblet squat",
+                "8 · 1 KB"
+              ],
+              [
+                "Push-up",
+                "10 reps"
+              ]
+            ]
+          },
+          {
+            "label": "B2 · Tabata técnico",
+            "mode": "tabata",
+            "work": 20,
+            "rest": 10,
+            "rounds": 4,
+            "items": [
+              [
+                "Bodyweight squat",
+                "8 controladas"
+              ],
+              [
+                "Close-grip push-up",
+                "5–8 sin fallo"
+              ]
+            ]
+          },
+          {
+            "label": "C · Core",
+            "mode": "interval",
+            "work": 30,
+            "rest": 30,
+            "rounds": 2,
+            "items": [
+              [
+                "Crunch",
+                "8–12 reps"
+              ],
+              [
+                "Side plank",
+                "15 s por lado"
+              ]
+            ]
+          }
+        ],
+        "total": 35,
+        "warmup": 300,
+        "cooldown": 180,
+        "structure": "v3",
+        "cycleWeek": 4
+      }
+    ],
+    "weekend": [
+      {
+        "day": "Sábado",
+        "run": {
+          "kmMin": 2,
+          "kmMax": 3,
+          "minutes": 25,
+          "cue": "Trote cómodo o alterna 2 min de trote y 1 min caminando. Mantén un ritmo que permita conversar."
+        },
+        "home": {
+          "name": "Recuperación activa",
+          "rounds": 2,
+          "work": 30,
+          "rest": 30,
+          "items": [
+            [
+              "Bodyweight squat",
+              "6 suaves"
+            ],
+            [
+              "Dead bug",
+              "4 por lado"
+            ],
+            [
+              "Forearm plank",
+              "15 s"
+            ]
+          ]
+        },
+        "combo": "10 min caminata + una ronda suave, sin fatiga.",
+        "recovery": "Camina 15–25 min o descansa."
+      },
+      {
+        "day": "Domingo",
+        "run": {
+          "kmMin": 1.5,
+          "kmMax": 2,
+          "minutes": 20,
+          "cue": "Caminata rápida o trote muy suave, sin buscar velocidad."
+        },
+        "home": {
+          "name": "Movilidad y estabilidad",
+          "rounds": 1,
+          "work": 30,
+          "rest": 30,
+          "items": [
+            [
+              "Bodyweight squat",
+              "6 suaves"
+            ],
+            [
+              "Dead bug",
+              "4 por lado"
+            ]
+          ]
+        },
+        "combo": "No es necesario combinar hoy; reserva energía para el lunes.",
+        "recovery": "Descanso completo recomendado."
+      }
+    ],
+    "revision": 1
   }
 ]
