@@ -2071,7 +2071,7 @@ function raiseMarchLeg(side,lift){
    if(['situp','kbSitup','kbSitPress'].includes(k))pitch=1.2*u;
    if(k==='crossCrunch'||k==='bicycle') {pitch=.53+.13*Math.abs(wave);twist=-.47*wave;}
    if(k==='heelTouch'){pitch=.23;roll=.23*wave;}
-   const shoulderAnchor=shoulders();if(k==='reverseCrunch'){hipRoll=.32*u;turn(pelvis,qAxis(1,0,0,-hipRoll));pitch=hipRoll;}
+   const shoulderAnchor=shoulders();if(k==='reverseCrunch'){hipRoll=.32*sampleCurve(t,[[0,0],[.28,0],[.48,1],[.52,1],[.72,0],[1,0]]);turn(pelvis,qAxis(1,0,0,-hipRoll));pitch=hipRoll;}
    if(['vup','jackknife','tuckup'].includes(k))pitch=.95*u;
    if(k==='seatedTuck'){pitch=.72+.20*u;}
    if(['hollow','hollowRock','kbHollow'].includes(k))pitch=.44;
@@ -2084,7 +2084,22 @@ function raiseMarchLeg(side,lift){
     const sign=s==='L'?1:-1,alt=s==='L'?left:right;
     let upper=v(0,.68,.73),lower=v(0,-.78,.62),footAngle=0;
     if(k==='frogCrunch'){upper=v(sign*.66,.40,.60);lower=v(-sign*.62,-.43,.65);}
-    if(k==='reverseCrunch'){const a=.33*u;upper=v(0,Math.cos(a),-Math.sin(a));lower=v(0,Math.sin(a),Math.cos(a));}
+    if(k==='reverseCrunch'){
+     // Start and finish with soles planted. Lift bent knees first, then curl pelvis.
+     const lift=sampleCurve(t,[[0,0],[.08,0],[.34,1],[.66,1],[.92,0],[1,0]]);
+     const h=world(get('thigh.'+s)),l1=feet[s].l1,l2=feet[s].l2;
+     const floor=v(h.x,feet[s].pos.y,h.z+.52);
+     const a=.33*u,upperTop=v(0,Math.cos(a),-Math.sin(a)),lowerTop=v(0,Math.sin(a),Math.cos(a));
+     const top=h.clone().addScaledVector(upperTop,l1).addScaledVector(lowerTop,l2);
+     const ankle=floor.clone().lerp(top,lift);
+     leg(s,ankle,v(0,1,0),feet[s].q);
+     gltf.scene.updateMatrixWorld(true);
+     neutralCoreFoot(s,.06);
+     const foot=get('foot.'+s),q=wq(foot);
+     setWorldQ(foot,feet[s].q.clone().slerp(q,lift));
+     gltf.scene.updateMatrixWorld(true);
+     continue;
+    }
     if(['toeTouch','kbToe'].includes(k)){upper=v(0,1,0);lower=v(0,1,0);footAngle=-Math.PI/2;}
     if(['legRaise','altLeg','flutter','scissor','vup','jackknife','hollow','hollowRock','kbHollow'].includes(k)){
      let a=k==='legRaise'||k==='vup'||k==='jackknife'?.10+1.40*u:k==='altLeg'?.10+1.35*alt:k==='flutter'?.24+.16*sign*wave:k==='scissor'?.23:.20;
