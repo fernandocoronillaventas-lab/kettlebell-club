@@ -2870,7 +2870,128 @@ function posePattern(t,kind,marching,variant){
   return shared?[{obj:bells.R,sides:['L','R'],style}]:Object.entries(bells).filter(([,b])=>b.visible).map(([side,obj])=>({obj,sides:[side],style}));
  };
  let report=null,scanRunning=false;
+
+ // Isolated manual animation laboratory. Never used by normal workouts.
+ let haloLab=null;
+ function setupHaloLab(){
+  if(kind!=='halo'||embed||params.get('lab')!=='1')return;
+  playing=false;$('play').textContent='Reproducir secuencia';$('smartGrip').checked=false;
+  const DEG=Math.PI/180,labels=['Pecho · inicio','Lateral derecho','Posterior · flexión de codos','Lateral izquierdo','Pecho · regreso'],times=[0,.25,.5,.75,1];
+  const key='kb-halo-lab-v1',jointDefs=[];
+  for(const side of ['L','R']){
+   for(const [name,label] of [['clavicle','Clavícula'],['upperarm','Hombro'],['forearm','Codo'],['forearm_twist','Rotación del antebrazo'],['hand','Muñeca']]){
+    const bone=bones.get(name+'.'+side)||[...bones.values()].find(b=>b.name.toLowerCase()===name+'.'+side.toLowerCase());
+    if(bone)jointDefs.push({bone,label:label+' · '+(side==='L'?'izquierdo':'derecho')});
+   }
+  }
+  // Include all bones in the pose snapshot so fingers and twist bones survive
+  // interpolation; the editor itself exposes only the upper-limb controls.
+  const all=rest.map(x=>x.b),ids=all.map(b=>b.name);
+  const capture=()=>({bones:all.map(b=>b.quaternion.toArray()),bell:{p:bells.R.position.toArray(),q:bells.R.quaternion.toArray()}});
+  const validArray=(x,n)=>Array.isArray(x)&&x.length===n&&x.every(Number.isFinite);
+  const validPose=p=>p&&Array.isArray(p.bones)&&p.bones.length===all.length&&p.bones.every(q=>validArray(q,4)&&Math.hypot(...q)>.1)&&p.bell&&validArray(p.bell.p,3)&&validArray(p.bell.q,4)&&Math.hypot(...p.bell.q)>.1;
+  const copy=x=>JSON.parse(JSON.stringify(x));
+  let slots=Array(5).fill(null),approved=Array(5).fill(false),slot=0,current=null,base=null,preview=false;
+  function restore(p){
+   if(!validPose(p))return;
+   rest.forEach(({b,p:pos,q})=>{b.position.copy(pos);b.quaternion.copy(q)});
+   all.forEach((b,i)=>b.quaternion.fromArray(p.bones[i]).normalize());
+   bells.R.position.fromArray(p.bell.p);bells.R.quaternion.fromArray(p.bell.q).normalize();bells.R.visible=true;bells.L.visible=false;
+   gltf.scene.updateMatrixWorld(true);skin.skeleton.update();
+  }
+  function load(data){
+   if(!data||data.schema!=='kb-halo-lab-v1'||JSON.stringify(data.boneNames)!==JSON.stringify(ids)||!Array.isArray(data.poses)||data.poses.length!==5||!data.poses.every(p=>p===null||validPose(p)))throw Error('Archivo incompatible con este esqueleto.');
+   slots=data.poses.map(p=>p?copy(p):null);approved=slots.map((p,i)=>!!p&&data.approved?.[i]===true);
+  }
+  function payload(){return {schema:'kb-halo-lab-v1',boneNames:ids,poses:slots,approved}}
+  let loadError='';try{const raw=localStorage.getItem(key);if(raw)load(JSON.parse(raw))}catch(e){loadError='No se pudieron recuperar las poses locales: '+e.message}
+  const panel=document.createElement('section');panel.id='haloLab';panel.style.margin='12px 0';
+  panel.innerHTML='<h2>Laboratorio de animación · Halo</h2><p class="status">Edita una postura a la vez. Los borradores no se publican ni cambian las rutinas.</p><label>Pose de trabajo<select id="hlSlot"></select></label><div class="row"><button id="hlSeed">Base del ejercicio</button><button id="hlNeutral">Esqueleto neutro</button></div><div class="row"><button id="hlTriceps">Base tríceps posterior</button><button id="hlUndo">Restaurar pose guardada</button></div><label>Articulación o instrumento<select id="hlJoint"></select></label><p class="status" id="hlJointHelp"></p><div id="hlAxes"></div><div class="row"><button id="hlApply">Fijar ajuste</button><button id="hlReset">Deshacer ajuste</button></div><div class="row"><button id="hlFit">Centrar pesa entre manos</button><button id="hlSave" class="primary">Guardar pose</button></div><label><input type="checkbox" id="hlApprove"> Pose revisada y aprobada por mí</label><p id="hlMeasure" class="status"></p><p id="hlState" class="status" role="status"></p><div class="row"><button id="hlPlay">Reproducir 5 poses</button><button id="hlStop">Pausar / editar</button></div><div class="row"><button id="hlCopyEnd">Copiar inicio al regreso</button><button id="hlExport">Exportar JSON</button></div><label>Importar poses guardadas<input type="file" id="hlImport" accept=".json,application/json"></label><p class="status">Los indicadores son aproximaciones geométricas, no una prueba de ausencia de colisiones. Guarda y exporta tus poses para compartirlas.</p>';
+  stage.after(panel);
+  const el=id=>panel.querySelector('#'+id);
+  const sel=el('hlSlot'),joint=el('hlJoint'),axes=el('hlAxes');
+  labels.forEach((l,i)=>{const o=document.createElement('option');o.value=String(i);o.textContent=(i+1)+'. '+l;sel.append(o)});
+  for(const j of jointDefs){const o=document.createElement('option');o.value='bone:'+all.indexOf(j.bone);o.textContent=j.label;joint.append(o)}
+  for(const [value,label] of [['bellP','Pesa · posición'],['bellQ','Pesa · rotación']]){const o=document.createElement('option');o.value=value;o.textContent=label;joint.append(o)}
+  const controls=[];
+  for(const axis of ['X','Y','Z']){
+   const l=document.createElement('label'),out=document.createElement('span'),i=document.createElement('input');i.type='range';i.min=-180;i.max=180;i.step=1;i.value=0;l.textContent=axis+' ';l.append(out,i);axes.append(l);controls.push({i,out});
+  }
+  function halt(){playing=false;preview=false;$('play').textContent='Reproducir secuencia'}
+  function metrics(){
+   const q=bells.R.quaternion,p=bells.R.position,dist=['L','R'].map(side=>grip(side).distanceTo(v(side==='L'?-.067:.067,-.04,0).applyQuaternion(q).add(p))*100);
+   const flex=['L','R'].map(side=>{const sh=world(get('upperarm.'+side)),e=world(get('forearm.'+side)),w=world(get('hand.'+side));return Math.round(e.clone().sub(sh).angleTo(w.sub(e))/DEG)});
+   el('hlMeasure').textContent='Separación mano–asa (I/D): '+dist.map(x=>x.toFixed(1)+' cm').join(' / ')+' · Flexión de codos: '+flex.join('° / ')+'°.';
+  }
+  function refresh(msg){
+   el('hlState').textContent=(msg?msg+' · ':'')+slots.filter(Boolean).length+'/5 guardadas · '+approved.filter(Boolean).length+'/5 aprobadas';
+   [...sel.options].forEach((o,i)=>o.textContent=(i+1)+'. '+labels[i]+(approved[i]?' ✓':slots[i]?' · guardada':' · borrador'));
+   el('hlApprove').checked=approved[slot];el('hlApprove').disabled=!slots[slot];
+   el('hlPlay').disabled=!slots.every(Boolean);el('hlCopyEnd').disabled=!slots[0];el('hlUndo').disabled=!slots[slot];
+  }
+  function persist(msg){try{localStorage.setItem(key,JSON.stringify(payload()));refresh(msg)}catch(e){refresh(msg+' (solo en sesión; exporta JSON)')}}
+  function resetControls(){
+   base=copy(current);const pos=joint.value==='bellP';
+   for(const {i,out} of controls){i.min=pos?-35:-180;i.max=pos?35:180;i.step=pos?.5:1;i.value=0;out.textContent=pos?'0 cm':'0°'}
+   el('hlJointHelp').textContent=pos?'Desplazamiento en centímetros respecto a la pose actual.':joint.value==='bellQ'?'Rotación de la pesa sobre sus ejes locales.':'Rotación local respecto a la postura actual. Ajusta un eje y fija antes de continuar.';
+  }
+  function show(p,msg){halt();current=copy(p);restore(current);resetControls();refresh(msg);metrics();render()}
+  function seed(mode){
+   halt();rest.forEach(({b,p,q})=>{b.position.copy(p);b.quaternion.copy(q)});gltf.scene.updateMatrixWorld(true);
+   if(mode==='triceps')poseTriceps(.5);
+   else if(mode==='neutral'){bells.R.visible=true;bells.L.visible=false;bells.R.position.copy(world(get('upperarm.L')).add(world(get('upperarm.R'))).multiplyScalar(.5).add(v(0,-.12,.28)));bells.R.quaternion.setFromAxisAngle(v(0,0,1),Math.PI)}
+   else poseBase(times[slot]===1?0:times[slot]);
+   show(capture(),mode==='triceps'?'Base posterior de tríceps; revisa y ajusta':mode==='neutral'?'Base neutra':'Base V48; aún sin aprobar');
+  }
+  function choose(n){slot=n;sel.value=String(n);phase=times[n];$('phase').value=Math.round(phase*1000);if(slots[n])show(slots[n],'Pose guardada');else seed(n===2?'triceps':'current')}
+  function adjust(){
+   halt();current=copy(base);const values=controls.map(({i,out})=>{const n=Number(i.value);out.textContent=n+(joint.value==='bellP'?' cm':'°');return n});
+   if(joint.value==='bellP')current.bell.p=current.bell.p.map((n,i)=>n+values[i]/100);
+   else {
+    const delta=new THREE.Quaternion().setFromEuler(new THREE.Euler(...values.map(x=>x*DEG),'XYZ'));
+    if(joint.value==='bellQ')current.bell.q=new THREE.Quaternion().fromArray(base.bell.q).multiply(delta).normalize().toArray();
+    else {const idx=Number(joint.value.split(':')[1]);current.bones[idx]=new THREE.Quaternion().fromArray(base.bones[idx]).multiply(delta).normalize().toArray()}
+   }
+   restore(current);metrics();render();el('hlApprove').checked=false;el('hlState').textContent='Cambios sin guardar · revisa desde varios ángulos.';
+  }
+  function blend(t){
+   if(!slots.every(Boolean))return current;
+   const n=Math.min(3,Math.floor(Math.max(0,Math.min(.999999,t))*4)),u=t>=1?1:t*4-n;
+   const A=slots[n],B=slots[n+1],mix=(a,b)=>new THREE.Quaternion().fromArray(a).slerp(new THREE.Quaternion().fromArray(b),u).normalize().toArray();
+   return {bones:A.bones.map((q,i)=>mix(q,B.bones[i])),bell:{p:A.bell.p.map((x,i)=>x+(B.bell.p[i]-x)*u),q:mix(A.bell.q,B.bell.q)}};
+  }
+  function play(){if(!slots.every(Boolean)){refresh('Primero guarda las cinco poses');return}preview=true;phase=0;playing=true;$('play').textContent='Pausar secuencia';refresh('Previsualización de interpolación; puede requerir ajustes')}
+  haloLab={apply(t){restore(preview?blend(t):current);return true}};
+  sel.onchange=()=>choose(Number(sel.value));joint.onchange=()=>{halt();resetControls()};
+  for(const {i} of controls)i.oninput=adjust;
+  el('hlSeed').onclick=()=>seed('current');el('hlNeutral').onclick=()=>seed('neutral');el('hlTriceps').onclick=()=>seed('triceps');
+  el('hlUndo').onclick=()=>{if(slots[slot])show(slots[slot],'Pose restaurada')};
+  el('hlApply').onclick=()=>{resetControls();el('hlState').textContent='Ajuste fijado en el borrador; guarda la pose para conservarlo.'};
+  el('hlReset').onclick=()=>show(base,'Ajuste deshecho');
+  el('hlFit').onclick=()=>{
+   halt();restore(current);const L=grip('L'),R=grip('R'),x=R.clone().sub(L);
+   if(x.lengthSq()<1e-7){refresh('Las manos coinciden; sepáralas primero');return}
+   x.normalize();let y=v(0,1,0).applyQuaternion(bells.R.quaternion);y.addScaledVector(x,-y.dot(x));if(y.lengthSq()<1e-7)y=v(0,0,1).addScaledVector(x,-x.z);if(y.lengthSq()<1e-7)y=v(0,1,0).addScaledVector(x,-x.y);y.normalize();
+   const z=new THREE.Vector3().crossVectors(x,y).normalize();y.crossVectors(z,x).normalize();
+   const q=new THREE.Quaternion().setFromRotationMatrix(new THREE.Matrix4().makeBasis(x,y,z));
+   bells.R.quaternion.copy(q);bells.R.position.copy(L.add(R).multiplyScalar(.5)).sub(v(0,-.04,0).applyQuaternion(q));
+   show(capture(),'Pesa centrada; ajusta la separación de las manos si es necesario');
+  };
+  el('hlSave').onclick=()=>{slots[slot]=copy(current);approved[slot]=false;persist('Pose '+(slot+1)+' guardada')};
+  el('hlApprove').onchange=()=>{if(slots[slot]){if(JSON.stringify(slots[slot])!==JSON.stringify(current)){el('hlApprove').checked=false;refresh('Guarda los cambios antes de aprobar');return}approved[slot]=el('hlApprove').checked;persist(approved[slot]?'Pose aprobada localmente':'Aprobación retirada')}};
+  el('hlCopyEnd').onclick=()=>{if(slots[0]){slots[4]=copy(slots[0]);approved[4]=false;persist('Inicio copiado al regreso')}};
+  el('hlPlay').onclick=play;el('hlStop').onclick=()=>{halt();show(current,'Edición estática')};
+  $('play').onclick=()=>{if(playing){playing=false;$('play').textContent='Reproducir secuencia'}else play()};
+  $('reset').onclick=()=>choose(0);
+  $('phase').oninput=()=>{if(!slots.every(Boolean)){refresh('Guarda las cinco poses para recorrer la secuencia');return}playing=false;preview=true;phase=Number($('phase').value)/1000;restore(blend(phase));metrics();render()};
+  el('hlExport').onclick=()=>{const blob=new Blob([JSON.stringify(payload(),null,2)],{type:'application/json'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='halo-poses.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)};
+  el('hlImport').onchange=async()=>{try{const file=el('hlImport').files[0];if(!file)return;if(file.size>2000000)throw Error('Archivo demasiado grande');load(JSON.parse(await file.text()));choose(slot);persist('Poses importadas')}catch(e){refresh('Error de importación: '+e.message)}finally{el('hlImport').value=''}};
+  document.querySelector('h1').textContent='Laboratorio · Kettlebell Halo';
+  choose(0);if(loadError)refresh(loadError);
+ }
+
  function pose(t){
+  if(haloLab&&haloLab.apply(t))return;
   poseBase(t);
   if(embed==='engine')return;
   const groups=objectGroups();
@@ -2934,9 +3055,13 @@ function posePattern(t,kind,marching,variant){
  if(kind==='press'){const controls=document.createElement('div');controls.className='row';controls.style.flexWrap='wrap';for(const [label,t] of [['Inicio',0],['Clean / rack',.32],['Estabilización',.43],['Press vertical',.69],['Retorno al rack',.86]]){const btn=document.createElement('button');btn.textContent=label;btn.style.flex='1 1 120px';btn.onclick=()=>{playing=false;phase=t;$('phase').value=Math.round(t*1000);pose(t);$('play').textContent='Reproducir';render()};controls.append(btn)}stage.after(controls)}
  if(kind==='push'){const controls=document.createElement('div');controls.className='row';for(const [label,t] of [['Extensión',0],['Descenso',.25],['Posición inferior',.5]]){const btn=document.createElement('button');btn.textContent=label;btn.onclick=()=>{playing=false;phase=t;$('phase').value=Math.round(t*1000);pose(t);$('play').textContent='Reproducir';render()};controls.append(btn)}stage.after(controls)}
  if(kind==='tricepsExt'){const controls=document.createElement('div');controls.className='row';for(const [label,t] of [['Extensión',0],['Descenso',.29],['Flexión',.5],['Retorno',.75]]){const btn=document.createElement('button');btn.textContent=label;btn.onclick=()=>{playing=false;phase=t;$('phase').value=Math.round(t*1000);pose(t);$('play').textContent='Reproducir';render()};controls.append(btn)}stage.after(controls)}
- if(kind==='halo'){const controls=document.createElement('div');controls.className='row';for(const [label,t] of [['Inicio',0],['Lado 1',.28],['Detrás',.5],['Lado 2',.72]]){const btn=document.createElement('button');btn.textContent=label;btn.onclick=()=>{playing=false;phase=t;$('phase').value=Math.round(t*1000);pose(t);$('play').textContent='Reproducir';render()};controls.append(btn)}stage.after(controls)}
+ if(kind==='halo'&&params.get('lab')!=='1'){const controls=document.createElement('div');controls.className='row';for(const [label,t] of [['Inicio',0],['Lado 1',.28],['Detrás',.5],['Lado 2',.72]]){const btn=document.createElement('button');btn.textContent=label;btn.onclick=()=>{playing=false;phase=t;$('phase').value=Math.round(t*1000);pose(t);$('play').textContent='Reproducir';render()};controls.append(btn)}stage.after(controls)}
  if(kind==='twist'){const controls=document.createElement('div');controls.className='row';const readout=document.createElement('p');readout.className='status';for(const [label,t] of [['Centro',0],['Giro izquierdo',.25],['Giro derecho',.75]]){const btn=document.createElement('button');btn.textContent=label;btn.onclick=()=>{playing=false;phase=t;$('phase').value=Math.round(t*1000);pose(t);$('play').textContent='Reproducir';render();readout.textContent='Rotación medida de hombros: '+(stage.dataset.twistDegrees||'0')+'°'};controls.append(btn)}stage.after(controls,readout)}
  if(kind==='clean'){const controls=document.createElement('div');controls.className='row';for(const [label,t] of [['Inicio',0],['Rack',.45],['Retorno',.78]]){const btn=document.createElement('button');btn.textContent=label;btn.onclick=()=>{playing=false;phase=t;$('phase').value=Math.round(t*1000);pose(t);$('play').textContent='Reproducir';render()};controls.append(btn)}stage.after(controls)}
+ if(kind==='halo'&&!embed){
+  if(params.get('lab')==='1')setupHaloLab();
+  else{const link=document.createElement('a');link.href='./viewer-v72.html?exercise=Kettlebell%20Halo&review=1&lab=1&v=49';link.textContent='Abrir laboratorio de poses del Halo';link.style.display='block';link.style.margin='12px 0';stage.after(link)}
+ }
  status.classList.add('ready');status.textContent='Anatomía 3D 1.2 · músculos principales en rojo y secundarios en naranja. Demostración orientativa.';requestAnimationFrame(frame)
 }
 run().catch(e=>{if(embed==='engine')parent.postMessage({type:'kb-engine-error',message:String(e)},location.origin);if(embed==='detail')parent.postMessage({type:'kb-detail-error',message:String(e)},location.origin);status.className='status error';status.textContent='No se pudo cargar el nuevo modelo: '+e.message+'. Comprueba tu conexión y vuelve a cargar.';console.error(e)});
